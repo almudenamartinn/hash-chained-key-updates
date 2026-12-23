@@ -9,7 +9,7 @@ Mission: NASA's STF-1 CubeSat over the Wallops ground station (TLE of 27 Feb 201
 |---|---|
 | `code/` | Every script that produces a number or a figure of the paper, plus the GMAT contact report (`STF1_Wallops_contacts.txt`) and script. |
 | `tamarin/` | The Tamarin models (`.spthy`), their oracle scripts and outputs; `tamarin_results/` has one summary per model. |
-| `results/` | Outputs of the last full run (`out_<script>.txt`, figures, JSON) and `appendix_benchmark.tex`, the benchmark tables of the paper's appendix, generated from those JSON files. |
+| `results/` | Outputs of the last full run: `out_<script>.txt`, figures and JSON, plus `appendix_benchmark.tex`, benchmark tables generated from those JSON files. |
 
 ## Run
     pip install -r requirements.txt          # Python 3.12

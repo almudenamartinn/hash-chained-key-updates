@@ -14,6 +14,7 @@ the signature is replaced by random bytes of the FIPS 205 length and is not veri
 Run with: PQ_SATLINK_LEVEL=3 ~/opt/anaconda3/bin/python variants.py
 """
 import os, sys, socket, threading
+import json
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "n_updates", "cost"))
@@ -175,4 +176,7 @@ if __name__ == "__main__":
         u = np.median(P.setup_times(lg, uhf, rng, 3000)); cc = np.median(P.setup_times(lg, ccsds, rng, 3000))
         print(f"{name:72s}{tot:8d}{up:8d}{u:8.2f}{cc:9.2f}")
         out.append((name, tot, up, u, cc))
-    np.save(os.path.join(os.path.dirname(__file__), "variants.npy"), np.array(out, dtype=object), allow_pickle=True)
+    rows_out = [{"name": n, "bytes": int(t), "uplink": int(up_), "uhf_s": float(us), "ccsds_s": float(cs)}
+                for n, t, up_, us, cs in out]
+    with open(os.path.join(os.path.dirname(__file__), "variants_rows.json"), "w") as fh:
+        json.dump(rows_out, fh, indent=1)

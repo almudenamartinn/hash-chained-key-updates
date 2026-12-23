@@ -45,5 +45,5 @@ run device_memory.py
 # the same cases against the built-in model and the GMAT passes
 run compare_missions.py
 # move what the scripts wrote next to themselves into results/
-for f in *.png *.pdf *.json *.npy mission_analysis.txt results_L*.txt; do [ -e "$f" ] && mv "$f" "$ROOT/results/"; done
+for f in *.png *.pdf *.json mission_analysis.txt results_L*.txt; do [ -e "$f" ] && mv "$f" "$ROOT/results/"; done
 echo done

@@ -1,0 +1,37 @@
+[
+ {
+  "name": "Triple-KEM + chained update",
+  "bytes": 7226,
+  "uplink": 3666,
+  "uhf_s": 8.253885218468412,
+  "ccsds_s": 4.416441111530347
+ },
+ {
+  "name": "Triple-KEM + chained update with skip",
+  "bytes": 8442,
+  "uplink": 4882,
+  "uhf_s": 9.73164554135948,
+  "ccsds_s": 5.825583968673204
+ },
+ {
+  "name": "Triple-KEM + update signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "uplink": 6927,
+  "uhf_s": 12.376605510032684,
+  "ccsds_s": 8.74961694778867
+ },
+ {
+  "name": "Triple-KEM + update signed by offline root (SLH-DSA-192s) [size only]",
+  "bytes": 23402,
+  "uplink": 19842,
+  "uhf_s": 27.88909167628977,
+  "ccsds_s": 24.748217334591033
+ },
+ {
+  "name": "Triple-KEM + update signed by offline root (SLH-DSA-192f) [size only]",
+  "bytes": 42842,
+  "uplink": 39282,
+  "uhf_s": 51.36252673812418,
+  "ccsds_s": 48.868564986223156
+ }
+]
