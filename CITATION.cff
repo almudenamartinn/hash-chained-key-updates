@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Hash-chained key updates for KEM-authenticated links"
+abstract: >-
+  Code, Tamarin models and results for hash-chained key updates: the operator
+  commits to all its future long-term keys before deployment, and the device
+  stores one 48-byte commitment and installs only the key that opens it.
+authors:
+  - family-names: "Martín Gómez"
+    given-names: "María de la Almudena"
+license: MIT
+type: software
