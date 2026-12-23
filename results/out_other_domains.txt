@@ -1,0 +1,8 @@
+authorising one new key: bytes added             bytes    LoRaWAN EU868, DR0 (250 bit/s)  LoRaWAN EU868, DR5 (5,470 bit/s)         Satellite UHF, 1.2 kbit/s
+Hash chain (this work)                              48           1 fr             3 min           1 fr               9 s           1 fr               0 s
+Hash chain, skipping 4 keys                        240           5 fr            16 min           2 fr              39 s           1 fr               2 s
+Signing root, LMS                                1,292          26 fr            87 min           6 fr             3 min           6 fr               9 s
+Signing root, ML-DSA-65                          3,309          65 fr             3.7 h          15 fr             9 min          13 fr              24 s
+Signing root, SLH-DSA-192s                      16,224         319 fr            18.1 h          74 fr            42 min          64 fr             2 min
+Updatable encryption (UPKE), 2⁵ updates         44,900         881 fr          2.1 days         203 fr             1.9 h         176 fr             5 min
+(the new key itself, 1,216 B: 24 frames, 81 min on LoRaWAN EU868, DR0 (250 bit/s))

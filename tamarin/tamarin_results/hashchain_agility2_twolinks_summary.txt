@@ -1,0 +1,10 @@
+summary of summaries:
+
+analyzed: hashchain_agility2_twolinks.spthy
+
+  processing time: 6.21s
+  
+  executable_switch_to_B (exists-trace): verified (9 steps)
+  executable_A_then_B (exists-trace): verified (17 steps)
+
+==============================================================================

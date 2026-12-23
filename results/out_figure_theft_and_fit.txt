@@ -1,0 +1,7 @@
+Hash chain (this work)       7.2 kB  fits  98.9% at 1.2 kbit/s, 100.0% at 2.4 kbit/s
+Root, ML-DSA-65             10.5 kB  fits  98.3% at 1.2 kbit/s,  98.9% at 2.4 kbit/s
+Root, SLH-DSA-192s          23.4 kB  fits  88.9% at 1.2 kbit/s,  98.3% at 2.4 kbit/s
+UPKE, 2^{5} updates         44.9 kB  fits  46.1% at 1.2 kbit/s,  90.0% at 2.4 kbit/s
+UPKE, 2^{10} updates        60.1 kB  fits   0.0% at 1.2 kbit/s,  80.0% at 2.4 kbit/s
+UPKE, 2^{20} updates        86.9 kB  fits   0.0% at 1.2 kbit/s,  48.3% at 2.4 kbit/s
+wrote theft_and_fit.pdf and theft_and_fit.png

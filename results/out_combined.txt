@@ -1,0 +1,13 @@
+committed root: thief's root key refused / other key refused / planted chain head refused: True True True
+                                                                          on board   bytes  UHF 1.2k    fit   TC 1k    fit
+routine update (hash chain)                                                   48 B    7226       63s  98.9%     34s 100.0%
+re-provisioning, ML-DSA-65 (level 3, run)                           48 B + 1,952 B   10535       92s  98.3%     66s  98.9%
+re-provisioning, Falcon-512 (level 1, size only)                      48 B + 897 B    7892       67s  98.9%     41s 100.0%
+re-provisioning, Falcon-1024 (level 5, size only)                   48 B + 1,793 B    8506       73s  98.9%     46s  98.9%
+re-provisioning, MAYO_three (level 3, size only)                    48 B + 2,986 B    7907       69s  98.9%     41s 100.0%
+re-provisioning, MAYO_five (level 5, size only)                     48 B + 5,554 B    8190       71s  98.9%     43s  98.9%
+re-provisioning, root committed, ML-DSA-65 (level 3, run)              48 B + 48 B   12487      110s  97.8%     84s  98.9%
+re-provisioning, root committed, Falcon-512 (level 1, size only)       48 B + 48 B    8789       75s  98.9%     49s  98.9%
+re-provisioning, root committed, Falcon-1024 (level 5, size only)      48 B + 48 B   10299       90s  98.3%     63s  98.9%
+re-provisioning, root committed, MAYO_three (level 3, size only)       48 B + 48 B   10893       94s  98.3%     69s  98.9%
+re-provisioning, root committed, MAYO_five (level 5, size only)        48 B + 48 B   13744      120s  97.2%     95s  98.3%

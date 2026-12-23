@@ -1,0 +1,11 @@
+summary of summaries:
+
+analyzed: triplekem_update.spthy
+
+  processing time: 4.44s
+  
+  executable (exists-trace): verified (13 steps)
+  no_hijack (all-traces): falsified - found trace (12 steps)
+  no_hijack_unless_current_key_and_psk_leak (all-traces): verified (98 steps)
+
+==============================================================================

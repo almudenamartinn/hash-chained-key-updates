@@ -1,0 +1,9 @@
+UHF AX.25                    1.2 kbit/s      63.2 s  fits  98.9% of passes
+UHF AX.25                    2.4 kbit/s      31.1 s  fits 100.0% of passes
+UHF AX.25                    4.8 kbit/s      16.6 s  fits 100.0% of passes
+UHF AX.25                    9.6 kbit/s       8.4 s  fits 100.0% of passes
+CCSDS TC/TM (uplink rate)    1 ksym/s        34.4 s  fits 100.0% of passes
+CCSDS TC/TM (uplink rate)    2 ksym/s        17.3 s  fits 100.0% of passes
+CCSDS TC/TM (uplink rate)    4 ksym/s         8.7 s  fits 100.0% of passes
+CCSDS TC/TM (uplink rate)    8 ksym/s         4.4 s  fits 100.0% of passes
+ground: 3.81 ms per link (pure Python)

@@ -1,0 +1,130 @@
+[
+ {
+  "design": "tree",
+  "logn": 10,
+  "skipped": 0,
+  "bytes": 7662,
+  "seconds": 66.77721855180175,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "tree",
+  "logn": 10,
+  "skipped": 1,
+  "bytes": 7662,
+  "seconds": 66.44956220802615,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "tree",
+  "logn": 10,
+  "skipped": 4,
+  "bytes": 7662,
+  "seconds": 65.61253123935295,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "tree",
+  "logn": 10,
+  "skipped": 16,
+  "bytes": 7662,
+  "seconds": 66.93721855180175,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "tree",
+  "logn": 16,
+  "skipped": 0,
+  "bytes": 7950,
+  "seconds": 68.96388521846842,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "tree",
+  "logn": 16,
+  "skipped": 1,
+  "bytes": 7950,
+  "seconds": 68.95622887469281,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "tree",
+  "logn": 16,
+  "skipped": 4,
+  "bytes": 7950,
+  "seconds": 68.96388521846842,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "tree",
+  "logn": 16,
+  "skipped": 16,
+  "bytes": 7950,
+  "seconds": 67.88685424979522,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "chain",
+  "logn": 0,
+  "skipped": 0,
+  "bytes": 7226,
+  "seconds": 61.912531239352944,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "chain",
+  "logn": 0,
+  "skipped": 1,
+  "bytes": 8442,
+  "seconds": 72.50956220802615,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "chain",
+  "logn": 0,
+  "skipped": 4,
+  "bytes": 12090,
+  "seconds": 106.57128048914817,
+  "fit": 98.33333333333333
+ },
+ {
+  "design": "chain",
+  "logn": 0,
+  "skipped": 16,
+  "bytes": 26682,
+  "seconds": 236.92112264496302,
+  "fit": 84.44444444444444
+ },
+ {
+  "design": "digest chain",
+  "logn": 0,
+  "skipped": 0,
+  "bytes": 7226,
+  "seconds": 63.33253123935295,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "digest chain",
+  "logn": 0,
+  "skipped": 1,
+  "bytes": 7274,
+  "seconds": 64.05721855180175,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "digest chain",
+  "logn": 0,
+  "skipped": 4,
+  "bytes": 7418,
+  "seconds": 63.192531239352945,
+  "fit": 98.88888888888889
+ },
+ {
+  "design": "digest chain",
+  "logn": 0,
+  "skipped": 16,
+  "bytes": 7994,
+  "seconds": 69.41721855180175,
+  "fit": 98.88888888888889
+ }
+]

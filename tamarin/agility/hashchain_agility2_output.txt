@@ -1,0 +1,1210 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory HashChain_Agility2] Theory loaded
+[Theory HashChain_Agility2] Theory translated
+[Theory HashChain_Agility2] Derivation checks started
+[Theory HashChain_Agility2] Derivation checks ended
+[Theory HashChain_Agility2] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatSt( pk, C ) @ #i
+1:  (last(#i))  ∥ (∃ #j. (CommitGen( C ) @ #j) ∧ ¬(last(#j)))
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatState( pkM, h(<hA, h(pk), Cn>) ) ▶₀ #i
+1: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+2: !KU( senc(<'B', hA, pk, Cn>, kdf(<'B', p, k1>)) ) @ #vk.2
+3: !SatLtk( skS ) ▶₂ #i
+4: !Psk( p ) ▶₃ #i
+5: CommitGen( Cn ) @ #j
+6: MCGen( pk ) @ #k
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatAccept( pk, C ) @ #i
+1:  (∀ #j. (CommitGen( C ) @ #j) ⇒ ⊥)  ∥ (∀ #k. (MCGen( pk ) @ #k) ⇒ ⊥)
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SAT_W( o, C, n, Cn, kc ) ▶₀ #i
+1: !KU( mac(kc, 'mc') ) @ #vk
+2: CommitGen( Cn ) @ #j
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatState( pkM, h(<h(pk), hB, Cn>) ) ▶₀ #i
+1: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+2: !KU( senc(<'A', pk, hB, Cn>, kdf(<'A', p, k1>)) ) @ #vk.2
+3: !SatLtk( skS ) ▶₂ #i
+4: !Psk( p ) ▶₃ #i
+5: CommitGen( Cn ) @ #j
+6: MCGen( pk ) @ #k
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatSt( pk, C ) @ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatAccept( pk, C ) @ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatAccept( pk, C ) @ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SAT_W( pk, C, pkN, Cn, kc ) ▶₀ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: Chain( C ) ▶₀ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatState( pkM, h(<hA, h(pk), C>) ) ▶₀ #i
+1: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+2: !KU( senc(<'B', hA, pk, C>, kdf(<'B', p, k1>)) ) @ #vk.2
+3: !SatLtk( skS ) ▶₂ #i
+4: !Psk( p ) ▶₃ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatState( pkM, h(<h(pk), hB, C>) ) ▶₀ #i
+1: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+2: !KU( senc(<'A', pk, hB, C>, kdf(<'A', p, k1>)) ) @ #vk.2
+3: !SatLtk( skS ) ▶₂ #i
+4: !Psk( p ) ▶₃ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SAT_W( pkM, C, pk, C.1, kc ) ▶₀ #i
+1: !KU( mac(kc, 'mc') ) @ #vk
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatState( pkM, h(<h(pk), hB, C>) ) ▶₀ #i
+1: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+2: !KU( senc(<'A', pk, hB, C>, kdf(<'A', p, k1>)) ) @ #vk.2
+3: !SatLtk( skS ) ▶₂ #i
+4: !Psk( p ) ▶₃ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SatState( pkM, h(<hA, h(pk), C>) ) ▶₀ #i
+1: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+2: !KU( senc(<'B', hA, pk, C>, kdf(<'B', p, k1>)) ) @ #vk.2
+3: !SatLtk( skS ) ▶₂ #i
+4: !Psk( p ) ▶₃ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+1: !KU( senc(<'A', pk, h(pb), C>, kdf(<'A', p, k1>)) ) @ #vk.2
+2: !SatLtk( skS ) ▶₂ #i
+3: !Psk( p ) ▶₃ #i
+4: SAT_W( pkM, h(<h(pk), h(pb), C>), pkN, Cn, kc ) ▶₀ #vr
+5: CommitGen( h(<h(pk), h(pb), C>) ) @ #j.1
+6: CommitGen( C ) @ #j
+7:  (#j < #j.1)  ∥ (#j = #j.1)
+8: MCGenA( pk ) @ #k
+9: MCGenB( pb ) @ #l
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+9
+4
+0
+1
+2
+3
+5
+6
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+1: !KU( senc(<'A', pk, h(pb), C>, kdf(<'A', p, k1>)) ) @ #vk.2
+2: !SatLtk( skS ) ▶₂ #i
+3: !Psk( p ) ▶₃ #i
+4: !KU( mac(kc, 'mc') ) @ #vk.3
+5: SAT_W( pkM.1, C.1, pkM, h(<h(pk), h(pb), C>), kc ) ▶₀ #vr
+6: CommitGen( h(<h(pk), h(pb), C>) ) @ #j.1
+7: CommitGen( C ) @ #j
+8:  (#j < #j.1)  ∥ (#j = #j.1)
+9: MCGenA( pk ) @ #k
+10: MCGenB( pb ) @ #l
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+10
+5
+0
+1
+2
+3
+4
+6
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+1: !KU( senc(<'B', h(pa), pk, C>, kdf(<'B', p, k1>)) ) @ #vk.2
+2: !SatLtk( skS ) ▶₂ #i
+3: !Psk( p ) ▶₃ #i
+4: !KU( mac(kc, 'mc') ) @ #vk.3
+5: SAT_W( pkM.1, C.1, pkM, h(<h(pa), h(pk), C>), kc ) ▶₀ #vr
+6: CommitGen( h(<h(pa), h(pk), C>) ) @ #j.1
+7: CommitGen( C ) @ #j
+8:  (#j < #j.1)  ∥ (#j = #j.1)
+9: MCGenA( pa ) @ #k
+10: MCGenB( pk ) @ #l
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+10
+5
+0
+1
+2
+3
+4
+6
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+1: !KU( senc(<'B', h(pa), pk, C>, kdf(<'B', p, k1>)) ) @ #vk.2
+2: !SatLtk( skS ) ▶₂ #i
+3: !Psk( p ) ▶₃ #i
+4: SAT_W( pkM, h(<h(pa), h(pk), C>), pkN, Cn, kc ) ▶₀ #vr
+5: CommitGen( h(<h(pa), h(pk), C>) ) @ #j.1
+6: CommitGen( C ) @ #j
+7:  (#j < #j.1)  ∥ (#j = #j.1)
+8: MCGenA( pa ) @ #k
+9: MCGenB( pk ) @ #l
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+9
+4
+0
+1
+2
+3
+5
+6
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+1: !KU( senc(<'B', h(kpk(~a)), pk, C>, kdf(<'B', p, k1>)) ) @ #vk.2
+2: !SatLtk( skS ) ▶₂ #i
+3: !Psk( p ) ▶₃ #i
+4: !KU( mac(kc, 'mc') ) @ #vk.3
+5: SAT_W( pkM.1, C.1, pkM, h(<h(kpk(~a)), h(pk), C>), kc ) ▶₀ #vr
+6: CommitGen( h(<h(kpk(~a)), h(pk), C>) ) @ #j.1
+7: CommitGen( C ) @ #j
+8:  (#j < #j.1)  ∥ (#j = #j.1)
+9: MCGenB( pk ) @ #l
+10: CommitGen( 'end' ) @ #j.2
+11:  (#j.2 < #k)  ∥ (#j.2 = #k)
+12: MCGenB( kpkB(~b) ) @ #l.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+12
+5
+0
+1
+2
+3
+4
+6
+7
+8
+10
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+1: !KU( senc(<'B', h(kpk(~a)), pk, C>, kdf(<'B', p, k1>)) ) @ #vk.2
+2: !SatLtk( skS ) ▶₂ #i
+3: !Psk( p ) ▶₃ #i
+4: !KU( mac(kc, 'mc') ) @ #vk.3
+5: SAT_W( pkM.1, C.1, pkM, h(<h(kpk(~a)), h(pk), C>), kc ) ▶₀ #vr
+6: CommitGen( h(<h(kpk(~a)), h(pk), C>) ) @ #j.1
+7: CommitGen( C ) @ #j
+8:  (#j < #j.1)  ∥ (#j = #j.1)
+9: MCGenB( pk ) @ #l
+10: Chain( Ca ) ▶₀ #k
+11: CommitGen( Ca ) @ #j.2
+12:  (#j.2 < #k)  ∥ (#j.2 = #k)
+13: MCGenB( kpkB(~b) ) @ #l.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+13
+5
+0
+1
+2
+3
+4
+6
+7
+8
+10
+11
+12
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+1: !KU( senc(<'B', h(kpk(~a)), pk, C>, kdf(<'B', p, k1>)) ) @ #vk.2
+2: !SatLtk( skS ) ▶₂ #i
+3: !Psk( p ) ▶₃ #i
+4: SAT_W( pkM, h(<h(kpk(~a)), h(pk), C>), pkN, Cn, kc ) ▶₀ #vr
+5: CommitGen( h(<h(kpk(~a)), h(pk), C>) ) @ #j.1
+6: CommitGen( C ) @ #j
+7:  (#j < #j.1)  ∥ (#j = #j.1)
+8: MCGenB( pk ) @ #l
+9: CommitGen( 'end' ) @ #j.2
+10:  (#j.2 < #k)  ∥ (#j.2 = #k)
+11: MCGenB( kpkB(~b) ) @ #l.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+11
+4
+0
+1
+2
+3
+5
+6
+7
+9
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(skS)) ) @ #vk.1
+1: !KU( senc(<'B', h(kpk(~a)), pk, C>, kdf(<'B', p, k1>)) ) @ #vk.2
+2: !SatLtk( skS ) ▶₂ #i
+3: !Psk( p ) ▶₃ #i
+4: SAT_W( pkM, h(<h(kpk(~a)), h(pk), C>), pkN, Cn, kc ) ▶₀ #vr
+5: CommitGen( h(<h(kpk(~a)), h(pk), C>) ) @ #j.1
+6: CommitGen( C ) @ #j
+7:  (#j < #j.1)  ∥ (#j = #j.1)
+8: MCGenB( pk ) @ #l
+9: Chain( Ca ) ▶₀ #k
+10: CommitGen( Ca ) @ #j.2
+11:  (#j.2 < #k)  ∥ (#j.2 = #k)
+12: MCGenB( kpkB(~b) ) @ #l.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+12
+4
+0
+1
+2
+3
+5
+6
+7
+9
+10
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+theory HashChain_Agility2
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: decaps/2, encaps/2, fst/1, h/1, kdf/1, kpk/1, kpkB/1, mac/2,
+           pair/2, sdec/2, senc/2, snd/1
+equations:
+    decaps(sk, encaps(k, kpk(sk))) = k,
+    decaps(sk, encaps(k, kpkB(sk))) = k,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(m, k), k) = m,
+    snd(<x.1, x.2>) = x.2
+
+restriction LaunchOnce:
+  "∀ #i #j. ((Launch( ) @ #i) ∧ (Launch( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Launch( ) @ #i) ∧ (Launch( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) Gen_End:
+   [ Fr( ~a ), Fr( ~b ) ]
+  --[
+  MCGen( kpk(~a) ), MCGen( kpkB(~b) ), MCGenA( kpk(~a) ),
+  MCGenB( kpkB(~b) ), CommitGen( 'end' ),
+  CommitGen( h(<h(kpk(~a)), h(kpkB(~b)), 'end'>) ), GenEnd( )
+  ]->
+   [
+   Chain( h(<h(kpk(~a)), h(kpkB(~b)), 'end'>) ),
+   !Link( h(<h(kpk(~a)), h(kpkB(~b)), 'end'>), ~a, ~b, 'end' ), !KeyA( ~a ),
+   !KeyB( ~b )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Gen_Step:
+   [ Chain( Ca ), Fr( ~a ), Fr( ~b ) ]
+  --[
+  MCGen( kpk(~a) ), MCGen( kpkB(~b) ), MCGenA( kpk(~a) ),
+  MCGenB( kpkB(~b) ), CommitGen( h(<h(kpk(~a)), h(kpkB(~b)), Ca>) ),
+  GenStep( )
+  ]->
+   [
+   Chain( h(<h(kpk(~a)), h(kpkB(~b)), Ca>) ),
+   !Link( h(<h(kpk(~a)), h(kpkB(~b)), Ca>), ~a, ~b, Ca ), !KeyA( ~a ),
+   !KeyB( ~b )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Launch:
+   [ Chain( C1 ), Fr( ~sk0 ), Fr( ~skS ), Fr( ~psk ) ]
+  --[ Launch( ), SatSt( kpk(~sk0), C1 ) ]->
+   [
+   SatState( kpk(~sk0), C1 ), !SatLtk( ~skS ), !SatPub( kpk(~skS) ),
+   !Psk( ~psk ), MCState( 'none', C1, 'none' ), Out( kpk(~skS) ),
+   Out( kpk(~sk0) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_A:
+   [ !KeyA( sk ) ] --[ RevealA( kpk(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_B:
+   [ !KeyB( sk ) ] --[ RevealB( kpkB(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Psk:
+   [ !Psk( p ) ] --[ RevealPsk( ) ]-> [ Out( p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_1A:
+   [
+   MCState( Cprev, C, alg ), !Link( C, ~a, ~b, Cn ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  --[ MCStart( 'A' ) ]->
+   [
+   MC_W( C, Cn, 'A', ~a, ~k1,
+         <encaps(~k1, pkS), 
+          senc(<'A', kpk(~a), h(kpkB(~b)), Cn>, kdf(<'A', p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), 
+         senc(<'A', kpk(~a), h(kpkB(~b)), Cn>, kdf(<'A', p, ~k1>))>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_1B:
+   [
+   MCState( Cprev, C, alg ), !Link( C, ~a, ~b, Cn ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  --[ MCStart( 'B' ) ]->
+   [
+   MC_W( C, Cn, 'B', ~b, ~k1,
+         <encaps(~k1, pkS), 
+          senc(<'B', h(kpk(~a)), kpkB(~b), Cn>, kdf(<'B', p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), 
+         senc(<'B', h(kpk(~a)), kpkB(~b), Cn>, kdf(<'B', p, ~k1>))>
+   )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_2A:
+   [
+   MC_W( C, Cn, 'A', ~a, ~k1, m1 ),
+   In( senc(encaps(k3, kpk(~a)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ MCSwitch( kpk(~a) ), MCSwitchAlg( 'A' ) ]->
+   [
+   MCState( C, Cn, 'A' ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpk(~a))>), 'mc') )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_2B:
+   [
+   MC_W( C, Cn, 'B', ~b, ~k1, m1 ),
+   In( senc(encaps(k3, kpkB(~b)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ MCSwitch( kpkB(~b) ), MCSwitchAlg( 'B' ) ]->
+   [
+   MCState( C, Cn, 'B' ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpkB(~b))>), 'mc') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_1A:
+   [
+   MCState( Cprev, C, 'A' ), !Link( Cprev, ~a, ~b, C ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  --[ Resend( ) ]->
+   [
+   MC_RW( Cprev, C, 'A', ~a, ~k1,
+          <encaps(~k1, pkS), 
+           senc(<'A', kpk(~a), h(kpkB(~b)), C>, kdf(<'A', p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), 
+         senc(<'A', kpk(~a), h(kpkB(~b)), C>, kdf(<'A', p, ~k1>))>
+   )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_1B:
+   [
+   MCState( Cprev, C, 'B' ), !Link( Cprev, ~a, ~b, C ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  --[ Resend( ) ]->
+   [
+   MC_RW( Cprev, C, 'B', ~b, ~k1,
+          <encaps(~k1, pkS), 
+           senc(<'B', h(kpk(~a)), kpkB(~b), C>, kdf(<'B', p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), 
+         senc(<'B', h(kpk(~a)), kpkB(~b), C>, kdf(<'B', p, ~k1>))>
+   )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_2A:
+   [
+   MC_RW( Cprev, C, 'A', ~a, ~k1, m1 ),
+   In( senc(encaps(k3, kpk(~a)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ Recovered( kpk(~a) ) ]->
+   [
+   MCState( Cprev, C, 'A' ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpk(~a))>), 'mc') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_2B:
+   [
+   MC_RW( Cprev, C, 'B', ~b, ~k1, m1 ),
+   In( senc(encaps(k3, kpkB(~b)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ Recovered( kpkB(~b) ) ]->
+   [
+   MCState( Cprev, C, 'B' ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpkB(~b))>), 'mc') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_1A:
+   [
+   SatState( pkM, h(<h(pkN), hB, Cn>) ),
+   In( <encaps(k1, kpk(skS)), senc(<'A', pkN, hB, Cn>, kdf(<'A', p, k1>))>
+   ),
+   !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+   ]
+  --[ SatAccept( pkN, Cn ), SatAcceptA( pkN ) ]->
+   [
+   SAT_W( pkM, h(<h(pkN), hB, Cn>), pkN, Cn,
+          kdf(<'confirm', p, k1, ~k3, 
+               <encaps(k1, kpk(skS)), senc(<'A', pkN, hB, Cn>, kdf(<'A', p, k1>))>, 
+               encaps(~k3, pkN)>)
+   ),
+   Out( senc(encaps(~k3, pkN), kdf(<'p2', p, k1>)) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_1B:
+   [
+   SatState( pkM, h(<hA, h(pkN), Cn>) ),
+   In( <encaps(k1, kpk(skS)), senc(<'B', hA, pkN, Cn>, kdf(<'B', p, k1>))>
+   ),
+   !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+   ]
+  --[ SatAccept( pkN, Cn ), SatAcceptB( pkN ) ]->
+   [
+   SAT_W( pkM, h(<hA, h(pkN), Cn>), pkN, Cn,
+          kdf(<'confirm', p, k1, ~k3, 
+               <encaps(k1, kpk(skS)), senc(<'B', hA, pkN, Cn>, kdf(<'B', p, k1>))>, 
+               encaps(~k3, pkN)>)
+   ),
+   Out( senc(encaps(~k3, pkN), kdf(<'p2', p, k1>)) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_2:
+   [ SAT_W( pkM, C, pkN, Cn, kc ), In( mac(kc, 'mc') ) ]
+  --[ SatInstall( pkM, pkN ), SatCommit( Cn ), SatSt( pkN, Cn ) ]->
+   [ SatState( pkN, Cn ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_Timeout:
+   [ SAT_W( pkM, C, pkN, Cn, kc ) ]
+  --[ SatTimeout( ), SatSt( pkM, C ) ]->
+   [ SatState( pkM, C ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+lemma commit_open [reuse]:
+  all-traces
+  "∀ x y Ca #i.
+    (CommitGen( h(<x, y, Ca>) ) @ #i) ⇒
+    (((∃ #j. (CommitGen( Ca ) @ #j) ∧ ((#j < #i) ∨ (#j = #i))) ∧
+      (∃ pa #k. (MCGenA( pa ) @ #k) ∧ (x = h(pa)))) ∧
+     (∃ pb #l. (MCGenB( pb ) @ #l) ∧ (y = h(pb))))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ x y Ca #i.
+  (CommitGen( h(<x, y, Ca>) ) @ #i)
+ ∧
+  ((∀ #j. (CommitGen( Ca ) @ #j) ⇒ (¬(#j < #i)) ∧ (¬(#j = #i))) ∨
+   (∀ pa #k. (MCGenA( pa ) @ #k) ∧ (x = h(pa)) ⇒ ⊥) ∨
+   (∀ pb #l. (MCGenB( pb ) @ #l) ∧ (y = h(pb)) ⇒ ⊥))"
+*/
+simplify
+solve( (∀ #j. (CommitGen( Ca ) @ #j) ⇒ (¬(#j < #i)) ∧ (¬(#j = #i)))  ∥
+       (∀ pa #k. (MCGenA( pa ) @ #k) ∧ (x = h(pa)) ⇒ ⊥)  ∥
+       (∀ pb #l. (MCGenB( pb ) @ #l) ∧ (y = h(pb)) ⇒ ⊥) )
+  case case_1
+  solve( CommitGen( h(<x, y, Ca>) ) @ #i )
+    case Gen_End
+    by contradiction /* from formulas */
+  next
+    case Gen_Step
+    solve( Chain( Ca ) ▶₀ #i )
+      case Gen_End
+      by contradiction /* from formulas */
+    next
+      case Gen_Step
+      by contradiction /* from formulas */
+    qed
+  qed
+next
+  case case_2
+  solve( CommitGen( h(<x, y, Ca>) ) @ #i )
+    case Gen_End
+    by contradiction /* from formulas */
+  next
+    case Gen_Step
+    by contradiction /* from formulas */
+  qed
+next
+  case case_3
+  solve( CommitGen( h(<x, y, Ca>) ) @ #i )
+    case Gen_End
+    by contradiction /* from formulas */
+  next
+    case Gen_Step
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma sat_state_honest [use_induction, reuse,
+                        heuristic=o "oracle_agility.py"]:
+  all-traces
+  "∀ pk C #i. (SatSt( pk, C ) @ #i) ⇒ (∃ #j. CommitGen( C ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pk C #i. (SatSt( pk, C ) @ #i) ∧ ∀ #j. (CommitGen( C ) @ #j) ⇒ ⊥"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#i))  ∥ (∃ #j. (CommitGen( C ) @ #j) ∧ ¬(last(#j))) )
+    case case_1
+    solve( SatSt( pk, C ) @ #i )
+      case Launch
+      solve( Chain( C ) ▶₀ #i )
+        case Gen_End
+        by contradiction /* from formulas */
+      next
+        case Gen_Step
+        by contradiction /* from formulas */
+      qed
+    next
+      case SAT_2
+      solve( SAT_W( pkM, C, pk, C.1, kc ) ▶₀ #i )
+        case SAT_1A_case_1
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_2
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_3
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_4
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_5
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_6
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_1
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_2
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_3
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_4
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_5
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_6
+        by contradiction /* from formulas */
+      qed
+    next
+      case SAT_Timeout
+      solve( SAT_W( pk, C, pkN, Cn, kc ) ▶₀ #i )
+        case SAT_1A_case_1
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_2
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_3
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_4
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_5
+        by contradiction /* from formulas */
+      next
+        case SAT_1A_case_6
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_1
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_2
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_3
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_4
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_5
+        by contradiction /* from formulas */
+      next
+        case SAT_1B_case_6
+        by contradiction /* from formulas */
+      qed
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma accept_honest [reuse, heuristic=o "oracle_agility.py"]:
+  all-traces
+  "∀ pk C #i.
+    (SatAccept( pk, C ) @ #i) ⇒
+    ((∃ #j. CommitGen( C ) @ #j) ∧ (∃ #k. MCGen( pk ) @ #k))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pk C #i.
+  (SatAccept( pk, C ) @ #i)
+ ∧
+  ((∀ #j. (CommitGen( C ) @ #j) ⇒ ⊥) ∨ (∀ #k. (MCGen( pk ) @ #k) ⇒ ⊥))"
+*/
+simplify
+solve( (∀ #j. (CommitGen( C ) @ #j) ⇒ ⊥)  ∥
+       (∀ #k. (MCGen( pk ) @ #k) ⇒ ⊥) )
+  case case_1
+  solve( SatAccept( pk, C ) @ #i )
+    case SAT_1A
+    solve( SatState( pkM, h(<h(pk), hB, C>) ) ▶₀ #i )
+      case Launch_case_1
+      by contradiction /* from formulas */
+    next
+      case Launch_case_2
+      by contradiction /* from formulas */
+    next
+      case SAT_2
+      by contradiction /* from formulas */
+    next
+      case SAT_Timeout
+      by contradiction /* from formulas */
+    qed
+  next
+    case SAT_1B
+    solve( SatState( pkM, h(<hA, h(pk), C>) ) ▶₀ #i )
+      case Launch_case_1
+      by contradiction /* from formulas */
+    next
+      case Launch_case_2
+      by contradiction /* from formulas */
+    next
+      case SAT_2
+      by contradiction /* from formulas */
+    next
+      case SAT_Timeout
+      by contradiction /* from formulas */
+    qed
+  qed
+next
+  case case_2
+  solve( SatAccept( pk, C ) @ #i )
+    case SAT_1A
+    solve( SatState( pkM, h(<h(pk), hB, C>) ) ▶₀ #i )
+      case Launch_case_1
+      by contradiction /* from formulas */
+    next
+      case Launch_case_2
+      by contradiction /* from formulas */
+    next
+      case SAT_2
+      solve( MCGenA( pk ) @ #k )
+        case Gen_End
+        by contradiction /* from formulas */
+      next
+        case Gen_Step
+        by contradiction /* from formulas */
+      qed
+    next
+      case SAT_Timeout
+      solve( MCGenA( pk ) @ #k )
+        case Gen_End
+        by contradiction /* from formulas */
+      next
+        case Gen_Step
+        by contradiction /* from formulas */
+      qed
+    qed
+  next
+    case SAT_1B
+    solve( SatState( pkM, h(<hA, h(pk), C>) ) ▶₀ #i )
+      case Launch_case_1
+      by contradiction /* from formulas */
+    next
+      case Launch_case_2
+      by contradiction /* from formulas */
+    next
+      case SAT_2
+      solve( MCGenA( pa ) @ #k )
+        case Gen_End
+        solve( MCGenB( pk ) @ #l )
+          case Gen_End
+          by contradiction /* from formulas */
+        next
+          case Gen_Step
+          by contradiction /* from formulas */
+        qed
+      next
+        case Gen_Step
+        solve( MCGenB( pk ) @ #l )
+          case Gen_End
+          by contradiction /* from formulas */
+        next
+          case Gen_Step
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case SAT_Timeout
+      solve( MCGenA( pa ) @ #k )
+        case Gen_End
+        solve( MCGenB( pk ) @ #l )
+          case Gen_End
+          by contradiction /* from formulas */
+        next
+          case Gen_Step
+          by contradiction /* from formulas */
+        qed
+      next
+        case Gen_Step
+        solve( MCGenB( pk ) @ #l )
+          case Gen_End
+          by contradiction /* from formulas */
+        next
+          case Gen_Step
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma algorithm_binding_A [heuristic=o "oracle_agility.py"]:
+  all-traces "∀ pk #i. (SatAcceptA( pk ) @ #i) ⇒ (∃ #k. MCGenA( pk ) @ #k)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pk #i. (SatAcceptA( pk ) @ #i) ∧ ∀ #k. (MCGenA( pk ) @ #k) ⇒ ⊥"
+*/
+simplify
+solve( SatState( pkM, h(<h(pk), hB, Cn>) ) ▶₀ #i )
+  case Launch_case_1
+  by contradiction /* from formulas */
+next
+  case Launch_case_2
+  by contradiction /* from formulas */
+next
+  case SAT_2
+  by contradiction /* from formulas */
+next
+  case SAT_Timeout
+  by contradiction /* from formulas */
+qed
+
+lemma algorithm_binding_B [heuristic=o "oracle_agility.py"]:
+  all-traces "∀ pk #i. (SatAcceptB( pk ) @ #i) ⇒ (∃ #k. MCGenB( pk ) @ #k)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pk #i. (SatAcceptB( pk ) @ #i) ∧ ∀ #k. (MCGenB( pk ) @ #k) ⇒ ⊥"
+*/
+simplify
+solve( SatState( pkM, h(<hA, h(pk), Cn>) ) ▶₀ #i )
+  case Launch_case_1
+  by contradiction /* from formulas */
+next
+  case Launch_case_2
+  by contradiction /* from formulas */
+next
+  case SAT_2
+  by contradiction /* from formulas */
+next
+  case SAT_Timeout
+  by contradiction /* from formulas */
+qed
+
+lemma commitments_honest [heuristic=o "oracle_agility.py"]:
+  all-traces "∀ x #i. (SatCommit( x ) @ #i) ⇒ (∃ #j. CommitGen( x ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ x #i. (SatCommit( x ) @ #i) ∧ ∀ #j. (CommitGen( x ) @ #j) ⇒ ⊥"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma no_hijack_agility [heuristic=o "oracle_agility.py"]:
+  all-traces
+  "∀ o n #i. (SatInstall( o, n ) @ #i) ⇒ (∃ #j. MCGen( n ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ o n #i. (SatInstall( o, n ) @ #i) ∧ ∀ #j. (MCGen( n ) @ #j) ⇒ ⊥"
+*/
+simplify
+solve( SAT_W( o, C, n, Cn, kc ) ▶₀ #i )
+  case SAT_1A_case_1
+  by contradiction /* from formulas */
+next
+  case SAT_1A_case_2
+  by contradiction /* from formulas */
+next
+  case SAT_1A_case_3
+  by contradiction /* from formulas */
+next
+  case SAT_1A_case_4
+  by contradiction /* from formulas */
+next
+  case SAT_1A_case_5
+  by contradiction /* from formulas */
+next
+  case SAT_1A_case_6
+  by contradiction /* from formulas */
+next
+  case SAT_1B_case_1
+  by contradiction /* from formulas */
+next
+  case SAT_1B_case_2
+  by contradiction /* from formulas */
+next
+  case SAT_1B_case_3
+  by contradiction /* from formulas */
+next
+  case SAT_1B_case_4
+  by contradiction /* from formulas */
+next
+  case SAT_1B_case_5
+  by contradiction /* from formulas */
+next
+  case SAT_1B_case_6
+  by contradiction /* from formulas */
+qed
+
+lemma executable_switch_to_B [hide_lemma=accept_honest,
+                              hide_lemma=sat_state_honest, hide_lemma=commit_open, heuristic=I]:
+  exists-trace
+  "∃ o pk #i #k.
+    (((((((((SatInstall( o, pk ) @ #i) ∧ (MCGenB( pk ) @ #k)) ∧
+           (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ (#i2 = #i))) ∧
+          (¬(∃ #t. SatTimeout( ) @ #t))) ∧
+         (¬(∃ #r. Resend( ) @ #r))) ∧
+        (¬(∃ x #r. RevealA( x ) @ #r))) ∧
+       (¬(∃ x #r. RevealB( x ) @ #r))) ∧
+      (¬(∃ #r. RevealPsk( ) @ #r))) ∧
+     (∀ #e1 #e2. ((GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2)) ⇒ (#e1 = #e2))) ∧
+    (¬(∃ #g. GenStep( ) @ #g))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ o pk #i #k.
+  (SatInstall( o, pk ) @ #i) ∧ (MCGenB( pk ) @ #k)
+ ∧
+  (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ #i2 = #i) ∧
+  (∀ #t. (SatTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #r. (Resend( ) @ #r) ⇒ ⊥) ∧
+  (∀ x #r. (RevealA( x ) @ #r) ⇒ ⊥) ∧
+  (∀ x #r. (RevealB( x ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevealPsk( ) @ #r) ⇒ ⊥) ∧
+  (∀ #e1 #e2. (GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2) ⇒ #e1 = #e2) ∧
+  (∀ #g. (GenStep( ) @ #g) ⇒ ⊥)"
+*/
+simplify
+solve( MCGenB( pk ) @ #k )
+  case Gen_End
+  solve( SAT_W( o, C, kpkB(~b), Cn, kc ) ▶₀ #i )
+    case SAT_1B_case_1
+    solve( !KU( mac(kdf(<'confirm', ~psk, k1, ~k3, 
+                         <encaps(k1, kpk(~skS)), 
+                          senc(<'B', h(kpk(~a)), kpkB(~b), 'end'>, kdf(<'B', ~psk, k1>))>, 
+                         encaps(~k3, kpkB(~b))>),
+                    'mc')
+           ) @ #vk )
+      case MC_2B
+      solve( MCState( Cprev, h(<h(kpk(~a)), h(kpkB(~b)), 'end'>), alg
+             ) ▶₀ #vr.3 )
+        case Launch
+        solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2 )
+          case MC_1B_case_1
+          solve( !KU( senc(<'B', h(kpk(~a)), kpkB(~b), 'end'>,
+                           kdf(<'B', ~psk, ~k1>))
+                 ) @ #vk.3 )
+            case MC_1B_case_1
+            solve( !KU( senc(encaps(~k3, kpkB(~b)), kdf(<'p2', ~psk, ~k1>))
+                   ) @ #vk.4 )
+              case SAT_1B
+              SOLVED // trace found
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: hashchain_agility2.spthy
+
+  processing time: 9.91s
+  
+  commit_open (all-traces): verified (13 steps)
+  sat_state_honest (all-traces): verified (34 steps)
+  accept_honest (all-traces): verified (40 steps)
+  algorithm_binding_A (all-traces): verified (6 steps)
+  algorithm_binding_B (all-traces): verified (6 steps)
+  commitments_honest (all-traces): verified (2 steps)
+  no_hijack_agility (all-traces): verified (14 steps)
+  executable_switch_to_B (exists-trace): verified (9 steps)
+
+==============================================================================

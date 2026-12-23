@@ -1,0 +1,16 @@
+summary of summaries:
+
+analyzed: hashchain_lms_root.spthy
+
+  processing time: 16.61s
+  
+  commit_open (all-traces): verified (10 steps)
+  reprovision_signed (all-traces): verified (170 steps)
+  no_replay_reprovision (all-traces): verified (177 steps)
+  sat_state_honest (all-traces): verified (139 steps)
+  accept_honest (all-traces): verified (38 steps)
+  no_hijack_lms (all-traces): verified (4 steps)
+  executable_reprovision_then_update (exists-trace): verified (18 steps)
+  root_theft_takes_over (exists-trace): verified (9 steps)
+
+==============================================================================

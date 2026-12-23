@@ -1,0 +1,10 @@
+skip accepted:                         True
+signed: honest accepted / thief refused: True True
+
+on-board storage to authorise MC keys: chain 48 B (C_i) | root 1952 B public key + 4 B counter
+                                                                           bytes  uplink   UHF s  CCSDS s
+Triple-KEM + chained update                                                 7226    3666    8.25     4.42
+Triple-KEM + chained update with skip                                       8442    4882    9.73     5.83
+Triple-KEM + update signed by offline root (ML-DSA-65)                     10487    6927   12.38     8.75
+Triple-KEM + update signed by offline root (SLH-DSA-192s) [size only]      23402   19842   27.89    24.75
+Triple-KEM + update signed by offline root (SLH-DSA-192f) [size only]      42842   39282   51.36    48.87

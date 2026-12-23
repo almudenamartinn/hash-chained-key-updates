@@ -1,0 +1,177 @@
+/*
+ * Hash-chained pre-rotation WITH SKIP (revoking a compromised future key, without signatures).
+ * Same model as n_updates/hashchain_anyn.spthy (any chain length, lost packets, timeouts, resends,
+ * psk and every MC key may leak) plus two rules:
+ *
+ *   MC_Skip_1 / MC_Skip_2   MC jumps from its current key over the next one (pk_a) straight to pk_b.
+ *                           It sends pk_a (public), pk_b and C_b; no secret of pk_a is used.
+ *   SAT_Skip_1 / SAT_Skip_2 the satellite checks TWO links: stored C == h(<pk_a, h(<pk_b, C_b>)>),
+ *                           then installs pk_b and stores C_b. pk_a is never installed.
+ *
+ * Packet 1 of a skip is tagged 'skip' and uses its own key-derivation label, so it can never be
+ * read as a normal update.
+ */
+theory HashChain_PreRotation_Skip
+begin
+
+builtins: hashing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction LaunchOnce:
+  "All #i #j. Launch() @ i & Launch() @ j ==> #i = #j"
+
+rule Gen_End:
+  [ Fr(~sk) ]
+  --[ MCGen(kpk(~sk)), CommitGen('end'), GenEnd() ]->
+  [ Chain(~sk, 'end'), !MCNext(~sk) ]
+
+rule Gen_Step:
+  let C = h(<kpk(sk), Ca>) in
+  [ Chain(sk, Ca), Fr(~s) ]
+  --[ MCGen(kpk(~s)), CommitGen(C), GenStep() ]->
+  [ Chain(~s, C), !Succ(~s, sk, Ca), !MCNext(~s) ]
+
+rule Launch:
+  [ Chain(~sk0, C1), Fr(~skS), Fr(~psk) ]
+  --[ Launch(), SatSt(kpk(~sk0), C1) ]->
+  [ SatState(kpk(~sk0), C1), !SatLtk(~skS), !SatPub(kpk(~skS)),
+    MCState(~sk0, C1), !MCCur(~sk0), !Psk(~psk),
+    Out(kpk(~skS)), Out(kpk(~sk0)) ]
+
+rule Reveal_MC_Current:
+  [ !MCCur(sk) ] --[ RevealCur(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_MC_Next:
+  [ !MCNext(sk) ] --[ RevealNext(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+// ---------------------------------------------------------------- normal update (unchanged)
+rule MC_1:
+  let m1 = <encaps(~k1, pkS), senc(<kpk(~nxt), Cn>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, Ccur), !Succ(~cur, ~nxt, Cn), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  -->
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1), Out(m1) ]
+
+rule MC_2:
+  let c3 = encaps(k3, kpk(~nxt))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~nxt)) ]->
+  [ MCState(~nxt, Cn), !MCCur(~nxt), Out(mac(kc, 'mc')) ]
+
+rule MC_Resend_1:
+  let m1 = <encaps(~k1, pkS), senc(<kpk(~cur), Ccur>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, Ccur), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ Resend() ]->
+  [ MC_RW(~cur, Ccur, ~k1, m1), Out(m1) ]
+
+rule MC_Resend_2:
+  let c3 = encaps(k3, kpk(~cur))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_RW(~cur, Ccur, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ Recovered(kpk(~cur)) ]->
+  [ MCState(~cur, Ccur), Out(mac(kc, 'mc')) ]
+
+rule SAT_1:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<pkN, Cn>, kdf(<p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, h(<pkN, Cn>)), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn) ]->
+  [ SAT_W(pkM, h(<pkN, Cn>), pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, C, pkN, Cn, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkN), SatCommit(Cn), SatSt(pkN, Cn) ]->
+  [ SatState(pkN, Cn) ]
+
+rule SAT_Timeout:
+  [ SAT_W(pkM, C, pkN, Cn, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- skip: jump over pk_a to pk_b
+// !Succ(cur, a, Ca): Ccur = h(<kpk(a), Ca>);  !Succ(a, b, Cb): Ca = h(<kpk(b), Cb>)
+rule MC_Skip_1:
+  let m1 = <encaps(~k1, pkS), senc(<'skip', kpk(~a), kpk(~b), Cb>, kdf(<'skip', p, ~k1>))> in
+  [ MCState(~cur, Ccur), !Succ(~cur, ~a, Ca), !Succ(~a, ~b, Cb), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ MCSkipStart(kpk(~a)) ]->
+  [ MC_SW(~cur, Ccur, ~b, Cb, ~k1, m1), Out(m1) ]
+
+rule MC_Skip_2:
+  let c3 = encaps(k3, kpk(~b))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_SW(~cur, Ccur, ~b, Cb, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~b)) ]->
+  [ MCState(~b, Cb), !MCCur(~b), Out(mac(kc, 'mc')) ]
+
+rule SAT_Skip_1:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<'skip', pkA, pkB, Cb>, kdf(<'skip', p, k1>))
+      C   = h(<pkA, h(<pkB, Cb>)>)
+      c3  = encaps(~k3, pkB)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, C), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkB, Cb), SatAcceptSkip(pkA, h(<pkB, Cb>)) ]->
+  [ SAT_SW(pkM, C, pkA, pkB, Cb, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_Skip_2:
+  [ SAT_SW(pkM, C, pkA, pkB, Cb, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkB), SatSkip(pkA), SatCommit(Cb), SatSt(pkB, Cb) ]->
+  [ SatState(pkB, Cb) ]
+
+rule SAT_Skip_Timeout:
+  [ SAT_SW(pkM, C, pkA, pkB, Cb, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- lemmas
+
+// Helper: opening one link of a launch commitment gives the next launch commitment (generated
+// earlier) and an MC key.
+lemma commit_open [reuse]:
+  "All pk Ca #i. CommitGen(h(<pk, Ca>)) @ i ==>
+     (Ex #j. CommitGen(Ca) @ j & #j < #i) & (Ex #k. MCGen(pk) @ k)"
+
+// State invariant: every commitment the satellite holds (at launch, after an install, after a
+// timeout, through normal updates and skips) is a launch commitment.
+lemma sat_state_honest [use_induction, reuse, heuristic=o "oracle_state.py"]:
+  "All pk C #i. SatSt(pk, C) @ i ==> (Ex #j. CommitGen(C) @ j)"
+
+// Every key and commitment the satellite accepts belongs to the launch chain.
+lemma accept_honest [reuse, heuristic=o "oracle_state.py"]:
+  "All pk C #i. SatAccept(pk, C) @ i ==> (Ex #j. CommitGen(C) @ j) & (Ex #k. MCGen(pk) @ k)"
+
+// The skipped key and the link it was checked against are on the launch chain too.
+lemma skip_checks_honest [heuristic=o "oracle_state.py"]:
+  "All a C #i. SatAcceptSkip(a, C) @ i ==> (Ex #j. CommitGen(C) @ j) & (Ex #k. MCGen(a) @ k)"
+
+lemma commitments_honest [heuristic=o "oracle_state.py"]:
+  "All x #i. SatCommit(x) @ i ==> (Ex #j. CommitGen(x) @ j)"
+
+// Main result, now with skips: the satellite only installs MC keys, even if the psk and ALL
+// MC keys leak.
+lemma no_hijack_hashchain [heuristic=o "oracle_state.py"]:
+  "All o n #i. SatInstall(o, n) @ i ==> (Ex #j. MCGen(n) @ j)"
+
+// Sanity: a skip over one key completes with no leaks (one chain: pk0, pk_a, pk_b), as the
+// satellite's first and only install, with no timeout or resend.
+lemma executable_skip [hide_lemma=accept_honest, hide_lemma=sat_state_honest, hide_lemma=commit_open, hide_lemma=skip_checks_honest, heuristic=o "oracle_exec.py"]:
+  exists-trace
+  "Ex a o b #s #i. SatSkip(a) @ s & SatInstall(o, b) @ i & #s = #i
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #r. Resend() @ r)
+     & not (Ex x #r. RevealCur(x) @ r) & not (Ex x #r. RevealNext(x) @ r) & not (Ex #r. RevealPsk() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)
+     & not (Ex #g0 #g1 #g2. GenStep() @ g0 & GenStep() @ g1 & GenStep() @ g2 & #g0 < #g1 & #g1 < #g2)"
+
+end

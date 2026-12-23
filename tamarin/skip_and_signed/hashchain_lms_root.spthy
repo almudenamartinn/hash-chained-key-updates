@@ -1,0 +1,198 @@
+/*
+ * LIMIT 3 (nothing new after launch): the emergency signing root (LMS), modelled on top of the verified
+ * hash chain. The chain and update rules are those of hashchain_evict3.spthy (commitments stored as
+ * preimages, timeouts and resends on both sides, every ground key, the psk and the satellite's key may
+ * leak), without its ordinary-handshake rules. Two rules are added.
+ *
+ * The satellite stores the HASH of the root public key and a counter. A re-provisioning message
+ * <counter, pk0', C1', root pk, signature> replaces the stored key and commitment with the top of a new
+ * chain if: the root pk opens the stored hash, the counter is the next one, and the signature verifies.
+ * As in keychain.py (check_reprovision), where the counter must grow and a replay is refused.
+ * The root is a signature in the symbolic model: LMS's one-time state is not modelled.
+ * The re-provisioning message travels unprotected here (a stronger attacker than in the implementation,
+ * where it rides inside the handshake).
+ * STATUS: VERIFIED 20 Dec 2026 (Tamarin 1.12.0): all 8 lemmas in one run, 16 s, no wellformedness warning.
+ * Proof notes: rules and preimage trick of hashchain_evict3.spthy (with the rules of hashchain_anyn.spthy
+ * the root's secret was searched inside commitments without end); the invariant is stated for runs in
+ * which the root does not leak; oracle_lms.py for the root lemmas, Tamarin's heuristic s / I elsewhere.
+ */
+theory HashChain_LMS_Root
+begin
+
+builtins: hashing, signing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2, s/1
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction LaunchOnce:
+  "All #i #j. Launch() @ i & Launch() @ j ==> #i = #j"
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ i ==> x = y"
+
+// ---------------------------------------------------------------- chain generation (as in evict3)
+rule Gen_End:
+  [ Fr(~sk) ]
+  --[ MCGen(kpk(~sk)), GenKey(~sk), CommitGen(h('end')), GenEnd() ]->
+  [ Chain(~sk, 'end'), !MCNext(~sk) ]
+
+rule Gen_Step:
+  let Ca = h(Pa)
+      C  = h(<kpk(sk), Ca>)
+  in
+  [ Chain(sk, Pa), Fr(~s) ]
+  --[ MCGen(kpk(~s)), GenKey(~s), CommitGen(C), GenStep() ]->
+  [ Chain(~s, <kpk(sk), Ca>), !Succ(~s, sk, Pa), !MCNext(~s) ]
+
+rule Launch:
+  let C1 = h(P1) in
+  [ Chain(~sk0, P1), Fr(~skS), Fr(~psk), Fr(~r) ]
+  --[ Launch(), SatSt(kpk(~sk0), C1) ]->
+  [ SatState(kpk(~sk0), C1), SatRootCtr('zero'), !SatRoot(h(pk(~r))), !SatLtk(~skS), !SatPub(kpk(~skS)),
+    MCState(~sk0, P1), !MCCur(~sk0), !Psk(~psk), !RootSk(~r), RootCtr('zero'),
+    Out(kpk(~skS)), Out(kpk(~sk0)), Out(pk(~r)) ]
+
+rule Reveal_Root:
+  [ !RootSk(r) ] --[ RevealRoot() ]-> [ Out(r) ]
+
+// ---------------------------------------------------------------- emergency root (LMS)
+// Offline ceremony: the root signs the top of a NEW chain (its first key and first commitment) with
+// the next counter value; mission control then runs that chain.
+rule Root_Reprovision:
+  let C1  = h(P1)
+      msg = <'reprovision', s(c), kpk(~sk0), C1> in
+  [ Chain(~sk0, P1), !RootSk(r), RootCtr(c) ]
+  --[ RootSigned(kpk(~sk0), C1, s(c)) ]->
+  [ RootCtr(s(c)), MCState(~sk0, P1), !MCCur(~sk0),
+    Out(<s(c), kpk(~sk0), C1, pk(r), sign(msg, r)>) ]
+
+// The satellite: the root public key must open the stored digest, the counter must be the next one,
+// and the signature must verify. Then the new key and commitment replace the stored ones.
+rule SAT_Reprovision:
+  [ SatState(pkM, Cold), SatRootCtr(cnt), !SatRoot(hr), In(<s(cnt), pkN, Cn, rpk, sig>) ]
+  --[ Eq(h(rpk), hr), Eq(verify(sig, <'reprovision', s(cnt), pkN, Cn>, rpk), true),
+      SatReprov(pkN, Cn, s(cnt)), SatSt(pkN, Cn) ]->
+  [ SatState(pkN, Cn), SatRootCtr(s(cnt)) ]
+
+// ---------------------------------------------------------------- leaks
+rule Reveal_MC_Current:
+  [ !MCCur(sk) ] --[ RevealCur(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_MC_Next:
+  [ !MCNext(sk) ] --[ RevealNext(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+rule Reveal_Sat:                                            // new
+  [ !SatLtk(sk) ] --[ RevealSat() ]-> [ Out(sk) ]
+
+// ---------------------------------------------------------------- key update (as in anyn)
+rule MC_1:
+  let Cn = h(Pn)
+      m1 = <encaps(~k1, pkS), senc(<kpk(~nxt), Cn>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, Pcur), !Succ(~cur, ~nxt, Pn), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  -->
+  [ MC_W(~cur, Pcur, ~nxt, Pn, ~k1, m1), Out(m1) ]
+
+rule MC_2:
+  let c3 = encaps(k3, kpk(~nxt))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~nxt)) ]->
+  [ MCState(~nxt, Cn), !MCCur(~nxt), Out(mac(kc, 'mc')) ]
+
+rule MC_Timeout:                                            // new: packet 2 never arrived
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1) ]
+  --[ MCTimeout() ]->
+  [ MCState(~cur, Ccur) ]
+
+rule MC_Resend_1:
+  let Ccur = h(Pcur)
+      m1 = <encaps(~k1, pkS), senc(<kpk(~cur), Ccur>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, Pcur), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ Resend() ]->
+  [ MC_RW(~cur, Pcur, ~k1, m1), Out(m1) ]
+
+rule MC_Resend_2:
+  let c3 = encaps(k3, kpk(~cur))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_RW(~cur, Ccur, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ Recovered(kpk(~cur)) ]->
+  [ MCState(~cur, Ccur), Out(mac(kc, 'mc')) ]
+
+rule MC_Resend_Timeout:                                     // new
+  [ MC_RW(~cur, Ccur, ~k1, m1) ]
+  --[ MCTimeout() ]->
+  [ MCState(~cur, Ccur) ]
+
+rule SAT_1:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<pkN, Cn>, kdf(<p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, h(<pkN, Cn>)), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn) ]->
+  [ SAT_W(pkM, h(<pkN, Cn>), pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, C, pkN, Cn, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkN), SatCommit(Cn), SatSt(pkN, Cn) ]->
+  [ SatState(pkN, Cn) ]
+
+rule SAT_Timeout:
+  [ SAT_W(pkM, C, pkN, Cn, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- lemmas
+lemma commit_open [reuse]:
+  "All pk Ca #i. CommitGen(h(<pk, Ca>)) @ i ==>
+     (Ex #j. CommitGen(Ca) @ j & #j < #i) & (Ex #k. MCGen(pk) @ k)"
+
+// A re-provisioning is accepted only if the root signed exactly it, unless the root leaked before.
+lemma reprovision_signed [reuse, hide_lemma=commit_open, hide_lemma=sat_state_honest, heuristic=o "oracle_lms.py"]:
+  "All pk C c #i. SatReprov(pk, C, c) @ i ==>
+     (Ex #j. RootSigned(pk, C, c) @ j & #j < #i) | (Ex #r. RevealRoot() @ r & #r < #i)"
+
+// No rollback: the same counter value is never accepted twice, so an old re-provisioning cannot be replayed.
+lemma no_replay_reprovision [use_induction, hide_lemma=commit_open, hide_lemma=sat_state_honest, heuristic=o "oracle_lms.py"]:
+  "All p1 p2 C1 C2 c #i #j. SatReprov(p1, C1, c) @ i & SatReprov(p2, C2, c) @ j ==> #i = #j"
+
+// State invariant: in every run in which the root does not leak, whatever the satellite holds is a
+// ground commitment and a ground key.
+lemma sat_state_honest [use_induction, reuse, heuristic=s]:
+  "All pk C #i. SatSt(pk, C) @ i & not (Ex #r. RevealRoot() @ r) ==>
+     (Ex #j. CommitGen(C) @ j) & (Ex #k. MCGen(pk) @ k)"
+
+lemma accept_honest [heuristic=o "oracle_lms.py"]:
+  "All pk C #i. SatAccept(pk, C) @ i & not (Ex #r. RevealRoot() @ r) ==>
+     (Ex #j. CommitGen(C) @ j) & (Ex #k. MCGen(pk) @ k)"
+
+// Main result: with the psk, every ground key and the satellite's key revealed, the satellite installs
+// only ground keys, unless the root leaked.
+lemma no_hijack_lms [heuristic=o "oracle_lms.py"]:
+  "All o n #i. SatInstall(o, n) @ i & not (Ex #r. RevealRoot() @ r) ==> (Ex #j. MCGen(n) @ j)"
+
+// Sanity: the root re-provisions the satellite with a new chain, and an update on that chain completes
+// (two chains: the launch chain and the new one, so up to two Gen_End; the new chain has one Gen_Step).
+lemma executable_reprovision_then_update [hide_lemma=commit_open, hide_lemma=sat_state_honest, hide_lemma=reprovision_signed, heuristic=I]:
+  exists-trace
+  "Ex p C c o n #r #i. SatReprov(p, C, c) @ r & SatInstall(o, n) @ i & #r < #i & o = p
+     & (All a b d #r2. SatReprov(a, b, d) @ r2 ==> #r2 = #r)
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex #q. RevealRoot() @ q) & not (Ex x #q. RevealCur(x) @ q) & not (Ex x #q. RevealNext(x) @ q)
+     & not (Ex #q. RevealPsk() @ q) & not (Ex #q. RevealSat() @ q)
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #t. MCTimeout() @ t) & not (Ex #t. Resend() @ t)
+     & (All #e1 #e2 #e3. GenEnd() @ e1 & GenEnd() @ e2 & GenEnd() @ e3 ==> (#e1 = #e2 | #e1 = #e3 | #e2 = #e3))
+     & (All #g1 #g2. GenStep() @ g1 & GenStep() @ g2 ==> #g1 = #g2)"
+
+// The price of the root: whoever steals it installs a commitment of its own.
+lemma root_theft_takes_over [hide_lemma=commit_open, hide_lemma=sat_state_honest, hide_lemma=reprovision_signed, heuristic=o "oracle_lms.py"]:
+  exists-trace
+  "Ex p C c #i. SatReprov(p, C, c) @ i & not (Ex #j. CommitGen(C) @ j)
+     & (All a b d #r2. SatReprov(a, b, d) @ r2 ==> #r2 = #i)"
+
+end

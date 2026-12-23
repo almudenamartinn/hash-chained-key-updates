@@ -1,0 +1,16 @@
+summary of summaries:
+
+analyzed: hashchain_agility2.spthy
+
+  processing time: 9.91s
+  
+  commit_open (all-traces): verified (13 steps)
+  sat_state_honest (all-traces): verified (34 steps)
+  accept_honest (all-traces): verified (40 steps)
+  algorithm_binding_A (all-traces): verified (6 steps)
+  algorithm_binding_B (all-traces): verified (6 steps)
+  commitments_honest (all-traces): verified (2 steps)
+  no_hijack_agility (all-traces): verified (14 steps)
+  executable_switch_to_B (exists-trace): verified (9 steps)
+
+==============================================================================

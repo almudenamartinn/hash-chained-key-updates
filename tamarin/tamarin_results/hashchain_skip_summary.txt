@@ -1,0 +1,15 @@
+summary of summaries:
+
+analyzed: hashchain_skip.spthy
+
+  processing time: 18.10s
+  
+  commit_open (all-traces): verified (10 steps)
+  sat_state_honest (all-traces): verified (52 steps)
+  accept_honest (all-traces): verified (36 steps)
+  skip_checks_honest (all-traces): verified (18 steps)
+  commitments_honest (all-traces): verified (4 steps)
+  no_hijack_hashchain (all-traces): verified (15 steps)
+  executable_skip (exists-trace): verified (12 steps)
+
+==============================================================================

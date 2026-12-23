@@ -1,0 +1,252 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory Control_NoHashCheck] Theory loaded
+[Theory Control_NoHashCheck] Theory translated
+[Theory Control_NoHashCheck] Derivation checks started
+[Theory Control_NoHashCheck] Derivation checks ended
+[Theory Control_NoHashCheck] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+theory Control_NoHashCheck
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: decaps/2, encaps/2, fst/1, h/1, kdf/1, kpk/1, mac/2, pair/2,
+           sdec/2, senc/2, snd/1
+equations:
+    decaps(sk, encaps(k, kpk(sk))) = k,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(m, k), k) = m,
+    snd(<x.1, x.2>) = x.2
+
+restriction SetupOnce:
+  "∀ #i #j. ((Setup( ) @ #i) ∧ (Setup( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Setup( ) @ #i) ∧ (Setup( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) Setup:
+   [ Fr( ~skS ), Fr( ~sk0 ), Fr( ~sk1 ), Fr( ~sk2 ), Fr( ~sk3 ), Fr( ~psk )
+   ]
+  --[
+  Setup( ), MCGen( kpk(~sk0) ), MCGen( kpk(~sk1) ), MCGen( kpk(~sk2) ),
+  MCGen( kpk(~sk3) ),
+  CommitGen( h(<kpk(~sk1), h(<kpk(~sk2), h(<kpk(~sk3), 'end'>)>)>) ),
+  CommitGen( h(<kpk(~sk2), h(<kpk(~sk3), 'end'>)>) ),
+  CommitGen( h(<kpk(~sk3), 'end'>) ), CommitGen( 'end' ),
+  SatSt( kpk(~sk0), h(<kpk(~sk1), h(<kpk(~sk2), h(<kpk(~sk3), 'end'>)>)>) )
+  ]->
+   [
+   SatState( kpk(~sk0),
+             h(<kpk(~sk1), h(<kpk(~sk2), h(<kpk(~sk3), 'end'>)>)>)
+   ),
+   !SatLtk( ~skS ), !SatPub( kpk(~skS) ),
+   MCState( ~sk0, h(<kpk(~sk1), h(<kpk(~sk2), h(<kpk(~sk3), 'end'>)>)>) ),
+   !Succ( ~sk0, ~sk1, h(<kpk(~sk2), h(<kpk(~sk3), 'end'>)>) ),
+   !Succ( ~sk1, ~sk2, h(<kpk(~sk3), 'end'>) ), !Succ( ~sk2, ~sk3, 'end' ),
+   !MCCur( ~sk0 ), !MCNext( ~sk1 ), !MCNext( ~sk2 ), !MCNext( ~sk3 ),
+   !Psk( ~psk ), Out( kpk(~skS) ), Out( kpk(~sk0) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_MC_Current:
+   [ !MCCur( sk ) ] --[ RevealCur( kpk(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_MC_Next:
+   [ !MCNext( sk ) ] --[ RevealNext( kpk(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Psk:
+   [ !Psk( p ) ] --[ RevealPsk( ) ]-> [ Out( p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_1:
+   [
+   MCState( ~cur, Ccur ), !Succ( ~cur, ~nxt, Cn ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  -->
+   [
+   MC_W( ~cur, Ccur, ~nxt, Cn, ~k1,
+         <encaps(~k1, pkS), senc(<kpk(~nxt), Cn>, kdf(<p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), senc(<kpk(~nxt), Cn>, kdf(<p, ~k1>))> )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_2:
+   [
+   MC_W( ~cur, Ccur, ~nxt, Cn, ~k1, m1 ),
+   In( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ MCSwitch( kpk(~nxt) ) ]->
+   [
+   MCState( ~nxt, Cn ), !MCCur( ~nxt ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpk(~nxt))>), 'mc') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_1:
+   [
+   SatState( pkM, C ),
+   In( <encaps(k1, kpk(skS)), senc(<pkN, Cn>, kdf(<p, k1>))> ),
+   !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+   ]
+  --[ SatAccept( pkN, Cn ) ]->
+   [
+   SAT_W( pkM, C, pkN, Cn,
+          kdf(<'confirm', p, k1, ~k3, 
+               <encaps(k1, kpk(skS)), senc(<pkN, Cn>, kdf(<p, k1>))>, encaps(~k3, pkN)>)
+   ),
+   Out( senc(encaps(~k3, pkN), kdf(<'p2', p, k1>)) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_2:
+   [ SAT_W( pkM, C, pkN, Cn, kc ), In( mac(kc, 'mc') ) ]
+  --[ SatInstall( pkM, pkN ), SatCommit( Cn ), SatSt( pkN, Cn ) ]->
+   [ SatState( pkN, Cn ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+lemma commitments_honest:
+  all-traces "∀ x #i. (SatCommit( x ) @ #i) ⇒ (∃ #j. CommitGen( x ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ x #i. (SatCommit( x ) @ #i) ∧ ∀ #j. (CommitGen( x ) @ #j) ⇒ ⊥"
+*/
+simplify
+solve( SAT_W( pkM, C, pkN, x, kc ) ▶₀ #i )
+  case SAT_1_case_1
+  solve( !KU( mac(kdf(<'confirm', ~psk, k1, ~k3, 
+                       <encaps(k1, kpk(~skS)), senc(<pkN, x>, kdf(<~psk, k1>))>, 
+                       encaps(~k3, pkN)>),
+                  'mc')
+         ) @ #vk )
+    case c_mac
+    solve( !KU( kdf(<'confirm', ~psk, k1, ~k3, 
+                     <encaps(k1, kpk(~skS)), senc(<pkN, x>, kdf(<~psk, k1>))>, 
+                     encaps(~k3, pkN)>)
+           ) @ #vk.4 )
+      case c_kdf
+      solve( !KU( ~psk ) @ #vk.10 )
+        case Reveal_Psk
+        solve( !KU( ~k3 ) @ #vk.14 )
+          case SAT_1
+          solve( !KU( encaps(k1, kpk(~skS)) ) @ #vk.11 )
+            case c_encaps
+            solve( !KU( senc(<kpk(sk), x>, kdf(<~psk, k1>)) ) @ #vk.15 )
+              case c_senc
+              solve( !KU( kdf(<~psk, k1>) ) @ #vk.23 )
+                case c_kdf
+                solve( !KU( kpk(sk) ) @ #vk.24 )
+                  case Setup_case_2
+                  solve( !KU( ~sk0 ) @ #vk.21 )
+                    case Reveal_MC_Current
+                    solve( !KU( encaps(~k3, kpk(~sk0)) ) @ #vk.13 )
+                      case SAT_1
+                      solve( !KU( kpk(~skS) ) @ #vk.24 )
+                        case Setup
+                        SOLVED // trace found
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma no_hijack_hashchain:
+  all-traces
+  "∀ o n #i. (SatInstall( o, n ) @ #i) ⇒ (∃ #j. MCGen( n ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ o n #i. (SatInstall( o, n ) @ #i) ∧ ∀ #j. (MCGen( n ) @ #j) ⇒ ⊥"
+*/
+simplify
+solve( SAT_W( o, C, n, Cn, kc ) ▶₀ #i )
+  case SAT_1_case_1
+  solve( !KU( mac(kdf(<'confirm', ~psk, k1, ~k3, 
+                       <encaps(k1, kpk(~skS)), senc(<n, Cn>, kdf(<~psk, k1>))>, encaps(~k3, n)
+                      >),
+                  'mc')
+         ) @ #vk )
+    case c_mac
+    solve( !KU( kdf(<'confirm', ~psk, k1, ~k3, 
+                     <encaps(k1, kpk(~skS)), senc(<n, Cn>, kdf(<~psk, k1>))>, encaps(~k3, n)>)
+           ) @ #vk.4 )
+      case c_kdf
+      solve( !KU( ~psk ) @ #vk.10 )
+        case Reveal_Psk
+        solve( !KU( ~k3 ) @ #vk.14 )
+          case SAT_1
+          solve( !KU( encaps(k1, kpk(~skS)) ) @ #vk.11 )
+            case c_encaps
+            solve( !KU( senc(<kpk(sk), Cn>, kdf(<~psk, k1>)) ) @ #vk.15 )
+              case c_senc
+              solve( !KU( kdf(<~psk, k1>) ) @ #vk.23 )
+                case c_kdf
+                solve( !KU( kpk(sk) ) @ #vk.24 )
+                  case c_kpk
+                  solve( !KU( encaps(~k3, kpk(sk)) ) @ #vk.12 )
+                    case SAT_1
+                    solve( !KU( kpk(~skS) ) @ #vk.24 )
+                      case Setup
+                      SOLVED // trace found
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: control_no_hash_check.spthy
+
+  processing time: 4.79s
+  
+  commitments_honest (all-traces): falsified - found trace (14 steps)
+  no_hijack_hashchain (all-traces): falsified - found trace (13 steps)
+
+==============================================================================

@@ -1,0 +1,2073 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory KEMTLS_PDK_Chain_Fixed] Theory loaded
+[Theory KEMTLS_PDK_Chain_Fixed] Theory translated
+[Theory KEMTLS_PDK_Chain_Fixed] Derivation checks started
+[Theory KEMTLS_PDK_Chain_Fixed] Derivation checks ended
+[Theory KEMTLS_PDK_Chain_Fixed] Theory closed
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+[Saturating Sources] Step 1 (Max 5)
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: STORE_W2( o, C, n, Cn, kc ) ▶₀ #i
+1: !KU( mac(kc, 'srv') ) @ #vk
+2: CommitGen( Cn ) @ #j
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: StoreSt( pk, C ) @ #i
+1:  (last(#i))  ∥ (∃ #j. (CommitGen( C ) @ #j) ∧ ¬(last(#j)))
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: STORE_W2( a, C, b, Cn, kc ) ▶₀ #i
+1: !KU( mac(kc, 'srv') ) @ #vk
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ) ▶₀ #i
+1: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (#i < #k)  ∥ (#k < #i)
+1: SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ) ▶₀ #i
+2: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+3: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+4: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+3
+2
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0:  (∀ #j. (CommitGen( C ) @ #j) ⇒ ⊥)  ∥ (∀ #k. (KeyGen( pk ) @ #k) ⇒ ⊥)
+1: STORE_W1( pkS, h(<pk, C>), ~ke, ~k1 ) ▶₀ #i
+2: !KU( encaps(k2, kpk(~ke)) ) @ #vk.1
+3: !KU( senc(<pk, C>, kdf(<'hs', ~k1, k2>)) ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: STORE_W1( pkS, h(<pk, C>), ~ke, ~k1 ) ▶₀ #i
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.1
+2: !KU( senc(<pk, C>, kdf(<'hs', ~k1, k2>)) ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ) ▶₀ #i
+1: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+2: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+3: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: STORE_W1( pkS, h(<pk, C>), ~ke, ~k1 ) ▶₀ #i
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.1
+2: !KU( senc(<pk, C>, kdf(<'hs', ~k1, k2>)) ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ) ▶₀ #i
+1: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+2: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+3: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: STORE_W1( a, h(<b, Cn>), ~ke, ~k1 ) ▶₀ #vr
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: StoreSt( pk, C ) @ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: STORE_W2( pkS, C, pk, C.1, kc ) ▶₀ #i
+1: !KU( mac(kc, 'srv') ) @ #vk
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: STORE_W1( pk, C, ~ke, ~k1 ) ▶₀ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: Chain( ~sk0, P1 ) ▶₀ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: Chain( ~nxt, Pn ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: STORE_W2( pk, C, pkN, Cn, kc ) ▶₀ #i
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: !KU( encaps(k3.2, kpk(~cur)) ) @ #vk.5
+5: SRV_W( ~cur.2, Pcur.2, ~cur, Pcur, k1.2, ~k2.2, ~r.1 ) ▶₀ #vr.1
+6: Chain( ~nxt, Pn ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+5
+0
+2
+3
+4
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: SRV_W( ~cur, Pcur, ~nxt.2, Pn.2, k1.2, ~k2.2, ~r.1 ) ▶₀ #vr.1
+5: Chain( ~nxt, Pn ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+4
+0
+2
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: !KU( encaps(k1.2, kpk(~old)) ) @ #vk.6
+5: !KU( encaps(k3.2, kpk(~cur)) ) @ #vk.8
+6: Chain( ~nxt, Pn ) ▶₀ #vr.2
+7: SrvState( ~cur, Pcur ) ▶₀ #vr.4
+8: SRV_W( ~old, Pcur.2, ~cur, Pn.2, k1.3, ~k2.3, ~r.1 ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+8
+0
+2
+3
+4
+5
+6
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: STORE_W1( pkS, h(<a, h(<b, Cn>)>), ~ke.1, ~k1.1 ) ▶₀ #vr.3
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+0
+1
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, pk, C>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<pk, C>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: STORE_W1( pkS, h(<pk, C>), ~ke, ~k1 ) ▶₀ #vr
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, kpk(sk), h(Pa)>), 'srv')) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<kpk(sk), h(Pa)>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: Chain( sk, Pa ) ▶₀ #vr.3
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: !KU( encaps(k3.2, kpk(~cur)) ) @ #vk.5
+5: !KU( encaps(k1.2, kpk(~old)) ) @ #vk.7
+6: !KU( encaps(k3.3, kpk(~cur)) ) @ #vk.9
+7: Chain( ~nxt, Pn ) ▶₀ #vr.2
+8: SrvState( ~cur, Pcur ) ▶₀ #vr.4
+9: SRV_W( ~old, Pcur.2, ~cur, Pn.2, k1.3, ~k2.3, ~r.1 ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+9
+0
+2
+3
+4
+5
+6
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, kpk(~sk), h('end')>), 'srv')) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, kpk(sk), h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<kpk(sk), h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>))) @ #vk.7
+6: Chain( sk, <b, Cn> ) ▶₀ #vr.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+0
+1
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, pkS,               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<pkS, h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: STORE_W1( pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>), ~ke.2, ~k1.2) ▶₀ #vr.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k2, kpk(~ke)) ) @ #vk.1
+1: !KU( senc(<pkN, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.2
+2: STORE_W1( pk, h(<pkN, Cn>), ~ke, ~k1 ) ▶₀ #vr
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k2, kpk(~ke)) ) @ #vk.2
+1: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+2: !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4
+3: SRV_W( ~cur, Pcur, ~sk, 'end', ~k1, ~k2, ~r ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+1: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+2: !KU( kdf(<'confirm', ~k1, k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: Chain( ~nxt, Pn ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: !KU( encaps(k3.2, kpk(~cur)) ) @ #vk.5
+5: SRV_W( ~cur.2, Pcur.2, ~cur, Pcur, k1.2, ~k2.2, ~r.1 ) ▶₀ #vr.1
+6: Chain( ~nxt, Pn ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+5
+0
+2
+3
+4
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: !KU( encaps(k1.2, kpk(~old)) ) @ #vk.6
+5: !KU( encaps(k3.2, kpk(~cur)) ) @ #vk.8
+6: Chain( ~nxt, Pn ) ▶₀ #vr.2
+7: SrvState( ~cur, Pcur ) ▶₀ #vr.4
+8: SRV_W( ~old, Pcur.2, ~cur, Pn.2, k1.3, ~k2.3, ~r.1 ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+8
+0
+2
+3
+4
+5
+6
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: SRV_W( ~cur, Pcur, ~nxt.2, Pn.2, k1.2, ~k2.2, ~r.1 ) ▶₀ #vr.1
+5: Chain( ~nxt, Pn ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+4
+0
+2
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k3, kpk(~nxt)) ) @ #vk
+1: SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k
+2: !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1
+3: !KU( encaps(k1, kpk(~cur)) ) @ #vk.3
+4: !KU( encaps(k3.2, kpk(~cur)) ) @ #vk.5
+5: !KU( encaps(k1.2, kpk(~old)) ) @ #vk.7
+6: !KU( encaps(k3.3, kpk(~cur)) ) @ #vk.9
+7: Chain( ~nxt, Pn ) ▶₀ #vr.2
+8: SrvState( ~cur, Pcur ) ▶₀ #vr.4
+9: SRV_W( ~old, Pcur.2, ~cur, Pn.2, k1.3, ~k2.3, ~r.1 ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+9
+0
+2
+3
+4
+5
+6
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k2, kpk(~ke)) ) @ #vk.2
+1: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+2: !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4
+3: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k2, kpk(~ke)) ) @ #vk.2
+1: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+2: !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4
+3: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+4: !KU( encaps(k3.1, kpk(~cur)) ) @ #vk.8
+5: SRV_W( ~cur.1, Pcur.1, ~cur, Pcur, k1.1, ~k2.1, ~r.1 ) ▶₀ #vr.7
+6: Chain( ~sk, 'end' ) ▶₀ #vr.8
+7:  (#vr.3 = #vr.8)  ∥ (#vr.8 < #vr.3)
+8:  (#vr.8 = #vr.3)  ∥ (#vr.3 < #vr.8)
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+6
+0
+1
+2
+3
+4
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+1: !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4
+2: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+3: !KU( kpk(~ke) ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+1: !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4
+2: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+3: !KU( ~k2 ) @ #vk.8
+4: !KU( kpk(~ke) ) @ #vk.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k2, kpk(~ke)) ) @ #vk.2
+1: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+2: !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4
+3: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+4: !KU( encaps(k3.1, kpk(~cur)) ) @ #vk.8
+5: Chain( ~sk, 'end' ) ▶₀ #vr.8
+6:  (#vr.3 = #vr.8)  ∥ (#vr.8 < #vr.3)
+7:  (#vr.8 = #vr.3)  ∥ (#vr.3 < #vr.8)
+8: !KU( encaps(k1.1, kpk(~cur.1)) ) @ #vk.10
+9: !KU( encaps(k3.2, kpk(~cur.1)) ) @ #vk.12
+10: SRV_W( ~cur.2, Pcur.2, ~cur.1, Pcur.1, k1.2, ~k2.2, ~r.2) ▶₀ #vr.11
+11: Chain( ~cur, Pcur ) ▶₀ #vr.12
+12:  (#vr.3 = #vr.12)  ∥ (#vr.12 < #vr.3)
+13:  (#vr.8 = #vr.12)  ∥ (#vr.12 < #vr.8)
+14:  (#vr.12 = #vr.3)  ∥ (#vr.3 < #vr.12)
+15:  (#vr.12 = #vr.8)  ∥ (#vr.8 < #vr.12)
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+10
+11
+0
+1
+2
+3
+4
+8
+9
+6
+7
+12
+13
+14
+15
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+1: !KU( kdf(<'confirm', ~k1, ~k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+2: !KU( encaps(k1.1, kpk(~sk0)) ) @ #vk.7
+3: !KU( kpk(~ke) ) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+1: !KU( kdf(<'confirm', ~k1, ~k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+2: !KU( encaps(k1.1, kpk(~cur)) ) @ #vk.7
+3: !KU( kpk(~ke) ) @ #vk.8
+4: !KU( encaps(k3.1, kpk(~cur)) ) @ #vk.9
+5: SRV_W( ~cur.1, Pcur.1, ~cur, Pcur, k1.2, ~k2.1, ~r.1 ) ▶₀ #vr.7
+6: Chain( ~nxt, Pn ) ▶₀ #vr.8
+7:  (#vr.3 = #vr.8)  ∥ (#vr.8 < #vr.3)
+8:  (#vr.8 = #vr.3)  ∥ (#vr.3 < #vr.8)
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+6
+0
+1
+2
+3
+4
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k1.1>)) ) @ #vk.3
+1: !KU( kdf(<'confirm', ~k1, ~k1.1, ~k3, kpk(~sk), h('end')>)) @ #vk.4
+2: !KU( mac(kdf(<'confirm', ~k1.2, k2, ~k3.1, kpk(~ke), C>), 'srv')) @ #vk.6
+3: !KU( encaps(k2, kpk(~ke.2)) ) @ #vk.8
+4: !KU( senc(<kpk(~ke), C>, kdf(<'hs', ~k1.2, k2>)) ) @ #vk.9
+5: STORE_W1( pkS, h(<kpk(~ke), C>), ~ke.2, ~k1.2 ) ▶₀ #vr.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k3>)) ) @ #vk.3
+1: !KU( kdf(<'confirm', ~k1, ~k3, ~k3.1, kpk(~sk), h('end')>)) @ #vk.4
+2: !KU( encaps(k2, kpk(~ke.1)) ) @ #vk.7
+3: !KU( senc(<kpk(~ke), Cn>, kdf(<'hs', ~k1.1, k2>)) ) @ #vk.8
+4: STORE_W1( pkS, h(<kpk(~ke), Cn>), ~ke.1, ~k1.1 ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+4
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+1: !KU( kdf(<'confirm', ~k1, k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+2: !KU( kpk(~ke) ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k1.1>)) ) @ #vk.3
+1: !KU( kdf(<'confirm', ~k1, ~k1.1, ~k3, kpk(~sk), h('end')>)) @ #vk.4
+2: !KU( mac(kdf(<'confirm', ~k1.2, k2, ~k3.1, kpk(~ke), C>), 'srv')) @ #vk.6
+3: !KU( encaps(k2, kpk(~ke.2)) ) @ #vk.8
+4: !KU( senc(<kpk(~ke), C>, kdf(<'hs', ~k1.2, k2>)) ) @ #vk.9
+5: !KU( mac(kdf(<'confirm', ~k1.3, k2.1, ~k3.2, pkS, h(<kpk(~ke), C>)             >),         'srv')) @ #vk.10
+6: !KU( encaps(k2.1, kpk(~ke.3)) ) @ #vk.12
+7: !KU( senc(<pkS, h(<kpk(~ke), C>)>, kdf(<'hs', ~k1.3, k2.1>))) @ #vk.13
+8: STORE_W1( pkS.1, h(<pkS, h(<kpk(~ke), C>)>), ~ke.3, ~k1.3) ▶₀ #vr.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+0
+1
+2
+3
+4
+5
+6
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k3>)) ) @ #vk.3
+1: !KU( kdf(<'confirm', ~k1, ~k3, ~k3.1, kpk(~sk), h('end')>)) @ #vk.4
+2: !KU( encaps(k2, kpk(~ke.1)) ) @ #vk.7
+3: !KU( senc(<kpk(~ke), Cn>, kdf(<'hs', ~k1.1, k2>)) ) @ #vk.8
+4: !KU( mac(kdf(<'confirm', ~k1.2, k2.1, ~k3.2, pkS, h(<kpk(~ke), Cn>)             >),         'srv')) @ #vk.9
+5: !KU( encaps(k2.1, kpk(~ke.2)) ) @ #vk.11
+6: !KU( senc(<pkS, h(<kpk(~ke), Cn>)>, kdf(<'hs', ~k1.2, k2.1>))) @ #vk.12
+7: STORE_W1( pkS.1, h(<pkS, h(<kpk(~ke), Cn>)>), ~ke.2, ~k1.2) ▶₀ #vr.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+7
+0
+1
+2
+3
+4
+5
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~k1, ~k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+1: !KU( encaps(~k1, kpk(~sk0)) ) @ #vk.7
+2: !KU( kpk(~ke) ) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~k1, ~k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+1: !KU( encaps(k1.1, kpk(~sk0)) ) @ #vk.7
+2: !KU( kpk(~ke) ) @ #vk.8
+3: !KU( kdf(<'hs', ~k1, ~k2>) ) @ #vk.10
+4: !KU( kpk(~sk) ) @ #vk.11
+5: !KU( h('end') ) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3
+1: !KU( kdf(<'confirm', ~k1, ~k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+2: !KU( encaps(k1.1, kpk(~cur)) ) @ #vk.7
+3: !KU( kpk(~ke) ) @ #vk.8
+4: !KU( encaps(k3.1, kpk(~cur)) ) @ #vk.9
+5: Chain( ~nxt, Pn ) ▶₀ #vr.8
+6:  (#vr.3 = #vr.8)  ∥ (#vr.8 < #vr.3)
+7:  (#vr.8 = #vr.3)  ∥ (#vr.3 < #vr.8)
+8: !KU( encaps(k1.2, kpk(~cur.1)) ) @ #vk.11
+9: !KU( encaps(k3.2, kpk(~cur.1)) ) @ #vk.13
+10: SRV_W( ~cur.2, Pcur.2, ~cur.1, Pcur.1, k1.3, ~k2.2, ~r.2) ▶₀ #vr.11
+11: Chain( ~cur, Pcur ) ▶₀ #vr.12
+12:  (#vr.3 = #vr.12)  ∥ (#vr.12 < #vr.3)
+13:  (#vr.8 = #vr.12)  ∥ (#vr.12 < #vr.8)
+14:  (#vr.12 = #vr.3)  ∥ (#vr.3 < #vr.12)
+15:  (#vr.12 = #vr.8)  ∥ (#vr.8 < #vr.12)
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+10
+11
+0
+1
+2
+3
+4
+8
+9
+6
+7
+12
+13
+14
+15
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~k1, ~k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+1: !KU( kpk(~ke) ) @ #vk.7
+2: !KU( encaps(~k1, kpk(~sk0)) ) @ #vk.9
+3: !KU( ~k2 ) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~k1, ~k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+1: !KU( kpk(~ke) ) @ #vk.7
+2: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.9
+3: !KU( encaps(k3.1, kpk(~cur)) ) @ #vk.11
+4: SRV_W( ~cur.1, Pcur.1, ~cur, Pcur, k1.1, ~k2.1, ~r.1 ) ▶₀ #vr.7
+5: Chain( ~sk, 'end' ) ▶₀ #vr.8
+6: !KU( ~k2 ) @ #vk.6
+7:  (#vr.3 = #vr.8)  ∥ (#vr.8 < #vr.3)
+8:  (#vr.8 = #vr.3)  ∥ (#vr.3 < #vr.8)
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+4
+5
+0
+1
+2
+3
+7
+8
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~k1, k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+1: !KU( kpk(~ke) ) @ #vk.7
+2: !KU( kdf(<'hs', ~k1, k2>) ) @ #vk.9
+3: !KU( kpk(~sk) ) @ #vk.10
+4: !KU( h('end') ) @ #vk.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kpk(~ke) ) @ #vk.8
+1: !KU( encaps(~k1, kpk(~sk0)) ) @ #vk.10
+2: !KU( ~k2 ) @ #vk.6
+3: !KU( ~k1 ) @ #vk.15
+4: !KU( ~k3 ) @ #vk.17
+5: !KU( kpk(~sk) ) @ #vk.19
+6: !KU( h('end') ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+5
+6
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~k1, ~k2, ~k3, kpk(~sk), h('end')>) ) @ #vk.4
+1: !KU( kpk(~ke) ) @ #vk.7
+2: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.9
+3: !KU( encaps(k3.1, kpk(~cur)) ) @ #vk.11
+4: Chain( ~sk, 'end' ) ▶₀ #vr.8
+5: !KU( ~k2 ) @ #vk.6
+6:  (#vr.3 = #vr.8)  ∥ (#vr.8 < #vr.3)
+7:  (#vr.8 = #vr.3)  ∥ (#vr.3 < #vr.8)
+8: !KU( encaps(k1.1, kpk(~cur.1)) ) @ #vk.13
+9: !KU( encaps(k3.2, kpk(~cur.1)) ) @ #vk.15
+10: SRV_W( ~cur.2, Pcur.2, ~cur.1, Pcur.1, k1.2, ~k2.2, ~r.2) ▶₀ #vr.11
+11: Chain( ~cur, Pcur ) ▶₀ #vr.12
+12:  (#vr.3 = #vr.12)  ∥ (#vr.12 < #vr.3)
+13:  (#vr.8 = #vr.12)  ∥ (#vr.12 < #vr.8)
+14:  (#vr.12 = #vr.3)  ∥ (#vr.3 < #vr.12)
+15:  (#vr.12 = #vr.8)  ∥ (#vr.8 < #vr.12)
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+4
+10
+11
+0
+1
+2
+3
+8
+9
+6
+7
+12
+13
+14
+15
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, kpk(sk),               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<kpk(sk), h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: Chain( sk, <a, h(<b, Cn>)> ) ▶₀ #vr.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+0
+1
+2
+3
+4
+5
+6
+7
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, pkS,               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<pkS, h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: !KU( mac(kdf(<'confirm', ~k1.3, k2.3, ~k3.3, pkS.1,               h(<pkS, h(<a, h(<b, Cn>)>)>)>),         'srv')) @ #vk.12
+10: !KU( encaps(k2.3, kpk(~ke.3)) ) @ #vk.14
+11: !KU( senc(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>,          kdf(<'hs', ~k1.3, k2.3>))) @ #vk.15
+12: STORE_W1( pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>), ~ke.3,          ~k1.3) ▶₀ #vr.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+12
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, pkS,               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<pkS, h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: !KU( mac(kdf(<'confirm', ~k1.3, k2.3, ~k3.3, kpk(sk),               h(<pkS, h(<a, h(<b, Cn>)>)>)>),         'srv')) @ #vk.12
+10: !KU( encaps(k2.3, kpk(~ke.3)) ) @ #vk.14
+11: !KU( senc(<kpk(sk), h(<pkS, h(<a, h(<b, Cn>)>)>)>,          kdf(<'hs', ~k1.3, k2.3>))) @ #vk.15
+12: Chain( sk, <pkS, h(<a, h(<b, Cn>)>)> ) ▶₀ #vr.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+12
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, pkS,               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<pkS, h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: !KU( mac(kdf(<'confirm', ~k1.3, k2.3, ~k3.3, pkS.1,               h(<pkS, h(<a, h(<b, Cn>)>)>)>),         'srv')) @ #vk.12
+10: !KU( encaps(k2.3, kpk(~ke.3)) ) @ #vk.14
+11: !KU( senc(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>,          kdf(<'hs', ~k1.3, k2.3>))) @ #vk.15
+12: !KU( mac(kdf(<'confirm', ~k1.4, k2.4, ~k3.4, pkS.2,               h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>),         'srv')) @ #vk.16
+13: !KU( encaps(k2.4, kpk(~ke.4)) ) @ #vk.18
+14: !KU( senc(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>,          kdf(<'hs', ~k1.4, k2.4>))) @ #vk.19
+15: STORE_W1( pkS.3,          h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>), ~ke.4, ~k1.4) ▶₀ #vr.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+15
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, pkS,               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<pkS, h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: !KU( mac(kdf(<'confirm', ~k1.3, k2.3, ~k3.3, pkS.1,               h(<pkS, h(<a, h(<b, Cn>)>)>)>),         'srv')) @ #vk.12
+10: !KU( encaps(k2.3, kpk(~ke.3)) ) @ #vk.14
+11: !KU( senc(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>,          kdf(<'hs', ~k1.3, k2.3>))) @ #vk.15
+12: !KU( mac(kdf(<'confirm', ~k1.4, k2.4, ~k3.4, kpk(sk),               h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>),         'srv')) @ #vk.16
+13: !KU( encaps(k2.4, kpk(~ke.4)) ) @ #vk.18
+14: !KU( senc(<kpk(sk), h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>,          kdf(<'hs', ~k1.4, k2.4>))) @ #vk.19
+15: Chain( sk, <pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)> ) ▶₀ #vr.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+15
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, pkS,               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<pkS, h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: !KU( mac(kdf(<'confirm', ~k1.3, k2.3, ~k3.3, pkS.1,               h(<pkS, h(<a, h(<b, Cn>)>)>)>),         'srv')) @ #vk.12
+10: !KU( encaps(k2.3, kpk(~ke.3)) ) @ #vk.14
+11: !KU( senc(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>,          kdf(<'hs', ~k1.3, k2.3>))) @ #vk.15
+12: !KU( mac(kdf(<'confirm', ~k1.4, k2.4, ~k3.4, pkS.2,               h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>),         'srv')) @ #vk.16
+13: !KU( encaps(k2.4, kpk(~ke.4)) ) @ #vk.18
+14: !KU( senc(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>,          kdf(<'hs', ~k1.4, k2.4>))) @ #vk.19
+15: !KU( mac(kdf(<'confirm', ~k1.5, k2.5, ~k3.5, pkS.3,               h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>),         'srv')) @ #vk.20
+16: !KU( encaps(k2.5, kpk(~ke.5)) ) @ #vk.22
+17: !KU( senc(<pkS.3,            h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>,          kdf(<'hs', ~k1.5, k2.5>))) @ #vk.23
+18: STORE_W1( pkS.4,          h(<pkS.3, h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>),          ~ke.5, ~k1.5) ▶₀ #vr.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+18
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4
+1: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+2: !KU( kpk(~ke) ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4
+1: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+2: !KU( kpk(~ke) ) @ #vk.7
+3: !KU( kdf(<'hs', ~k1, ~k2>) ) @ #vk.9
+4: !KU( kpk(~sk) ) @ #vk.10
+5: !KU( h('end') ) @ #vk.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, pkS,               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<pkS, h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: !KU( mac(kdf(<'confirm', ~k1.3, k2.3, ~k3.3, pkS.1,               h(<pkS, h(<a, h(<b, Cn>)>)>)>),         'srv')) @ #vk.12
+10: !KU( encaps(k2.3, kpk(~ke.3)) ) @ #vk.14
+11: !KU( senc(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>,          kdf(<'hs', ~k1.3, k2.3>))) @ #vk.15
+12: !KU( mac(kdf(<'confirm', ~k1.4, k2.4, ~k3.4, pkS.2,               h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>),         'srv')) @ #vk.16
+13: !KU( encaps(k2.4, kpk(~ke.4)) ) @ #vk.18
+14: !KU( senc(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>,          kdf(<'hs', ~k1.4, k2.4>))) @ #vk.19
+15: !KU( mac(kdf(<'confirm', ~k1.5, k2.5, ~k3.5, kpk(sk),               h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>),         'srv')) @ #vk.20
+16: !KU( encaps(k2.5, kpk(~ke.5)) ) @ #vk.22
+17: !KU( senc(<kpk(sk),            h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>,          kdf(<'hs', ~k1.5, k2.5>))) @ #vk.23
+18: Chain( sk, <pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>) ▶₀ #vr.18
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+18
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, b, Cn>), 'srv') ) @ #vk
+1: !KU( encaps(k2, kpk(~ke)) ) @ #vk.2
+2: !KU( senc(<b, Cn>, kdf(<'hs', ~k1, k2>)) ) @ #vk.3
+3: !KU( mac(kdf(<'confirm', ~k1.1, k2.1, ~k3.1, a, h(<b, Cn>)>),         'srv')) @ #vk.4
+4: !KU( encaps(k2.1, kpk(~ke.1)) ) @ #vk.6
+5: !KU( senc(<a, h(<b, Cn>)>, kdf(<'hs', ~k1.1, k2.1>)) ) @ #vk.7
+6: !KU( mac(kdf(<'confirm', ~k1.2, k2.2, ~k3.2, pkS,               h(<a, h(<b, Cn>)>)>),         'srv')) @ #vk.8
+7: !KU( encaps(k2.2, kpk(~ke.2)) ) @ #vk.10
+8: !KU( senc(<pkS, h(<a, h(<b, Cn>)>)>, kdf(<'hs', ~k1.2, k2.2>))) @ #vk.11
+9: !KU( mac(kdf(<'confirm', ~k1.3, k2.3, ~k3.3, pkS.1,               h(<pkS, h(<a, h(<b, Cn>)>)>)>),         'srv')) @ #vk.12
+10: !KU( encaps(k2.3, kpk(~ke.3)) ) @ #vk.14
+11: !KU( senc(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>,          kdf(<'hs', ~k1.3, k2.3>))) @ #vk.15
+12: !KU( mac(kdf(<'confirm', ~k1.4, k2.4, ~k3.4, pkS.2,               h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>),         'srv')) @ #vk.16
+13: !KU( encaps(k2.4, kpk(~ke.4)) ) @ #vk.18
+14: !KU( senc(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>,          kdf(<'hs', ~k1.4, k2.4>))) @ #vk.19
+15: !KU( mac(kdf(<'confirm', ~k1.5, k2.5, ~k3.5, pkS.3,               h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>),         'srv')) @ #vk.20
+16: !KU( encaps(k2.5, kpk(~ke.5)) ) @ #vk.22
+17: !KU( senc(<pkS.3,            h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>,          kdf(<'hs', ~k1.5, k2.5>))) @ #vk.23
+18: !KU( mac(kdf(<'confirm', ~k1.6, k2.6, ~k3.6, pkS.4,               h(<pkS.3, h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>)>),         'srv')) @ #vk.24
+19: !KU( encaps(k2.6, kpk(~ke.6)) ) @ #vk.26
+20: !KU( senc(<pkS.4,            h(<pkS.3, h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>)>,          kdf(<'hs', ~k1.6, k2.6>))) @ #vk.27
+21: STORE_W1( pkS.5,          h(<pkS.4,              h(<pkS.3, h(<pkS.2, h(<pkS.1, h(<pkS, h(<a, h(<b, Cn>)>)>)>)>)>)>),          ~ke.6, ~k1.6) ▶₀ #vr.18
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+21
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+1: !KU( kpk(~ke) ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6
+1: !KU( kpk(~ke) ) @ #vk.7
+2: !KU( ~k3 ) @ #vk.8
+3: !KU( kpk(~sk) ) @ #vk.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+3
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kpk(~ke) ) @ #vk.7
+1: !KU( ~k1 ) @ #vk.8
+2: !KU( kpk(~cur) ) @ #vk.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kpk(~ke) ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~ke ) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+theory KEMTLS_PDK_Chain_Fixed
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: decaps/2, encaps/2, fst/1, h/1, kdf/1, kpk/1, mac/2, pair/2,
+           sdec/2, senc/2, snd/1
+equations:
+    decaps(sk, encaps(k, kpk(sk))) = k,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(m, k), k) = m,
+    snd(<x.1, x.2>) = x.2
+
+/* looping facts with injective instances: Chain/2 */
+
+restriction DeployOnce:
+  "∀ #i #j. ((Deploy( ) @ #i) ∧ (Deploy( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Deploy( ) @ #i) ∧ (Deploy( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) Gen_End:
+   [ Fr( ~sk ) ]
+  --[ KeyGen( kpk(~sk) ), CommitGen( h('end') ), GenEnd( ) ]->
+   [ Chain( ~sk, 'end' ), !Key( ~sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Gen_Step:
+   [ Chain( sk, Pa ), Fr( ~s ) ]
+  --[ KeyGen( kpk(~s) ), CommitGen( h(<kpk(sk), h(Pa)>) ), GenStep( ) ]->
+   [ Chain( ~s, <kpk(sk), h(Pa)> ), !Succ( ~s, sk, Pa ), !Key( ~s ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Deploy:
+   [ Chain( ~sk0, P1 ) ]
+  --[ Deploy( ), StoreSt( kpk(~sk0), h(P1) ) ]->
+   [ StoreState( kpk(~sk0), h(P1) ), SrvState( ~sk0, P1 ), Out( kpk(~sk0) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Key:
+   [ !Key( sk ) ] --[ Reveal( kpk(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Op_Rotate:
+   [ Fr( ~r ) ] --[ OpRotate( ~r ) ]-> [ RotateOK( ~r ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_1:
+   [ StoreState( pkS, C ), Fr( ~ke ), Fr( ~k1 ) ]
+  --[ CliStart( ) ]->
+   [ STORE_W1( pkS, C, ~ke, ~k1 ), Out( <encaps(~k1, pkS), kpk(~ke)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_1:
+   [
+   SrvState( ~cur, Pcur ), !Succ( ~cur, ~nxt, Pn ),
+   In( <encaps(k1, kpk(~cur)), pke> ), Fr( ~k2 ), RotateOK( ~r )
+   ]
+  --[ SrvStart( ), UseRotation( ~r ) ]->
+   [
+   SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ),
+   Out( <encaps(~k2, pke), senc(<kpk(~nxt), h(Pn)>, kdf(<'hs', k1, ~k2>))> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_2:
+   [
+   STORE_W1( pkS, h(<pkN, Cn>), ~ke, ~k1 ),
+   In( <encaps(k2, kpk(~ke)), senc(<pkN, Cn>, kdf(<'hs', ~k1, k2>))> ),
+   Fr( ~k3 )
+   ]
+  --[ StoreAccept( pkN, Cn ) ]->
+   [
+   STORE_W2( pkS, h(<pkN, Cn>), pkN, Cn,
+             kdf(<'confirm', ~k1, k2, ~k3, pkN, Cn>)
+   ),
+   Out( encaps(~k3, pkN) )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_2:
+   [ SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ), In( encaps(k3, kpk(~nxt)) )
+   ]
+  --[ SrvSwitch( kpk(~nxt) ), SwitchBy( ~r ) ]->
+   [
+   SrvState( ~nxt, Pn ), !Prev( ~nxt, ~cur ),
+   Out( mac(kdf(<'confirm', k1, ~k2, k3, kpk(~nxt), h(Pn)>), 'srv') )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_3:
+   [ STORE_W2( pkS, C, pkN, Cn, kc ), In( mac(kc, 'srv') ) ]
+  --[ StoreInstall( pkS, pkN ), StoreCommit( Cn ), StoreSt( pkN, Cn ) ]->
+   [ StoreState( pkN, Cn ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Timeout_1:
+   [ STORE_W1( pkS, C, ~ke, ~k1 ) ]
+  --[ StoreTimeout( ), StoreSt( pkS, C ) ]->
+   [ StoreState( pkS, C ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Timeout_2:
+   [ STORE_W2( pkS, C, pkN, Cn, kc ) ]
+  --[ StoreTimeout( ), StoreSt( pkS, C ) ]->
+   [ StoreState( pkS, C ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Timeout:
+   [ SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ) ]
+  --[ SrvTimeout( ) ]->
+   [ SrvState( ~cur, Pcur ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_R1:
+   [
+   SrvState( ~cur, Pcur ), !Prev( ~cur, ~old ),
+   In( <encaps(k1, kpk(~old)), pke> ), Fr( ~k2 )
+   ]
+  --[ Resend( ) ]->
+   [
+   SRV_RW( ~cur, Pcur, k1, ~k2 ),
+   Out( <encaps(~k2, pke), senc(<kpk(~cur), h(Pcur)>, kdf(<'hs', k1, ~k2>))>
+   )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_R2:
+   [ SRV_RW( ~cur, Pcur, k1, ~k2 ), In( encaps(k3, kpk(~cur)) ) ]
+  --[ Recovered( kpk(~cur) ) ]->
+   [
+   SrvState( ~cur, Pcur ),
+   Out( mac(kdf(<'confirm', k1, ~k2, k3, kpk(~cur), h(Pcur)>), 'srv') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_R_Timeout:
+   [ SRV_RW( ~cur, Pcur, k1, ~k2 ) ]
+  --[ SrvTimeout( ) ]->
+   [ SrvState( ~cur, Pcur ) ]
+
+  /* has exactly the trivial AC variant */
+
+lemma commit_open [reuse]:
+  all-traces
+  "∀ pk Ca #i.
+    (CommitGen( h(<pk, Ca>) ) @ #i) ⇒
+    ((∃ #j. (CommitGen( Ca ) @ #j) ∧ (#j < #i)) ∧ (∃ #k. KeyGen( pk ) @ #k))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pk Ca #i.
+  (CommitGen( h(<pk, Ca>) ) @ #i)
+ ∧
+  ((∀ #j. (CommitGen( Ca ) @ #j) ⇒ ¬(#j < #i)) ∨
+   (∀ #k. (KeyGen( pk ) @ #k) ⇒ ⊥))"
+*/
+simplify
+solve( (∀ #j. (CommitGen( Ca ) @ #j) ⇒ ¬(#j < #i))  ∥
+       (∀ #k. (KeyGen( pk ) @ #k) ⇒ ⊥) )
+  case case_1
+  solve( CommitGen( h(<pk, Ca>) ) @ #i )
+    case Gen_Step
+    solve( Chain( sk, Pa ) ▶₀ #i )
+      case Gen_End
+      by contradiction /* from formulas */
+    next
+      case Gen_Step
+      by contradiction /* from formulas */
+    qed
+  qed
+next
+  case case_2
+  solve( CommitGen( h(<pk, Ca>) ) @ #i )
+    case Gen_Step
+    solve( Chain( sk, Pa ) ▶₀ #i )
+      case Gen_End
+      by contradiction /* from formulas */
+    next
+      case Gen_Step
+      by contradiction /* from formulas */
+    qed
+  qed
+qed
+
+lemma store_state_honest [use_induction, reuse,
+                          heuristic=o "oracle_store.py"]:
+  all-traces
+  "∀ pk C #i. (StoreSt( pk, C ) @ #i) ⇒ (∃ #j. CommitGen( C ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pk C #i. (StoreSt( pk, C ) @ #i) ∧ ∀ #j. (CommitGen( C ) @ #j) ⇒ ⊥"
+*/
+induction
+  case empty_trace
+  by contradiction /* from formulas */
+next
+  case non_empty_trace
+  solve( (last(#i))  ∥ (∃ #j. (CommitGen( C ) @ #j) ∧ ¬(last(#j))) )
+    case case_1
+    solve( StoreSt( pk, C ) @ #i )
+      case C_3
+      solve( STORE_W2( pkS, C, pk, C.1, kc ) ▶₀ #i )
+        case C_2
+        solve( STORE_W1( pkS, h(<pk, C>), ~ke, ~k1 ) ▶₀ #vr )
+          case C_1_case_1
+          by contradiction /* from formulas */
+        next
+          case C_1_case_2
+          by contradiction /* from formulas */
+        next
+          case C_1_case_3
+          by contradiction /* from formulas */
+        next
+          case C_1_case_4
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case C_Timeout_1
+      solve( STORE_W1( pk, C, ~ke, ~k1 ) ▶₀ #i )
+        case C_1_case_1
+        by contradiction /* from formulas */
+      next
+        case C_1_case_2
+        by contradiction /* from formulas */
+      next
+        case C_1_case_3
+        by contradiction /* from formulas */
+      next
+        case C_1_case_4
+        by contradiction /* from formulas */
+      next
+        case C_1_case_5
+        by contradiction /* from formulas */
+      qed
+    next
+      case C_Timeout_2
+      solve( STORE_W2( pk, C, pkN, Cn, kc ) ▶₀ #i )
+        case C_2
+        solve( STORE_W1( pk, h(<pkN, Cn>), ~ke, ~k1 ) ▶₀ #vr )
+          case C_1_case_1
+          by contradiction /* from formulas */
+        next
+          case C_1_case_2
+          by contradiction /* from formulas */
+        next
+          case C_1_case_3
+          by contradiction /* from formulas */
+        next
+          case C_1_case_4
+          by contradiction /* from formulas */
+        qed
+      qed
+    next
+      case Deploy
+      solve( Chain( ~sk0, P1 ) ▶₀ #i )
+        case Gen_End
+        by contradiction /* from formulas */
+      next
+        case Gen_Step
+        by contradiction /* from formulas */
+      qed
+    qed
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma accept_honest [reuse, heuristic=o "oracle_store.py"]:
+  all-traces
+  "∀ pk C #i.
+    (StoreAccept( pk, C ) @ #i) ⇒
+    ((∃ #j. CommitGen( C ) @ #j) ∧ (∃ #k. KeyGen( pk ) @ #k))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pk C #i.
+  (StoreAccept( pk, C ) @ #i)
+ ∧
+  ((∀ #j. (CommitGen( C ) @ #j) ⇒ ⊥) ∨ (∀ #k. (KeyGen( pk ) @ #k) ⇒ ⊥))"
+*/
+simplify
+solve( (∀ #j. (CommitGen( C ) @ #j) ⇒ ⊥)  ∥
+       (∀ #k. (KeyGen( pk ) @ #k) ⇒ ⊥) )
+  case case_1
+  solve( STORE_W1( pkS, h(<pk, C>), ~ke, ~k1 ) ▶₀ #i )
+    case C_1_case_1
+    by contradiction /* from formulas */
+  next
+    case C_1_case_2
+    by contradiction /* from formulas */
+  next
+    case C_1_case_3
+    by contradiction /* from formulas */
+  next
+    case C_1_case_4
+    by contradiction /* from formulas */
+  qed
+next
+  case case_2
+  solve( STORE_W1( pkS, h(<pk, C>), ~ke, ~k1 ) ▶₀ #i )
+    case C_1_case_1
+    by contradiction /* from formulas */
+  next
+    case C_1_case_2
+    by contradiction /* from formulas */
+  next
+    case C_1_case_3
+    by contradiction /* from formulas */
+  next
+    case C_1_case_4
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma commitments_honest [heuristic=o "oracle_store.py"]:
+  all-traces
+  "∀ x #i. (StoreCommit( x ) @ #i) ⇒ (∃ #j. CommitGen( x ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ x #i. (StoreCommit( x ) @ #i) ∧ ∀ #j. (CommitGen( x ) @ #j) ⇒ ⊥"
+*/
+simplify
+by contradiction /* from formulas */
+
+lemma no_hijack_kemtls [heuristic=o "oracle_store.py"]:
+  all-traces
+  "∀ o n #i. (StoreInstall( o, n ) @ #i) ⇒ (∃ #j. KeyGen( n ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ o n #i. (StoreInstall( o, n ) @ #i) ∧ ∀ #j. (KeyGen( n ) @ #j) ⇒ ⊥"
+*/
+simplify
+solve( STORE_W2( o, C, n, Cn, kc ) ▶₀ #i )
+  case C_2
+  by contradiction /* from formulas */
+qed
+
+lemma switch_needs_rotation [hide_lemma=accept_honest,
+                             hide_lemma=store_state_honest, hide_lemma=commit_open,
+                             heuristic=o "oracle_rotation.py"]:
+  all-traces
+  "∀ pk #i.
+    (SrvSwitch( pk ) @ #i) ⇒
+    (∃ r #j #u.
+      (((SwitchBy( r ) @ #i) ∧ (OpRotate( r ) @ #j)) ∧
+       (UseRotation( r ) @ #u)) ∧
+      (#j < #i))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ pk #i.
+  (SrvSwitch( pk ) @ #i)
+ ∧
+  ∀ r #j #u.
+   (SwitchBy( r ) @ #i) ∧ (OpRotate( r ) @ #j) ∧ (UseRotation( r ) @ #u)
+  ⇒
+   ¬(#j < #i)"
+*/
+simplify
+solve( SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ) ▶₀ #i )
+  case S_1_case_1
+  by contradiction /* from formulas */
+next
+  case S_1_case_2
+  by contradiction /* from formulas */
+next
+  case S_1_case_3
+  by contradiction /* from formulas */
+next
+  case S_1_case_4
+  by contradiction /* from formulas */
+next
+  case S_1_case_5
+  by contradiction /* from formulas */
+qed
+
+lemma one_switch_per_rotation [hide_lemma=accept_honest,
+                               hide_lemma=store_state_honest, hide_lemma=commit_open,
+                               heuristic=o "oracle_rotation.py"]:
+  all-traces
+  "∀ r #i #k. ((SwitchBy( r ) @ #i) ∧ (SwitchBy( r ) @ #k)) ⇒ (#i = #k)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ r #i #k. (SwitchBy( r ) @ #i) ∧ (SwitchBy( r ) @ #k) ∧ ¬(#i = #k)"
+*/
+simplify
+solve( (#i < #k)  ∥ (#k < #i) )
+  case case_1
+  solve( SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ) ▶₀ #i )
+    case S_1_case_1
+    solve( SRV_W( ~cur.1, Pcur, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  next
+    case S_1_case_2
+    solve( SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  next
+    case S_1_case_3
+    solve( SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  next
+    case S_1_case_4
+    solve( SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  next
+    case S_1_case_5
+    solve( SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  qed
+next
+  case case_2
+  solve( SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2, ~r ) ▶₀ #i )
+    case S_1_case_1
+    solve( SRV_W( ~cur.1, Pcur, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  next
+    case S_1_case_2
+    solve( SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  next
+    case S_1_case_3
+    solve( SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  next
+    case S_1_case_4
+    solve( SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  next
+    case S_1_case_5
+    solve( SRV_W( ~cur.1, Pcur.1, ~nxt.1, Pn.1, k1.1, ~k2.1, ~r ) ▶₀ #k )
+      case S_1
+      by contradiction /* cyclic */
+    qed
+  qed
+qed
+
+lemma executable_one_update [hide_lemma=accept_honest,
+                             hide_lemma=store_state_honest, hide_lemma=commit_open,
+                             heuristic=o "oracle_store.py"]:
+  exists-trace
+  "∃ a b #i.
+    ((((((StoreInstall( a, b ) @ #i) ∧ (¬(∃ #t. StoreTimeout( ) @ #t))) ∧
+        (¬(∃ #t. SrvTimeout( ) @ #t))) ∧
+       (¬(∃ #r. Resend( ) @ #r))) ∧
+      (¬(∃ x #r. Reveal( x ) @ #r))) ∧
+     (∀ #e1 #e2. ((GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2)) ⇒ (#e1 = #e2))) ∧
+    (¬(∃ #g0 #g1. ((GenStep( ) @ #g0) ∧ (GenStep( ) @ #g1)) ∧ (#g0 < #g1)))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ a b #i.
+  (StoreInstall( a, b ) @ #i)
+ ∧
+  (∀ #t. (StoreTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #t. (SrvTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #r. (Resend( ) @ #r) ⇒ ⊥) ∧
+  (∀ x #r. (Reveal( x ) @ #r) ⇒ ⊥) ∧
+  (∀ #e1 #e2. (GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2) ⇒ #e1 = #e2) ∧
+  (∀ #g0 #g1. (GenStep( ) @ #g0) ∧ (GenStep( ) @ #g1) ⇒ ¬(#g0 < #g1))"
+*/
+simplify
+solve( STORE_W2( a, C, b, Cn, kc ) ▶₀ #i )
+  case C_2
+  solve( STORE_W1( a, h(<b, Cn>), ~ke, ~k1 ) ▶₀ #vr )
+    case C_1_case_1
+    solve( Chain( sk, Pa ) ▶₀ #vr.3 )
+      case Gen_End
+      solve( !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, kpk(~sk), h('end')>),
+                      'srv')
+             ) @ #vk )
+        case S_2
+        solve( SRV_W( ~cur, Pcur, ~sk, 'end', ~k1, ~k2, ~r ) ▶₀ #vr.5 )
+          case S_1_case_1
+          solve( !KU( encaps(~k2, kpk(~ke)) ) @ #vk.2 )
+            case S_1
+            solve( !KU( senc(<kpk(~sk), h('end')>, kdf(<'hs', ~k1, ~k2>)) ) @ #vk.3 )
+              case S_1
+              solve( !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4 )
+                case C_2
+                solve( !KU( encaps(~k1, kpk(~cur)) ) @ #vk.6 )
+                  case C_1
+                  solve( !KU( kpk(~ke) ) @ #vk.7 )
+                    case C_1
+                    SOLVED // trace found
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma recovery_possible [hide_lemma=accept_honest,
+                         hide_lemma=store_state_honest, hide_lemma=commit_open, heuristic=I]:
+  exists-trace
+  "∃ pk o #s #t #r #i.
+    ((((((((((((((SrvSwitch( pk ) @ #s) ∧ (StoreTimeout( ) @ #t)) ∧
+                (Recovered( pk ) @ #r)) ∧
+               (StoreInstall( o, pk ) @ #i)) ∧
+              (#s < #t)) ∧
+             (#t < #i)) ∧
+            (∀ #t2. (StoreTimeout( ) @ #t2) ⇒ (#t2 = #t))) ∧
+           (¬(∃ #t3. SrvTimeout( ) @ #t3))) ∧
+          (∀ #r1 #r2. ((Resend( ) @ #r1) ∧ (Resend( ) @ #r2)) ⇒ (#r1 = #r2))) ∧
+         (∀ #a #b. ((SrvStart( ) @ #a) ∧ (SrvStart( ) @ #b)) ⇒ (#a = #b))) ∧
+        (∀ #a #b #c.
+          (((CliStart( ) @ #a) ∧ (CliStart( ) @ #b)) ∧ (CliStart( ) @ #c)) ⇒
+          (((#a = #b) ∨ (#a = #c)) ∨ (#b = #c)))) ∧
+       (∀ x y #i2. (StoreInstall( x, y ) @ #i2) ⇒ (#i2 = #i))) ∧
+      (¬(∃ x #q. Reveal( x ) @ #q))) ∧
+     (∀ #e1 #e2. ((GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2)) ⇒ (#e1 = #e2))) ∧
+    (¬(∃ #g0 #g1. ((GenStep( ) @ #g0) ∧ (GenStep( ) @ #g1)) ∧ (#g0 < #g1)))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ pk o #s #t #r #i.
+  (SrvSwitch( pk ) @ #s) ∧
+  (StoreTimeout( ) @ #t) ∧
+  (Recovered( pk ) @ #r) ∧
+  (StoreInstall( o, pk ) @ #i)
+ ∧
+  (#s < #t) ∧
+  (#t < #i) ∧
+  (∀ #t2. (StoreTimeout( ) @ #t2) ⇒ #t2 = #t) ∧
+  (∀ #t3. (SrvTimeout( ) @ #t3) ⇒ ⊥) ∧
+  (∀ #r1 #r2. (Resend( ) @ #r1) ∧ (Resend( ) @ #r2) ⇒ #r1 = #r2) ∧
+  (∀ #a #b. (SrvStart( ) @ #a) ∧ (SrvStart( ) @ #b) ⇒ #a = #b) ∧
+  (∀ #a #b #c.
+    (CliStart( ) @ #a) ∧ (CliStart( ) @ #b) ∧ (CliStart( ) @ #c)
+   ⇒
+    ((#a = #b) ∨ (#a = #c) ∨ (#b = #c))) ∧
+  (∀ x y #i2. (StoreInstall( x, y ) @ #i2) ⇒ #i2 = #i) ∧
+  (∀ x #q. (Reveal( x ) @ #q) ⇒ ⊥) ∧
+  (∀ #e1 #e2. (GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2) ⇒ #e1 = #e2) ∧
+  (∀ #g0 #g1. (GenStep( ) @ #g0) ∧ (GenStep( ) @ #g1) ⇒ ¬(#g0 < #g1))"
+*/
+simplify
+solve( StoreTimeout( ) @ #t )
+  case C_Timeout_1
+  solve( SRV_RW( ~nxt, Pcur.1, k1.2, ~k2.1 ) ▶₀ #r.1 )
+    case S_R1
+    solve( STORE_W2( o, C, kpk(~nxt), Cn, kc ) ▶₀ #i )
+      case C_2
+      solve( SRV_W( ~cur, Pcur, ~nxt, Pn, k1.1, ~k2.1, ~r ) ▶₀ #s )
+        case S_1_case_1
+        solve( STORE_W1( pkS, C, ~ke, ~k1.2 ) ▶₀ #t )
+          case C_1_case_1
+          solve( SrvState( ~nxt, Pcur ) ▶₀ #vr )
+            case S_2
+            solve( SRV_W( ~old, Pcur.1, ~nxt, Pn.1, k1.4, ~k2.3, ~r.2 ) ▶₀ #vr.1 )
+              case S_1
+              solve( STORE_W1( o, h(<kpk(~nxt), Cn>), ~ke.1, ~k1 ) ▶₀ #vr.1 )
+                case C_1
+                solve( Chain( ~nxt, Pn ) ▶₀ #vr.4 )
+                  case Gen_End
+                  solve( SRV_W( ~cur.1, Pcur.1, ~nxt, Pcur, k1.4, ~k2.3, ~r.2 ) ▶₀ #vr.7 )
+                    case S_1
+                    solve( !KU( encaps(k3.1, kpk(~nxt)) ) @ #vk )
+                      case c_encaps
+                      solve( !KU( encaps(k3.2, kpk(~nxt)) ) @ #vk.1 )
+                        case C_2
+                        solve( STORE_W1( pkS, h(<kpk(~nxt), Cn>), ~ke.2, ~k1.4 ) ▶₀ #vr.9 )
+                          case C_1
+                          solve( !KU( mac(kdf(<'confirm', ~k1, k2, ~k3, kpk(~nxt), h('end')>),
+                                          'srv')
+                                 ) @ #vk.2 )
+                            case S_R2
+                            solve( !KU( encaps(~k2, kpk(~ke.1)) ) @ #vk.7 )
+                              case S_R1
+                              solve( !KU( encaps(k1.1, kpk(~cur)) ) @ #vk.10 )
+                                case c_encaps
+                                solve( !KU( kpk(~nxt) ) @ #vk.13 )
+                                  case S_1
+                                  solve( !KU( ~k2.1 ) @ #vk.20 )
+                                    case S_1
+                                    solve( !KU( kpk(sk) ) @ #vk.14 )
+                                      case c_kpk
+                                      solve( !KU( encaps(~k1, kpk(~cur)) ) @ #vk.13 )
+                                        case C_1
+                                        solve( !KU( senc(<kpk(~nxt), h('end')>, kdf(<'hs', ~k1, ~k2>))
+                                               ) @ #vk.16 )
+                                          case S_R1
+                                          solve( !KU( kpk(~ke.1) ) @ #vk.16 )
+                                            case C_1
+                                            solve( !KU( kpk(~cur) ) @ #vk.19 )
+                                              case Deploy
+                                              SOLVED // trace found
+                                            qed
+                                          qed
+                                        qed
+                                      qed
+                                    qed
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: kemtls_pdk_chain_fixed.spthy
+
+  processing time: 12.03s
+  
+  commit_open (all-traces): verified (10 steps)
+  store_state_honest (all-traces): verified (26 steps)
+  accept_honest (all-traces): verified (12 steps)
+  commitments_honest (all-traces): verified (2 steps)
+  no_hijack_kemtls (all-traces): verified (3 steps)
+  switch_needs_rotation (all-traces): verified (7 steps)
+  one_switch_per_rotation (all-traces): verified (24 steps)
+  executable_one_update (exists-trace): verified (12 steps)
+  recovery_possible (exists-trace): verified (25 steps)
+
+==============================================================================

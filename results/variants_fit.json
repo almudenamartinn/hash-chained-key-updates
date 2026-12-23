@@ -1,0 +1,258 @@
+[
+ {
+  "name": "chained update",
+  "bytes": 7226,
+  "link": "UHF AX.25",
+  "rate": "1.2 kbit/s",
+  "seconds": 63.157218551801755,
+  "fit": 98.88888888888889
+ },
+ {
+  "name": "chained update",
+  "bytes": 7226,
+  "link": "UHF AX.25",
+  "rate": "2.4 kbit/s",
+  "seconds": 31.143885218468412,
+  "fit": 100.0
+ },
+ {
+  "name": "chained update",
+  "bytes": 7226,
+  "link": "UHF AX.25",
+  "rate": "4.8 kbit/s",
+  "seconds": 16.567218551801748,
+  "fit": 100.0
+ },
+ {
+  "name": "chained update",
+  "bytes": 7226,
+  "link": "UHF AX.25",
+  "rate": "9.6 kbit/s",
+  "seconds": 8.398885218468413,
+  "fit": 100.0
+ },
+ {
+  "name": "chained update",
+  "bytes": 7226,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "1 ksym/s",
+  "seconds": 34.42444111153035,
+  "fit": 100.0
+ },
+ {
+  "name": "chained update",
+  "bytes": 7226,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "2 ksym/s",
+  "seconds": 17.277012540101776,
+  "fit": 100.0
+ },
+ {
+  "name": "chained update",
+  "bytes": 7226,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "4 ksym/s",
+  "seconds": 8.70329825438749,
+  "fit": 100.0
+ },
+ {
+  "name": "chained update",
+  "bytes": 7226,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "8 ksym/s",
+  "seconds": 4.416441111530347,
+  "fit": 100.0
+ },
+ {
+  "name": "chained, with skip",
+  "bytes": 8442,
+  "link": "UHF AX.25",
+  "rate": "1.2 kbit/s",
+  "seconds": 72.53721855180176,
+  "fit": 98.88888888888889
+ },
+ {
+  "name": "chained, with skip",
+  "bytes": 8442,
+  "link": "UHF AX.25",
+  "rate": "2.4 kbit/s",
+  "seconds": 37.26789554135948,
+  "fit": 100.0
+ },
+ {
+  "name": "chained, with skip",
+  "bytes": 8442,
+  "link": "UHF AX.25",
+  "rate": "4.8 kbit/s",
+  "seconds": 18.897687583128544,
+  "fit": 100.0
+ },
+ {
+  "name": "chained, with skip",
+  "bytes": 8442,
+  "link": "UHF AX.25",
+  "rate": "9.6 kbit/s",
+  "seconds": 9.958885218468414,
+  "fit": 100.0
+ },
+ {
+  "name": "chained, with skip",
+  "bytes": 8442,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "1 ksym/s",
+  "seconds": 45.69758396867321,
+  "fit": 98.88888888888889
+ },
+ {
+  "name": "chained, with skip",
+  "bytes": 8442,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "2 ksym/s",
+  "seconds": 22.913583968673205,
+  "fit": 100.0
+ },
+ {
+  "name": "chained, with skip",
+  "bytes": 8442,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "4 ksym/s",
+  "seconds": 11.521583968673205,
+  "fit": 100.0
+ },
+ {
+  "name": "chained, with skip",
+  "bytes": 8442,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "8 ksym/s",
+  "seconds": 5.825583968673204,
+  "fit": 100.0
+ },
+ {
+  "name": "signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "link": "UHF AX.25",
+  "rate": "1.2 kbit/s",
+  "seconds": 91.02327217669936,
+  "fit": 98.33333333333333
+ },
+ {
+  "name": "signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "link": "UHF AX.25",
+  "rate": "2.4 kbit/s",
+  "seconds": 46.62660551003268,
+  "fit": 98.88888888888889
+ },
+ {
+  "name": "signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "link": "UHF AX.25",
+  "rate": "4.8 kbit/s",
+  "seconds": 23.68358486425055,
+  "fit": 100.0
+ },
+ {
+  "name": "signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "link": "UHF AX.25",
+  "rate": "9.6 kbit/s",
+  "seconds": 12.364105510032683,
+  "fit": 100.0
+ },
+ {
+  "name": "signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "1 ksym/s",
+  "seconds": 65.25361694778867,
+  "fit": 98.88888888888889
+ },
+ {
+  "name": "signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "2 ksym/s",
+  "seconds": 32.96561694778867,
+  "fit": 100.0
+ },
+ {
+  "name": "signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "4 ksym/s",
+  "seconds": 16.821616947788673,
+  "fit": 100.0
+ },
+ {
+  "name": "signed by offline root (ML-DSA-65)",
+  "bytes": 10487,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "8 ksym/s",
+  "seconds": 8.74961694778867,
+  "fit": 100.0
+ },
+ {
+  "name": "signed by offline root (SLH-DSA-192s, size only)",
+  "bytes": 23402,
+  "link": "UHF AX.25",
+  "rate": "1.2 kbit/s",
+  "seconds": 207.48112264496297,
+  "fit": 88.88888888888889
+ },
+ {
+  "name": "signed by offline root (SLH-DSA-192s, size only)",
+  "bytes": 23402,
+  "link": "UHF AX.25",
+  "rate": "2.4 kbit/s",
+  "seconds": 104.5600813533987,
+  "fit": 98.33333333333333
+ },
+ {
+  "name": "signed by offline root (SLH-DSA-192s, size only)",
+  "bytes": 23402,
+  "link": "UHF AX.25",
+  "rate": "4.8 kbit/s",
+  "seconds": 53.68377898873856,
+  "fit": 98.88888888888889
+ },
+ {
+  "name": "signed by offline root (SLH-DSA-192s, size only)",
+  "bytes": 23402,
+  "link": "UHF AX.25",
+  "rate": "9.6 kbit/s",
+  "seconds": 27.693050384725503,
+  "fit": 100.0
+ },
+ {
+  "name": "signed by offline root (SLH-DSA-192s, size only)",
+  "bytes": 23402,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "1 ksym/s",
+  "seconds": 186.34021733459105,
+  "fit": 91.11111111111111
+ },
+ {
+  "name": "signed by offline root (SLH-DSA-192s, size only)",
+  "bytes": 23402,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "2 ksym/s",
+  "seconds": 94.00193162030531,
+  "fit": 98.33333333333333
+ },
+ {
+  "name": "signed by offline root (SLH-DSA-192s, size only)",
+  "bytes": 23402,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "4 ksym/s",
+  "seconds": 47.83278876316247,
+  "fit": 98.88888888888889
+ },
+ {
+  "name": "signed by offline root (SLH-DSA-192s, size only)",
+  "bytes": 23402,
+  "link": "CCSDS TC/TM (uplink rate)",
+  "rate": "8 ksym/s",
+  "seconds": 24.748217334591033,
+  "fit": 100.0
+ }
+]

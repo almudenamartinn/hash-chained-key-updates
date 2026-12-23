@@ -1,0 +1,135 @@
+NIST security category 3: ML-KEM-768 / ML-DSA-65, ECDH on secp384r1 in the E2EQSS handshake.
+Real handshakes over local TCP: keys matched and all certificates, signatures and key-confirmation tags verified in 5/5 runs each.
+
+symmetric key (reference)          3 msgs  2,448 B (uplink  1,280, downlink  1,168) | key exchange 2,336 | authentication    72 | certificates      0 | satellite processing   24 ms
+Triple-KEM                         3 msgs  4,682 B (uplink  2,402, downlink  2,280) | key exchange 2,336 | authentication 2,322 | certificates      0 | satellite processing   68 ms
+Triple-KEM + key update            3 msgs  7,130 B (uplink  3,618, downlink  3,512) | key exchange 2,336 | authentication 2,322 | certificates      0 | satellite processing   80 ms
+E2EQSS, routine                    3 msgs  4,764 B (uplink  2,435, downlink  2,329) | key exchange 2,466 | authentication 2,274 | certificates      0 | satellite processing   39 ms
+E2EQSS, revocation refresh         4 msgs  8,305 B (uplink  5,976, downlink  2,329) | key exchange 2,466 | authentication 2,274 | certificates  3,533 | satellite processing   76 ms
+E2EQSS, first contact              5 msgs 17,783 B (uplink 10,712, downlink  7,071) | key exchange 2,466 | authentication 2,272 | certificates 12,993 | satellite processing  112 ms
+
+Check against the published Triple-KEM packet sizes (Triple-KEM): published 2368/2272/16, here 2370/2272/16 (equal apart from the 2-byte key identifier in packet 1).
+
+Link model checked against exact formulas (simulated / exact):
+    go-back-N without loss           4.617 s /   4.617 s (+0.00%)
+    go-back-N with a window of 1    10.900 s /  10.930 s (-0.27%)
+    selective repeat, air time       4.436 s /   4.436 s (+0.01%)
+
+Passes from mission_analysis.py (STF-1, 85.03 deg orbit at 503 km, Wallops, 37.9 N, minimum elevation 10 deg): 3.0 passes a day, longest pass 448 s, mean pass 352 s, one-way delay up to 5.7 ms. Budget: 1% of the mean pass = 3.5 s.
+Pass source: GMAT contact report STF1_Wallops_contacts.txt (TLE of 27 Feb 2019, gravity 10x10, drag). 180 passes in 60 days, shortest 42.5 s, median 390 s, 5 passes under 120 s.
+Cross-check with simple geometry (no Earth rotation): longest pass 445 s, mean pass 350 s.
+
+UHF AX.25: uplink 9.6 kbit/s, downlink 9.6 kbit/s, 5.00% loss of a full frame, half-duplex.
+                                         median     95th  of pass  completed  sat. energy
+    symmetric key (reference)             2.28s    5.48s     0.6%     100.0%        8.8 J
+    Triple-KEM                            5.12s    9.04s     1.5%     100.0%       17.3 J
+    Triple-KEM + key update               8.29s   12.44s     2.4%     100.0%       28.6 J
+    E2EQSS, routine                       5.18s    8.72s     1.5%     100.0%       17.8 J
+    E2EQSS, revocation refresh            9.41s   14.11s     2.7%     100.0%       19.1 J
+    E2EQSS, first contact                20.96s   27.03s     5.9%     100.0%       62.4 J
+
+CCSDS TC/TM: uplink 7 kbit/s, downlink 666.667 kbit/s, 0.15% loss of a full frame, full-duplex.
+                                         median     95th  of pass  completed  sat. energy
+    symmetric key (reference)             1.58s    1.58s     0.4%     100.0%        0.5 J
+    Triple-KEM                            2.94s    2.94s     0.8%     100.0%        1.0 J
+    Triple-KEM + key update               4.37s    4.37s     1.2%     100.0%        1.4 J
+    E2EQSS, routine                       2.95s    2.95s     0.8%     100.0%        1.0 J
+    E2EQSS, revocation refresh            7.11s    7.11s     2.0%     100.0%        2.0 J
+    E2EQSS, first contact                13.23s   13.23s     3.8%     100.0%        4.0 J
+
+UHF AX.25: median seconds by bit rate in kbit/s (both directions)
+                                           1.2     2.4     4.8     9.6    19.2    38.4     100     250    1000
+    symmetric key (reference)            17.85    8.95    4.51    2.28    1.17    0.62    0.27    0.15    0.08
+    Triple-KEM                           38.97   19.98    9.83    5.12    2.64    1.41    0.64    0.38    0.22
+    Triple-KEM + key update              62.79   30.92   16.34    8.08    4.22    2.27    1.02    0.55    0.31
+    E2EQSS, routine                      39.38   20.29    9.97    5.18    2.66    1.38    0.64    0.35    0.19
+    E2EQSS, revocation refresh           71.54   35.94   18.59    9.38    4.83    2.53    1.12    0.59    0.33
+    E2EQSS, first contact               155.67   78.35   40.21   21.19   10.69    5.56    2.47    1.27    0.68
+
+CCSDS TC/TM: median seconds by UPLINK bit rate in kbit/s (downlink unchanged)
+                                           1.2     2.4     4.8     9.6    19.2    38.4     100     250    1000
+    symmetric key (reference)             8.93    4.49    2.27    1.16    0.61    0.33    0.16    0.10    0.07
+    Triple-KEM                           16.58    8.35    4.23    2.17    1.14    0.63    0.31    0.19    0.13
+    Triple-KEM + key update              24.83   12.48    6.31    3.23    1.68    0.91    0.44    0.26    0.17
+    E2EQSS, routine                      16.77    8.43    4.26    2.17    1.13    0.61    0.29    0.17    0.11
+    E2EQSS, revocation refresh           40.87   20.50   10.31    5.22    2.67    1.40    0.62    0.32    0.18
+    E2EQSS, first contact                73.63   37.18   18.96    9.85    5.30    3.02    1.61    1.09    0.83
+
+Bit rate needed to keep key establishment under 1% of a mean pass (3.5 s):
+                                            UHF AX.25   CCSDS TC/TM uplink
+    symmetric key (reference)                6.2 kbit/s             3.1 kbit/s
+    Triple-KEM                              14.2 kbit/s             5.8 kbit/s
+    Triple-KEM + key update                 23.5 kbit/s             8.8 kbit/s
+    E2EQSS, routine                         14.3 kbit/s             5.8 kbit/s
+    E2EQSS, revocation refresh              26.9 kbit/s            14.4 kbit/s
+    E2EQSS, first contact                   65.8 kbit/s            31.7 kbit/s
+
+UHF AX.25: bit rate needed (kbit/s) by budget for key establishment in seconds (share of a mean pass: 1 s = 0.3%, 3.52 s = 1.0%, 10 s = 2.8%, 30 s = 8.5%):
+                                             1     1.5       2     3.5       5       7      10      15      20      30
+    symmetric key (reference)             22.8    14.9    11.0     6.2     4.3     3.1     2.1     1.4    <1.2    <1.2
+    Triple-KEM                            58.3    35.8    26.1    14.3     9.8     6.9     4.7     3.2     2.4     1.6
+    Triple-KEM + key update              102.3    62.9    44.6    23.7    16.0    11.2     7.8     5.2     3.9     2.5
+    E2EQSS, routine                       57.3    35.3    26.0    14.4    10.0     7.0     4.8     3.2     2.4     1.6
+    E2EQSS, revocation refresh           118.3    71.1    50.6    27.1    18.5    13.0     9.0     6.0     4.4     2.9
+    E2EQSS, first contact                425.0   199.1   133.8    66.3    43.5    30.1    20.6    13.6    10.2     6.6
+    E2EQSS at first contact needs 4.2 to 7.3 times the bit rate of Triple-KEM (highest at the tightest budgets, where fixed delays such as processing and turnaround count).
+
+UHF AX.25: bursty loss at the same average loss of a full frame (5%): median / 95th percentile seconds, by mean length of a fade (a full frame lasts 0.23 s):
+                                               independent         0.5 s fades           2 s fades           5 s fades
+    symmetric key (reference)                 2.3 /   5.5        2.3 /   5.7        2.3 /   6.4        2.3 /   5.9
+    Triple-KEM                                5.1 /   9.0        4.4 /   8.3        4.4 /   9.0        4.4 /   9.0
+    Triple-KEM + key update                   8.3 /  12.4        6.7 /  11.3        6.7 /  11.3        6.7 /  11.3
+    E2EQSS, routine                           5.2 /   8.7        4.5 /   8.4        4.5 /   8.6        4.5 /   9.1
+    E2EQSS, revocation refresh                9.4 /  14.1        7.8 /  12.9        7.8 /  12.4        7.8 /  14.0*
+    E2EQSS, first contact                    21.0 /  27.0       18.2 /  24.6       16.6 /  24.0       16.6 /  24.9
+    * some handshakes failed: a frame was lost more often than the link layer retries
+
+UHF AX.25, recovery on a degraded link: median time, and the chance that a handshake started at the beginning of a pass finishes within that pass (pass lengths from the mission analysis: 43 to 448 s):
+                                         1.2 kbit/s, 5% loss  1.2 kbit/s, 20% loss   2.4 kbit/s, 5% loss  2.4 kbit/s, 20% loss  9.6 kbit/s, 20% loss
+    symmetric key (reference)                   18 s    100%          30 s    100%           9 s    100%          16 s    100%           5 s    100%
+    Triple-KEM                                  39 s    100%          68 s     98%          19 s    100%          35 s     99%          10 s    100%
+    Triple-KEM + key update                     62 s     99%         107 s     97%          32 s    100%          55 s     99%          15 s    100%
+    E2EQSS, routine                             39 s     99%          68 s     99%          20 s    100%          34 s    100%          10 s    100%
+    E2EQSS, revocation refresh                  72 s     99%         122 s     96%          36 s    100%          64 s     99%          18 s    100%
+    E2EQSS, first contact                      156 s     94%         274 s     76%          78 s     98%         139 s     95%          39 s    100%
+
+UHF AX.25: share of contact time spent on key establishment, by how often the handshake runs (3 passes a day of 352 s; satellite radio energy per day in brackets):
+                                                every pass          once a day         once a week        once a month
+    symmetric key (reference)               0.65% ( 26.3 J)      0.22% (  8.8 J)      0.03% (  1.3 J)      0.01% (  0.3 J)
+    Triple-KEM                              1.45% ( 51.9 J)      0.48% ( 17.3 J)      0.07% (  2.5 J)      0.02% (  0.6 J)
+    Triple-KEM + key update                 2.35% ( 85.9 J)      0.78% ( 28.6 J)      0.11% (  4.1 J)      0.03% (  1.0 J)
+    E2EQSS, routine                         1.47% ( 53.3 J)      0.49% ( 17.8 J)      0.07% (  2.5 J)      0.02% (  0.6 J)
+    E2EQSS, revocation refresh              2.67% ( 57.2 J)      0.89% ( 19.1 J)      0.13% (  2.7 J)      0.03% (  0.6 J)
+    E2EQSS, first contact                   5.95% (187.3 J)      1.98% ( 62.4 J)      0.28% (  8.9 J)      0.07% (  2.1 J)
+
+UHF AX.25: median seconds by loss of a full frame:
+                                            0%      1%      2%      5%     10%     15%     20%
+    symmetric key (reference)             2.28    2.28    2.28    2.28    3.16    3.63    5.19
+    Triple-KEM                            4.43    4.43    4.43    5.07    6.71    8.32   10.43
+    Triple-KEM + key update               6.70    6.70    6.70    8.12   10.70   12.80   15.25
+    E2EQSS, routine                       4.49    4.49    4.49    5.18    6.48    8.30    9.95
+    E2EQSS, revocation refresh            7.76    7.76    7.76    9.41   12.05   14.81   17.90
+    E2EQSS, first contact                16.58   17.04   18.01   21.06   26.62   32.29   39.19
+
+UHF AX.25: median seconds by radio turnaround time, and with a full-duplex radio:
+                                            0ms     10ms     50ms    100ms    250ms    500ms   full-duplex
+    Triple-KEM                             5.06     5.12     5.34     5.74     6.71     8.29          4.83
+    E2EQSS, first contact                 20.83    21.09    21.54    23.20    27.00    32.80         18.65
+
+The two designs side by side (UHF AX.25; CCSDS TC/TM in brackets):
+    Triple-KEM                   every handshake (keys installed before launch)                                4,682 B    5.1 s (2.9 s)   1.00x Triple-KEM
+    E2EQSS, routine              certificates stored, status valid: handshake only                             4,764 B    5.2 s (2.9 s)   1.01x Triple-KEM
+    E2EQSS, revocation refresh   revocation status expired: fresh OCSP + handshake                             8,305 B    9.4 s (7.1 s)   1.84x Triple-KEM
+    E2EQSS, first contact        first contact, new operator, or state lost: certificates + OCSP + handshake  17,783 B   21.0 s (13.2 s)   4.09x Triple-KEM
+E2EQSS on UHF AX.25 if certificates are stored after the first contact, mean seconds per handshake:
+    1 handshake 21.0 s, 2 handshakes 13.1 s, 5 handshakes 8.3 s, 20 handshakes 6.0 s
+Storage on the satellite for Triple-KEM's pre-installed operator keys: 10 operators 12 kB, 100 operators 122 kB, 1000 operators 1,216 kB; for E2EQSS: one authority key, 2.0 kB, plus 4.7 kB per stored certificate
+
+Numbers used in the text:
+  CCSDS TC/TM stressed to 5% frame loss: Triple-KEM 2.9 s (100.0% completed); E2EQSS first contact 13.3 s (99.8% completed)
+  UHF AX.25: Triple-KEM 5.1 s; E2EQSS routine 5.2 s (1.01x), revocation refresh 9.4 s (1.8x), first contact 21.0 s (4.1x); symmetric key 2.3 s
+  CCSDS TC/TM: Triple-KEM 2.9 s; E2EQSS routine 2.9 s (1.00x), revocation refresh 7.1 s (2.4x), first contact 13.2 s (4.5x); symmetric key 1.6 s
+  handshake alone: Triple-KEM 4,682 B, E2EQSS 4,764 B (+82 B)
+  certificates and revocation are 73% of the bytes of an E2EQSS first contact; one certificate is 4,722 B, one OCSP response 3,533 B
+
+saved results_L3.txt and six figures with the suffix _L3.png

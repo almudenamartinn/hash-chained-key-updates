@@ -1,0 +1,134 @@
+/*
+ * VERIFIED 20 Dec 2026 (Tamarin 1.12.0, full run, no wellformedness warning; summaries in tamarin_results). SANITY COMPANION of kemtls_pdk_chain.spthy, built like hashchain_agility2_twolinks.spthy:
+ * same protocol rules, but the chain has exactly two keys, made in one offline step (Gen_Two). It only
+ * shows that an update can complete and that a lost last message can be recovered. The security
+ * lemmas, for chains of any length, are in kemtls_pdk_chain.spthy. Use it if recovery_possible still
+ * does not terminate there.
+ * Run:  tamarin-prover --prove kemtls_pdk_chain_twolinks.spthy     (no oracle needed)
+ */
+theory KEMTLS_PDK_Chain_TwoLinks
+begin
+
+builtins: hashing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction DeployOnce:
+  "All #i #j. Deploy() @ i & Deploy() @ j ==> #i = #j"
+
+// ---------------------------------------------------------------- chain generation
+// SANITY VARIANT: a chain with exactly one update (two keys), made in one offline step, no recursion.
+// Every protocol rule below is identical to kemtls_pdk_chain.spthy.
+rule Gen_Two:
+  let C2 = h('end')
+      P1 = <kpk(~s1), C2>
+  in
+  [ Fr(~s0), Fr(~s1) ]
+  --[ KeyGen(kpk(~s0)), KeyGen(kpk(~s1)), CommitGen(C2), CommitGen(h(P1)), GenEnd() ]->
+  [ Chain(~s0, P1), !Succ(~s0, ~s1, 'end'), !Key(~s0), !Key(~s1) ]
+
+rule Deploy:
+  let C1 = h(P1) in
+  [ Chain(~sk0, P1) ]
+  --[ Deploy(), StoreSt(kpk(~sk0), C1) ]->
+  [ StoreState(kpk(~sk0), C1), SrvState(~sk0, P1), Out(kpk(~sk0)) ]
+
+// ---------------------------------------------------------------- leaks: any server key, at any time
+rule Reveal_Key:
+  [ !Key(sk) ] --[ Reveal(kpk(sk)) ]-> [ Out(sk) ]
+
+// ---------------------------------------------------------------- handshake with key update
+rule C_1:
+  [ StoreState(pkS, C), Fr(~ke), Fr(~k1) ]
+  --[ CliStart() ]->
+  [ STORE_W1(pkS, C, ~ke, ~k1), Out(<encaps(~k1, pkS), kpk(~ke)>) ]
+
+rule S_1:
+  let Cn = h(Pn)
+      hk = kdf(<'hs', k1, ~k2>)
+  in
+  [ SrvState(~cur, Pcur), !Succ(~cur, ~nxt, Pn), In(<encaps(k1, kpk(~cur)), pke>), Fr(~k2) ]
+  --[ SrvStart() ]->
+  [ SRV_W(~cur, Pcur, ~nxt, Pn, k1, ~k2), Out(<encaps(~k2, pke), senc(<kpk(~nxt), Cn>, hk)>) ]
+
+rule C_2:
+  let hk = kdf(<'hs', ~k1, k2>)
+      kc = kdf(<'confirm', ~k1, k2, ~k3, pkN, Cn>)
+  in
+  [ STORE_W1(pkS, h(<pkN, Cn>), ~ke, ~k1), In(<encaps(k2, kpk(~ke)), senc(<pkN, Cn>, hk)>), Fr(~k3) ]
+  --[ StoreAccept(pkN, Cn) ]->
+  [ STORE_W2(pkS, h(<pkN, Cn>), pkN, Cn, kc), Out(encaps(~k3, pkN)) ]
+
+rule S_2:
+  let kc = kdf(<'confirm', k1, ~k2, k3, kpk(~nxt), h(Pn)>) in
+  [ SRV_W(~cur, Pcur, ~nxt, Pn, k1, ~k2), In(encaps(k3, kpk(~nxt))) ]
+  --[ SrvSwitch(kpk(~nxt)) ]->
+  [ SrvState(~nxt, Pn), !Prev(~nxt, ~cur), Out(mac(kc, 'srv')) ]
+
+rule C_3:
+  [ STORE_W2(pkS, C, pkN, Cn, kc), In(mac(kc, 'srv')) ]
+  --[ StoreInstall(pkS, pkN), StoreCommit(Cn), StoreSt(pkN, Cn) ]->
+  [ StoreState(pkN, Cn) ]
+
+// ---------------------------------------------------------------- lost messages
+rule C_Timeout_1:
+  [ STORE_W1(pkS, C, ~ke, ~k1) ]
+  --[ StoreTimeout(), StoreSt(pkS, C) ]->
+  [ StoreState(pkS, C) ]
+
+rule C_Timeout_2:
+  [ STORE_W2(pkS, C, pkN, Cn, kc) ]
+  --[ StoreTimeout(), StoreSt(pkS, C) ]->
+  [ StoreState(pkS, C) ]
+
+rule S_Timeout:
+  [ SRV_W(~cur, Pcur, ~nxt, Pn, k1, ~k2) ]
+  --[ SrvTimeout() ]->
+  [ SrvState(~cur, Pcur) ]
+
+// The server has switched, the client has not: the client still encapsulates to the previous key.
+rule S_R1:
+  let Ccur = h(Pcur)
+      hk   = kdf(<'hs', k1, ~k2>)
+  in
+  [ SrvState(~cur, Pcur), !Prev(~cur, ~old), In(<encaps(k1, kpk(~old)), pke>), Fr(~k2) ]
+  --[ Resend() ]->
+  [ SRV_RW(~cur, Pcur, k1, ~k2), Out(<encaps(~k2, pke), senc(<kpk(~cur), Ccur>, hk)>) ]
+
+rule S_R2:
+  let kc = kdf(<'confirm', k1, ~k2, k3, kpk(~cur), h(Pcur)>) in
+  [ SRV_RW(~cur, Pcur, k1, ~k2), In(encaps(k3, kpk(~cur))) ]
+  --[ Recovered(kpk(~cur)) ]->
+  [ SrvState(~cur, Pcur), Out(mac(kc, 'srv')) ]
+
+rule S_R_Timeout:
+  [ SRV_RW(~cur, Pcur, k1, ~k2) ]
+  --[ SrvTimeout() ]->
+  [ SrvState(~cur, Pcur) ]
+
+// ---------------------------------------------------------------- lemmas (sanity only)
+lemma executable_one_update [heuristic=I]:
+  exists-trace
+  "Ex a b #i. StoreInstall(a, b) @ i
+     & not (Ex #t. StoreTimeout() @ t) & not (Ex #t. SrvTimeout() @ t) & not (Ex #r. Resend() @ r)
+     & not (Ex x #r. Reveal(x) @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)"
+
+// The server switched, message 4 was lost, the client timed out, and the resend brings it back.
+// Revised: the first version bounded timeouts, resends and installs but not the number of handshakes,
+// and the search kept opening new server runs. Now: one update run of the server, one resend, two
+// client runs (the lost one and the one that recovers), no server timeout.
+lemma recovery_possible [heuristic=I]:
+  exists-trace
+  "Ex pk o #s #t #r #i. SrvSwitch(pk) @ s & StoreTimeout() @ t & Recovered(pk) @ r & StoreInstall(o, pk) @ i
+     & #s < #t & #t < #i
+     & (All #t2. StoreTimeout() @ t2 ==> #t2 = #t)
+     & not (Ex #t3. SrvTimeout() @ t3)
+     & (All #r1 #r2. Resend() @ r1 & Resend() @ r2 ==> #r1 = #r2)
+     & (All #a #b. SrvStart() @ a & SrvStart() @ b ==> #a = #b)
+     & (All #a #b #c. CliStart() @ a & CliStart() @ b & CliStart() @ c ==> (#a = #b | #a = #c | #b = #c))
+     & (All x y #i2. StoreInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex x #q. Reveal(x) @ q)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)"
+
+end

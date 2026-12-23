@@ -1,0 +1,13 @@
+summary of summaries:
+
+analyzed: signed_root.spthy
+
+  processing time: 11.47s
+  
+  accept_signed (all-traces): verified (406 steps)
+  no_hijack_signed (all-traces): verified (11 steps)
+  root_theft_hijacks (exists-trace): verified (16 steps)
+  executable_one_update (exists-trace): verified (9 steps)
+  desync_recovery_possible (exists-trace): verified (16 steps)
+
+==============================================================================

@@ -1,0 +1,173 @@
+/*
+ * SANITY COMPANION of hashchain_agility2.spthy: same protocol rules, but the chain has exactly two
+ * links, made in one offline step (Gen_Two) instead of the recursive Gen_End / Gen_Step. With the
+ * recursive generation Tamarin did not find the two-update trace (executable_A_then_B: 75-120 s each
+ * with seven heuristics: oracle_exec.py, I, s, C, S, c, i); with a fixed chain it does (heuristic I). This file only shows that two updates in a row, the
+ * second switching algorithm, can complete. The security lemmas are in hashchain_agility2.spthy.
+ */
+/*
+ * VERIFIED 20 Dec 2026 (Tamarin 1.12.0, full run, no wellformedness warning; summaries in tamarin_results). Was a draft: hashchain_agility.spthy with one change: mission control's
+ * waiting state carries the secret key it expects an answer for, and MC_2 / MC_Resend_2 are split
+ * per algorithm. The verified run of hashchain_agility.spthy ended with
+ *   "WARNING: 1 wellformedness check failed! The analysis results might be wrong!"
+ * (k3 not derivable in MC_2 and MC_Resend_2). The protocol and the lemmas are unchanged.
+ * Your oracle (oracle_agility.py in the lemma annotations of your copy) applies unchanged.
+ */
+/*
+ * Hash-chained pre-rotation with COMMITTED ALGORITHM AGILITY.
+ * Every link commits to TWO keys of different algorithms, A (e.g. ML-KEM + X25519) and B (e.g. HQC):
+ *     C_i = h(< h(pkA_i), h(pkB_i), C_{i+1} >),   C_{n+1} = 'end'
+ * An update uses either key of the next link: it sends that key, the HASH of the other one and C_{i+1};
+ * the position (left = A, right = B) is fixed, so a key can only be opened as the algorithm it was
+ * committed for. If algorithm A is broken, mission control switches to B with no signature.
+ * kpk/1 = public key of algorithm A, kpkB/1 = public key of algorithm B.
+ *
+ * Same setting as n_updates/hashchain_anyn.spthy: any chain length, lost packet 3 (timeout), resend,
+ * and the attacker may learn the psk, EVERY A key and EVERY B key (both algorithms broken).
+ */
+theory HashChain_Agility2_TwoLinks
+begin
+
+builtins: hashing
+functions: kpk/1, kpkB/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, decaps(sk, encaps(k, kpkB(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction LaunchOnce:
+  "All #i #j. Launch() @ i & Launch() @ j ==> #i = #j"
+
+// ---------------------------------------------------------------- chain generation (offline, any n)
+// SANITY VARIANT: a chain of exactly two links, generated in one offline step (no recursion).
+// Every protocol rule below is identical to hashchain_agility2.spthy.
+rule Gen_Two:
+  let C2 = h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)
+      C1 = h(<h(kpk(~a1)), h(kpkB(~b1)), C2>)
+  in
+  [ Fr(~a1), Fr(~b1), Fr(~a2), Fr(~b2) ]
+  --[ MCGen(kpk(~a1)), MCGen(kpkB(~b1)), MCGenA(kpk(~a1)), MCGenB(kpkB(~b1)),
+      MCGen(kpk(~a2)), MCGen(kpkB(~b2)), MCGenA(kpk(~a2)), MCGenB(kpkB(~b2)),
+      CommitGen('end'), CommitGen(C2), CommitGen(C1), GenEnd() ]->
+  [ Chain(C1), !Link(C1, ~a1, ~b1, C2), !Link(C2, ~a2, ~b2, 'end'),
+    !KeyA(~a1), !KeyB(~b1), !KeyA(~a2), !KeyB(~b2) ]
+
+rule Launch:
+  [ Chain(C1), Fr(~sk0), Fr(~skS), Fr(~psk) ]
+  --[ Launch(), SatSt(kpk(~sk0), C1) ]->
+  [ SatState(kpk(~sk0), C1), !SatLtk(~skS), !SatPub(kpk(~skS)), !Psk(~psk),
+    MCState('none', C1, 'none'), Out(kpk(~skS)), Out(kpk(~sk0)) ]
+
+rule Reveal_A:   [ !KeyA(sk) ] --[ RevealA(kpk(sk)) ]->  [ Out(sk) ]
+rule Reveal_B:   [ !KeyB(sk) ] --[ RevealB(kpkB(sk)) ]-> [ Out(sk) ]
+rule Reveal_Psk: [ !Psk(p) ]   --[ RevealPsk() ]->       [ Out(p) ]
+
+// ---------------------------------------------------------------- mission control
+// MCState(Cprev, Ccur, alg): the satellite should now hold Ccur; the key MC uses opens Cprev.
+rule MC_1A:
+  let m1 = <encaps(~k1, pkS), senc(<'A', kpk(~a), h(kpkB(~b)), Cn>, kdf(<'A', p, ~k1>))> in
+  [ MCState(Cprev, C, alg), !Link(C, ~a, ~b, Cn), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ MCStart('A') ]->
+  [ MC_W(C, Cn, 'A', ~a, ~k1, m1), Out(m1) ]
+
+rule MC_1B:
+  let m1 = <encaps(~k1, pkS), senc(<'B', h(kpk(~a)), kpkB(~b), Cn>, kdf(<'B', p, ~k1>))> in
+  [ MCState(Cprev, C, alg), !Link(C, ~a, ~b, Cn), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ MCStart('B') ]->
+  [ MC_W(C, Cn, 'B', ~b, ~k1, m1), Out(m1) ]
+
+// One rule per algorithm: the waiting state carries the SECRET key of the answer it expects, so the
+// shared secret k3 is something mission control can really compute (no wellformedness warning).
+rule MC_2A:
+  let c3 = encaps(k3, kpk(~a))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(C, Cn, 'A', ~a, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~a)), MCSwitchAlg('A') ]->
+  [ MCState(C, Cn, 'A'), Out(mac(kc, 'mc')) ]
+
+rule MC_2B:
+  let c3 = encaps(k3, kpkB(~b))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(C, Cn, 'B', ~b, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpkB(~b)), MCSwitchAlg('B') ]->
+  [ MCState(C, Cn, 'B'), Out(mac(kc, 'mc')) ]
+
+// recovery after a lost packet 3: present the key in use again (same algorithm)
+rule MC_Resend_1A:
+  let m1 = <encaps(~k1, pkS), senc(<'A', kpk(~a), h(kpkB(~b)), C>, kdf(<'A', p, ~k1>))> in
+  [ MCState(Cprev, C, 'A'), !Link(Cprev, ~a, ~b, C), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ Resend() ]->
+  [ MC_RW(Cprev, C, 'A', ~a, ~k1, m1), Out(m1) ]
+
+rule MC_Resend_1B:
+  let m1 = <encaps(~k1, pkS), senc(<'B', h(kpk(~a)), kpkB(~b), C>, kdf(<'B', p, ~k1>))> in
+  [ MCState(Cprev, C, 'B'), !Link(Cprev, ~a, ~b, C), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ Resend() ]->
+  [ MC_RW(Cprev, C, 'B', ~b, ~k1, m1), Out(m1) ]
+
+rule MC_Resend_2A:
+  let c3 = encaps(k3, kpk(~a))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_RW(Cprev, C, 'A', ~a, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ Recovered(kpk(~a)) ]->
+  [ MCState(Cprev, C, 'A'), Out(mac(kc, 'mc')) ]
+
+rule MC_Resend_2B:
+  let c3 = encaps(k3, kpkB(~b))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_RW(Cprev, C, 'B', ~b, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ Recovered(kpkB(~b)) ]->
+  [ MCState(Cprev, C, 'B'), Out(mac(kc, 'mc')) ]
+
+// ---------------------------------------------------------------- satellite
+rule SAT_1A:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<'A', pkN, hB, Cn>, kdf(<'A', p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, h(<h(pkN), hB, Cn>)), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn), SatAcceptA(pkN) ]->
+  [ SAT_W(pkM, h(<h(pkN), hB, Cn>), pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_1B:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<'B', hA, pkN, Cn>, kdf(<'B', p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, h(<hA, h(pkN), Cn>)), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn), SatAcceptB(pkN) ]->
+  [ SAT_W(pkM, h(<hA, h(pkN), Cn>), pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, C, pkN, Cn, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkN), SatCommit(Cn), SatSt(pkN, Cn) ]->
+  [ SatState(pkN, Cn) ]
+
+rule SAT_Timeout:
+  [ SAT_W(pkM, C, pkN, Cn, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- lemmas (sanity only)
+lemma executable_switch_to_B [                              heuristic=I]:
+  exists-trace
+  "Ex o pk #i #k. SatInstall(o, pk) @ i & MCGenB(pk) @ k
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #r. Resend() @ r)
+     & not (Ex x #r. RevealA(x) @ r) & not (Ex x #r. RevealB(x) @ r) & not (Ex #r. RevealPsk() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)"
+
+// Sanity: an update with A followed by a switch to B (two links).
+lemma executable_A_then_B [heuristic=I]:
+  exists-trace
+  "Ex o1 pa o2 pb #i1 #i2 #k1 #k2. SatInstall(o1, pa) @ i1 & SatInstall(o2, pb) @ i2 & #i1 < #i2
+     & MCGenA(pa) @ k1 & MCGenB(pb) @ k2
+     & (All x y #j. SatInstall(x, y) @ j ==> (#j = #i1 | #j = #i2))
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #r. Resend() @ r)
+     & not (Ex x #r. RevealA(x) @ r) & not (Ex x #r. RevealB(x) @ r) & not (Ex #r. RevealPsk() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)"
+
+end

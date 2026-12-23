@@ -1,0 +1,10 @@
+summary of summaries:
+
+analyzed: kemtls_pdk_chain_twolinks.spthy
+
+  processing time: 7.03s
+  
+  executable_one_update (exists-trace): verified (11 steps)
+  recovery_possible (exists-trace): verified (24 steps)
+
+==============================================================================

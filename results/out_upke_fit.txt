@@ -1,0 +1,6 @@
+UPKE 2^5   updates  44900 B  UHF 1.2 kbit/s    398.5 s  fits  46.1% of 180 passes
+UPKE 2^5   updates  44900 B  UHF 2.4 kbit/s    202.8 s  fits  90.0% of 180 passes
+UPKE 2^10  updates  60100 B  UHF 1.2 kbit/s    535.5 s  fits   0.0% of 180 passes
+UPKE 2^10  updates  60100 B  UHF 2.4 kbit/s    270.4 s  fits  80.0% of 180 passes
+UPKE 2^20  updates  86900 B  UHF 1.2 kbit/s    777.9 s  fits   0.0% of 180 passes
+UPKE 2^20  updates  86900 B  UHF 2.4 kbit/s    393.3 s  fits  48.3% of 180 passes

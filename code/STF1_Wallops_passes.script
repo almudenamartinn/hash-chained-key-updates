@@ -1,0 +1,64 @@
+% Written by mission_analysis.write_gmat_script(). Starting orbit from this TLE (mean elements, used as they are):
+%   1 43852U 18104D   19058.62621316  .00000041  00000-0  00000+0 0  9990
+%   2 43852  85.0323 129.9571 0016458  39.4093 320.8362 15.20361091 11139
+Create Spacecraft Sat;
+Sat.DateFormat = UTCGregorian;
+Sat.Epoch = '27 Feb 2019 15:01:44.817';
+Sat.CoordinateSystem = EarthMJ2000Eq;
+Sat.DisplayStateType = Keplerian;
+Sat.SMA = 6879.761;
+Sat.ECC = 0.0016458;
+Sat.INC = 85.0323;
+Sat.RAAN = 129.9571;
+Sat.AOP = 39.4093;
+Sat.TA = 320.717;
+Sat.DryMass = 3.01;      % kg (ELaNa-19 orbital debris assessment; the proposal's mass budget is 3.245 kg)
+Sat.Cd = 2.2;            % ASSUMED
+Sat.DragArea = 0.039;    % m^2, ASSUMED: mean projected area of a tumbling 3U
+Sat.Cr = 1.8;            % ASSUMED
+Sat.SRPArea = 0.039;     % m^2, ASSUMED
+
+Create GroundStation Station;
+Station.CentralBody = Earth;
+Station.StateType = Spherical;
+Station.HorizonReference = Ellipsoid;
+Station.Location1 = 37.9400;
+Station.Location2 = 284.5300;
+Station.Location3 = 0.0;
+Station.MinimumElevationAngle = 10;
+
+Create ForceModel FM;
+FM.CentralBody = Earth;
+FM.PrimaryBodies = {Earth};
+FM.GravityField.Earth.Degree = 10;
+FM.GravityField.Earth.Order = 10;
+FM.GravityField.Earth.PotentialFile = 'JGM2.cof';
+FM.Drag.AtmosphereModel = JacchiaRoberts;
+FM.Drag.F107 = 70;       % ASSUMED: solar minimum
+FM.Drag.F107A = 70;
+FM.Drag.MagneticIndex = 3;
+FM.SRP = Off;
+FM.ErrorControl = RSSStep;
+
+Create Propagator Prop;
+Prop.FM = FM;
+Prop.Type = RungeKutta89;
+Prop.InitialStepSize = 30;
+Prop.Accuracy = 1e-11;
+Prop.MinStep = 0.001;
+Prop.MaxStep = 60;
+
+Create ContactLocator Passes;
+Passes.Target = Sat;
+Passes.Observers = {Station};
+Passes.Filename = '/Users/almudenamartin/Desktop/caltech/FINAL_VERSION/repo_hash_chained_key_updates/code/STF1_Wallops_contacts.txt';
+Passes.InputEpochFormat = UTCGregorian;
+Passes.UseLightTimeDelay = false;
+Passes.UseStellarAberration = false;
+Passes.WriteReport = true;
+Passes.RunMode = Automatic;
+Passes.UseEntireInterval = true;
+Passes.StepSize = 10;
+
+BeginMissionSequence;
+Propagate Prop(Sat) {Sat.ElapsedDays = 60};

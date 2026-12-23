@@ -1,0 +1,15 @@
+summary of summaries:
+
+analyzed: hashchain_devkey.spthy
+
+  processing time: 4.40s
+  
+  commit_open (all-traces): verified (10 steps)
+  store_state_honest (all-traces): verified (19 steps)
+  accept_honest (all-traces): verified (8 steps)
+  commitments_honest (all-traces): verified (2 steps)
+  no_hijack_devkey (all-traces): verified (2 steps)
+  executable_one_update (exists-trace): verified (10 steps)
+  recovery_possible (exists-trace): verified (11 steps)
+
+==============================================================================

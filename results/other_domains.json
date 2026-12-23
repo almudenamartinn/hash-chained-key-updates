@@ -1,0 +1,179 @@
+{
+ "key_bytes": 1216,
+ "rows": [
+  {
+   "mechanism": "Hash chain (this work)",
+   "extra_bytes": 48,
+   "stored_on_device": "48 B",
+   "kind": "chain",
+   "links": {
+    "LoRaWAN EU868, DR0 (250 bit/s)": {
+     "frames": 1,
+     "air_s": 1.952,
+     "elapsed_s": 195.2,
+     "with_key_frames": 25,
+     "with_key_elapsed_s": 5084.8
+    },
+    "LoRaWAN EU868, DR5 (5,470 bit/s)": {
+     "frames": 1,
+     "air_s": 0.08921389396709324,
+     "elapsed_s": 8.921389396709325,
+     "with_key_frames": 6,
+     "with_key_elapsed_s": 196.27056672760511
+    },
+    "Satellite UHF, 1.2 kbit/s": {
+     "frames": 1,
+     "air_s": 0.4533333333333333,
+     "elapsed_s": 0.4533333333333333,
+     "with_key_frames": 5,
+     "with_key_elapsed_s": 9.093333333333334
+    }
+   }
+  },
+  {
+   "mechanism": "Hash chain, skipping 4 keys",
+   "extra_bytes": 240,
+   "stored_on_device": "48 B",
+   "kind": "chain",
+   "links": {
+    "LoRaWAN EU868, DR0 (250 bit/s)": {
+     "frames": 5,
+     "air_s": 9.76,
+     "elapsed_s": 976.0,
+     "with_key_frames": 29,
+     "with_key_elapsed_s": 5865.599999999999
+    },
+    "LoRaWAN EU868, DR5 (5,470 bit/s)": {
+     "frames": 2,
+     "air_s": 0.38903107861060326,
+     "elapsed_s": 38.90310786106033,
+     "with_key_frames": 7,
+     "with_key_elapsed_s": 226.25228519195613
+    },
+    "Satellite UHF, 1.2 kbit/s": {
+     "frames": 1,
+     "air_s": 1.7333333333333334,
+     "elapsed_s": 1.7333333333333334,
+     "with_key_frames": 6,
+     "with_key_elapsed_s": 10.506666666666666
+    }
+   }
+  },
+  {
+   "mechanism": "Signing root, LMS",
+   "extra_bytes": 1292,
+   "stored_on_device": "56 B",
+   "kind": "sig",
+   "links": {
+    "LoRaWAN EU868, DR0 (250 bit/s)": {
+     "frames": 26,
+     "air_s": 52.16,
+     "elapsed_s": 5216.0,
+     "with_key_frames": 50,
+     "with_key_elapsed_s": 10105.6
+    },
+    "LoRaWAN EU868, DR5 (5,470 bit/s)": {
+     "frames": 6,
+     "air_s": 2.003656307129799,
+     "elapsed_s": 200.36563071297988,
+     "with_key_frames": 12,
+     "with_key_elapsed_s": 389.6160877513711
+    },
+    "Satellite UHF, 1.2 kbit/s": {
+     "frames": 6,
+     "air_s": 9.413333333333334,
+     "elapsed_s": 9.413333333333334,
+     "with_key_frames": 10,
+     "with_key_elapsed_s": 18.053333333333335
+    }
+   }
+  },
+  {
+   "mechanism": "Signing root, ML-DSA-65",
+   "extra_bytes": 3309,
+   "stored_on_device": "1,952 B",
+   "kind": "sig",
+   "links": {
+    "LoRaWAN EU868, DR0 (250 bit/s)": {
+     "frames": 65,
+     "air_s": 132.928,
+     "elapsed_s": 13292.8,
+     "with_key_frames": 89,
+     "with_key_elapsed_s": 18182.4
+    },
+    "LoRaWAN EU868, DR5 (5,470 bit/s)": {
+     "frames": 15,
+     "air_s": 5.124680073126142,
+     "elapsed_s": 512.4680073126142,
+     "with_key_frames": 21,
+     "with_key_elapsed_s": 701.7184643510054
+    },
+    "Satellite UHF, 1.2 kbit/s": {
+     "frames": 13,
+     "air_s": 23.793333333333333,
+     "elapsed_s": 23.793333333333333,
+     "with_key_frames": 18,
+     "with_key_elapsed_s": 32.56666666666667
+    }
+   }
+  },
+  {
+   "mechanism": "Signing root, SLH-DSA-192s",
+   "extra_bytes": 16224,
+   "stored_on_device": "48 B",
+   "kind": "sig",
+   "links": {
+    "LoRaWAN EU868, DR0 (250 bit/s)": {
+     "frames": 319,
+     "air_s": 651.872,
+     "elapsed_s": 65187.2,
+     "with_key_frames": 342,
+     "with_key_elapsed_s": 70035.2
+    },
+    "LoRaWAN EU868, DR5 (5,470 bit/s)": {
+     "frames": 74,
+     "air_s": 25.13491773308958,
+     "elapsed_s": 2513.491773308958,
+     "with_key_frames": 79,
+     "with_key_elapsed_s": 2700.8409506398534
+    },
+    "Satellite UHF, 1.2 kbit/s": {
+     "frames": 64,
+     "air_s": 116.69333333333333,
+     "elapsed_s": 116.69333333333333,
+     "with_key_frames": 69,
+     "with_key_elapsed_s": 125.46666666666667
+    }
+   }
+  },
+  {
+   "mechanism": "Updatable encryption (UPKE), 2\u2075 updates",
+   "extra_bytes": 44900,
+   "stored_on_device": "n/a",
+   "kind": "upke",
+   "links": {
+    "LoRaWAN EU868, DR0 (250 bit/s)": {
+     "frames": 881,
+     "air_s": 1803.296,
+     "elapsed_s": 180329.6,
+     "with_key_frames": 905,
+     "with_key_elapsed_s": 185219.19999999998
+    },
+    "LoRaWAN EU868, DR5 (5,470 bit/s)": {
+     "frames": 203,
+     "air_s": 69.52687385740403,
+     "elapsed_s": 6952.6873857404025,
+     "with_key_frames": 208,
+     "with_key_elapsed_s": 7140.036563071299
+    },
+    "Satellite UHF, 1.2 kbit/s": {
+     "frames": 176,
+     "air_s": 322.8,
+     "elapsed_s": 322.8,
+     "with_key_frames": 181,
+     "with_key_elapsed_s": 331.5733333333333
+    }
+   }
+  }
+ ]
+}

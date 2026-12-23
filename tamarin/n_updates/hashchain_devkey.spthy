@@ -1,0 +1,142 @@
+/*
+ * VERIFIED 20 Dec 2026 (Tamarin 1.12.0, full run, no wellformedness warning; summaries in tamarin_results). The update of the DEVICE's own long-term key (the satellite's key), which the
+ * other models leave out. Mirror image of hashchain_anyn.spthy: the satellite owns a chain of its own
+ * keys, and the ground stores the satellite's current key and one commitment.
+ *
+ * Flow (inside the Triple-KEM handshake):
+ *   1. ground -> satellite   encaps(k1, pkSat_current)
+ *   2. satellite -> ground   {pkSat_next, D_next} under kdf(psk, k1)
+ *                            the ground checks h(<pkSat_next, D_next>) against the stored commitment
+ *                            and installs (the check needs no secret)
+ *   3. ground -> satellite   confirmation; the satellite then switches to its next key
+ * If packet 3 is lost, the ground has moved and the satellite has not. The satellite therefore also
+ * answers an encapsulation to its NEXT key, and switches when it sees one (rule D_Advance).
+ *
+ * What the lemmas say, if they verify: the ground installs only keys the satellite generated, with
+ * the pre-shared key and EVERY satellite key revealed. What they do not say: that a thief of the
+ * satellite's seed is shut out. It is not (limit 7 of the paper): the seed is on board, so whoever
+ * extracts it holds every future satellite key.
+ *
+ * Run:  tamarin-prover --prove hashchain_devkey.spthy   (oracle_store.py is
+ *       next to this file and must be executable)
+ */
+theory HashChain_DeviceKey
+begin
+
+builtins: hashing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction DeployOnce:
+  "All #i #j. Deploy() @ i & Deploy() @ j ==> #i = #j"
+
+// ---------------------------------------------------------------- the satellite's chain
+rule Gen_End:
+  [ Fr(~sk) ]
+  --[ KeyGen(kpk(~sk)), CommitGen(h('end')), GenEnd() ]->
+  [ Chain(~sk, 'end'), !Key(~sk) ]
+
+rule Gen_Step:
+  let Da = h(Pa)
+      D  = h(<kpk(sk), Da>)
+  in
+  [ Chain(sk, Pa), Fr(~s) ]
+  --[ KeyGen(kpk(~s)), CommitGen(D), GenStep() ]->
+  [ Chain(~s, <kpk(sk), Da>), !Succ(~s, sk, Pa), !Key(~s) ]
+
+rule Deploy:
+  let D1 = h(P1) in
+  [ Chain(~s0, P1), Fr(~psk) ]
+  --[ Deploy(), StoreSt(kpk(~s0), D1) ]->
+  [ StoreState(kpk(~s0), D1), DevOwn(~s0, P1), !Psk(~psk), Out(kpk(~s0)) ]
+
+// ---------------------------------------------------------------- leaks
+rule Reveal_Key:
+  [ !Key(sk) ] --[ Reveal(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+// ---------------------------------------------------------------- update of the satellite's key
+rule G_1:
+  [ StoreState(pkS, D), Fr(~k1) ]
+  -->
+  [ STORE_W(pkS, D, ~k1), Out(encaps(~k1, pkS)) ]
+
+rule D_1:
+  let Dn = h(Pn) in
+  [ DevOwn(~cur, Pcur), !Succ(~cur, ~nxt, Pn), In(encaps(k1, kpk(~cur))), !Psk(p) ]
+  -->
+  [ DEV_W(~cur, Pcur, ~nxt, Pn, k1), Out(senc(<kpk(~nxt), Dn>, kdf(<p, k1>))) ]
+
+rule G_2:
+  let kc = kdf(<'confirm', p, ~k1, pkN, Dn>) in
+  [ STORE_W(pkS, h(<pkN, Dn>), ~k1), In(senc(<pkN, Dn>, kdf(<p, ~k1>))), !Psk(p) ]
+  --[ StoreAccept(pkN, Dn), StoreInstall(pkS, pkN), StoreCommit(Dn), StoreSt(pkN, Dn) ]->
+  [ StoreState(pkN, Dn), Out(mac(kc, 'gnd')) ]
+
+rule D_2:
+  let kc = kdf(<'confirm', p, k1, kpk(~nxt), h(Pn)>) in
+  [ DEV_W(~cur, Pcur, ~nxt, Pn, k1), In(mac(kc, 'gnd')), !Psk(p) ]
+  --[ DevSwitch(kpk(~nxt)) ]->
+  [ DevOwn(~nxt, Pn) ]
+
+// ---------------------------------------------------------------- lost packets
+rule G_Timeout:
+  [ STORE_W(pkS, D, ~k1) ]
+  --[ StoreTimeout(), StoreSt(pkS, D) ]->
+  [ StoreState(pkS, D) ]
+
+rule D_Timeout:
+  [ DEV_W(~cur, Pcur, ~nxt, Pn, k1) ]
+  --[ DevTimeout() ]->
+  [ DevOwn(~cur, Pcur) ]
+
+// Packet 3 was lost: the ground already uses the satellite's next key. The satellite recognises an
+// encapsulation to that key and switches.
+rule D_Advance:
+  [ DevOwn(~cur, Pcur), !Succ(~cur, ~nxt, Pn), In(encaps(k1, kpk(~nxt))) ]
+  --[ DevAdvance(kpk(~nxt)) ]->
+  [ DevOwn(~nxt, Pn) ]
+
+// ---------------------------------------------------------------- lemmas
+lemma commit_open [reuse]:
+  "All pk Da #i. CommitGen(h(<pk, Da>)) @ i ==>
+     (Ex #j. CommitGen(Da) @ j & #j < #i) & (Ex #k. KeyGen(pk) @ k)"
+
+lemma store_state_honest [use_induction, reuse, heuristic=o "oracle_store.py"]:
+  "All pk D #i. StoreSt(pk, D) @ i ==> (Ex #j. CommitGen(D) @ j)"
+
+lemma accept_honest [reuse, heuristic=o "oracle_store.py"]:
+  "All pk D #i. StoreAccept(pk, D) @ i ==> (Ex #j. CommitGen(D) @ j) & (Ex #k. KeyGen(pk) @ k)"
+
+lemma commitments_honest [heuristic=o "oracle_store.py"]:
+  "All x #i. StoreCommit(x) @ i ==> (Ex #j. CommitGen(x) @ j)"
+
+// MAIN LEMMA: the ground installs only keys the satellite generated, whatever leaks.
+lemma no_hijack_devkey [heuristic=o "oracle_store.py"]:
+  "All o n #i. StoreInstall(o, n) @ i ==> (Ex #j. KeyGen(n) @ j)"
+
+// ---------------------------------------------------------------- sanity (exists-trace)
+lemma executable_one_update [hide_lemma=accept_honest, hide_lemma=store_state_honest, hide_lemma=commit_open,
+                             heuristic=o "oracle_store.py"]:
+  exists-trace
+  "Ex a b #i #s. StoreInstall(a, b) @ i & DevSwitch(b) @ s
+     & not (Ex #t. StoreTimeout() @ t) & not (Ex #t. DevTimeout() @ t) & not (Ex x #a. DevAdvance(x) @ a)
+     & not (Ex x #r. Reveal(x) @ r) & not (Ex #r. RevealPsk() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)
+     & not (Ex #g0 #g1. GenStep() @ g0 & GenStep() @ g1 & #g0 < #g1)"
+
+// Packet 3 lost: the ground has installed, the satellite times out and then catches up.
+lemma recovery_possible [hide_lemma=accept_honest, hide_lemma=store_state_honest, hide_lemma=commit_open,
+                         heuristic=o "oracle_store.py"]:
+  exists-trace
+  "Ex o pk #i #t #a. StoreInstall(o, pk) @ i & DevTimeout() @ t & DevAdvance(pk) @ a
+     & #i < #a & #t < #a
+     & not (Ex x #s. DevSwitch(x) @ s)
+     & (All x y #i2. StoreInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex x #r. Reveal(x) @ r) & not (Ex #r. RevealPsk() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)
+     & not (Ex #g0 #g1. GenStep() @ g0 & GenStep() @ g1 & #g0 < #g1)"
+
+end

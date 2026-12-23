@@ -1,0 +1,280 @@
+/*
+ * EVICTION, third version: hashchain_evict2.spthy with the changes below. VERIFIED: all 15 lemmas in
+ * one run (Tamarin 1.12.0, 59 s, no wellformedness warning); output hashchain_evict3_output.txt.
+ *
+ * Property (session_needs_current_key, session_key_secret): a session the satellite accepts under the
+ * ground key pk it currently stores was run by the ground station, and its key stays secret, unless
+ * the secret key of pk ITSELF leaked. Leaks of the psk, of the satellite's key and of every other
+ * ground key (older or newer) do not help. With no_hijack_hashchain: the thief of key i can neither
+ * install a key nor open a session once the satellite has moved to key i+1.
+ * thief_of_current_key_opens_session shows the lemmas are not empty: without a rotation, the thief
+ * of the current key does open a session.
+ *
+ * Changes with respect to hashchain_evict2.spthy (why evict2 did not terminate):
+ *  1. Every commitment is visibly a hash. The end marker is h('end'), and Chain, !Succ and MCState
+ *     hold the PREIMAGE P of a commitment (the commitment is h(P)), which the ground station hashes
+ *     itself. Before, a commitment sent in packet 1 was an unknown variable, so Tamarin had to
+ *     consider that it might contain a secret key, and unfolded the chain backwards without end.
+ *  2. Secrecy helpers stated with KU (attacker knowledge), not K: K(x) only marks the attacker
+ *     SENDING x, so "Ex #j. K(s) @ j" in a conclusion made a helper falsely falsified.
+ *  3. hs_secret split into hs_needs_sk (cryptography only: k3 is learnt only after the secret of the
+ *     key it is encapsulated to) and hs_key_is_ground (the stored key is a ground key).
+ *  4. hide_lemma on the chain lemmas inside the secrecy and session lemmas (they unfold the chain),
+ *     oracle_fresh.py for hs_needs_sk, heuristic I for executable_session_after_update.
+ * The protocol rules are unchanged apart from 1, which is bookkeeping: the same values are hashed,
+ * stored and sent.
+ */
+theory HashChain_PreRotation_Evict2
+begin
+
+builtins: hashing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction LaunchOnce:
+  "All #i #j. Launch() @ i & Launch() @ j ==> #i = #j"
+
+// ---------------------------------------------------------------- chain generation (as in anyn)
+// Chain(sk, P), !Succ(.., .., P) and MCState(.., P) hold the PREIMAGE P of a commitment: the
+// commitment itself is h(P). So every commitment is visibly a hash, and the ground station computes
+// h(P) itself instead of pattern-matching a stored value against h(x).
+rule Gen_End:
+  [ Fr(~sk) ]
+  --[ MCGen(kpk(~sk)), GenKey(~sk), CommitGen(h('end')), GenEnd() ]->
+  [ Chain(~sk, 'end'), !MCNext(~sk) ]
+
+rule Gen_Step:
+  let Ca = h(Pa)
+      C  = h(<kpk(sk), Ca>)
+  in
+  [ Chain(sk, Pa), Fr(~s) ]
+  --[ MCGen(kpk(~s)), GenKey(~s), CommitGen(C), GenStep() ]->
+  [ Chain(~s, <kpk(sk), Ca>), !Succ(~s, sk, Pa), !MCNext(~s) ]
+
+rule Launch:
+  let C1 = h(P1) in
+  [ Chain(~sk0, P1), Fr(~skS), Fr(~psk) ]
+  --[ Launch(), SatSt(kpk(~sk0), C1) ]->
+  [ SatState(kpk(~sk0), C1), !SatLtk(~skS), !SatPub(kpk(~skS)),
+    MCState(~sk0, P1), !MCCur(~sk0), !Psk(~psk),
+    Out(kpk(~skS)), Out(kpk(~sk0)) ]
+
+// ---------------------------------------------------------------- leaks
+rule Reveal_MC_Current:
+  [ !MCCur(sk) ] --[ RevealCur(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_MC_Next:
+  [ !MCNext(sk) ] --[ RevealNext(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+rule Reveal_Sat:                                            // new
+  [ !SatLtk(sk) ] --[ RevealSat() ]-> [ Out(sk) ]
+
+// ---------------------------------------------------------------- key update (as in anyn)
+rule MC_1:
+  let Cn = h(Pn)
+      m1 = <encaps(~k1, pkS), senc(<kpk(~nxt), Cn>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, Pcur), !Succ(~cur, ~nxt, Pn), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  -->
+  [ MC_W(~cur, Pcur, ~nxt, Pn, ~k1, m1), Out(m1) ]
+
+rule MC_2:
+  let c3 = encaps(k3, kpk(~nxt))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~nxt)) ]->
+  [ MCState(~nxt, Cn), !MCCur(~nxt), Out(mac(kc, 'mc')) ]
+
+rule MC_Timeout:                                            // new: packet 2 never arrived
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1) ]
+  --[ MCTimeout() ]->
+  [ MCState(~cur, Ccur) ]
+
+rule MC_Resend_1:
+  let Ccur = h(Pcur)
+      m1 = <encaps(~k1, pkS), senc(<kpk(~cur), Ccur>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, Pcur), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ Resend() ]->
+  [ MC_RW(~cur, Pcur, ~k1, m1), Out(m1) ]
+
+rule MC_Resend_2:
+  let c3 = encaps(k3, kpk(~cur))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_RW(~cur, Ccur, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ Recovered(kpk(~cur)) ]->
+  [ MCState(~cur, Ccur), Out(mac(kc, 'mc')) ]
+
+rule MC_Resend_Timeout:                                     // new
+  [ MC_RW(~cur, Ccur, ~k1, m1) ]
+  --[ MCTimeout() ]->
+  [ MCState(~cur, Ccur) ]
+
+rule SAT_1:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<pkN, Cn>, kdf(<p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, h(<pkN, Cn>)), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn) ]->
+  [ SAT_W(pkM, h(<pkN, Cn>), pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, C, pkN, Cn, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkN), SatCommit(Cn), SatSt(pkN, Cn) ]->
+  [ SatState(pkN, Cn) ]
+
+rule SAT_Timeout:
+  [ SAT_W(pkM, C, pkN, Cn, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- ordinary handshake (new)
+// No key update: packet 1 carries only the encapsulation to the satellite; the satellite answers with
+// an encapsulation to the MC key it CURRENTLY stores; packet 3 confirms. Own labels ('h2',
+// 'hsconfirm', 'session', 'hs'), so no packet of a handshake can be read as a packet of an update.
+// The satellite's state is taken while the handshake runs and given back when it ends, so a session
+// is always accepted under the key that is installed at that moment.
+rule MC_H1:
+  let m1 = encaps(~k1, pkS) in
+  [ MCState(~cur, Ccur), !SatPub(pkS), Fr(~k1) ]
+  -->
+  [ MC_HW(~cur, Ccur, ~k1, m1), Out(m1) ]
+
+rule MC_H2:
+  let c3 = encaps(k3, kpk(~cur))
+      kc = kdf(<'hsconfirm', p, ~k1, k3, m1, c3>)
+      ks = kdf(<'session', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_HW(~cur, Ccur, ~k1, m1), In(senc(c3, kdf(<'h2', p, ~k1>))), !Psk(p) ]
+  --[ MCSession(kpk(~cur), ks) ]->
+  [ MCState(~cur, Ccur), Out(mac(kc, 'hs')) ]
+
+rule MC_H_Timeout:
+  [ MC_HW(~cur, Ccur, ~k1, m1) ]
+  --[ MCTimeout() ]->
+  [ MCState(~cur, Ccur) ]
+
+rule SAT_H1:
+  let c1 = encaps(k1, kpk(skS))
+      c3 = encaps(~k3, pkM)
+      kc = kdf(<'hsconfirm', p, k1, ~k3, c1, c3>)
+      ks = kdf(<'session', p, k1, ~k3, c1, c3>)
+  in
+  [ SatState(pkM, C), In(c1), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatSt(pkM, C), SatHsSecret(pkM, ~k3) ]->
+  [ SAT_HW(pkM, C, ks, kc), Out(senc(c3, kdf(<'h2', p, k1>))) ]
+
+rule SAT_H2:
+  [ SAT_HW(pkM, C, ks, kc), In(mac(kc, 'hs')) ]
+  --[ SatSession(pkM, ks), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+rule SAT_H_Timeout:
+  [ SAT_HW(pkM, C, ks, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- lemmas
+
+// Helper (as in hashchain_skip.spthy): opening one link of a launch commitment gives the next
+// launch commitment, generated earlier, and an MC key.
+lemma commit_open [reuse]:
+  "All pk Ca #i. CommitGen(h(<pk, Ca>)) @ i ==>
+     (Ex #j. CommitGen(Ca) @ j & #j < #i) & (Ex #k. MCGen(pk) @ k)"
+
+// State invariant: whatever the satellite holds (at launch, after an install, after a timeout,
+// during and after an ordinary handshake) is a launch commitment AND a key mission control made.
+lemma sat_state_honest [use_induction, reuse, heuristic=o "oracle_evict.py"]:
+  "All pk C #i. SatSt(pk, C) @ i ==> (Ex #j. CommitGen(C) @ j) & (Ex #k. MCGen(pk) @ k)"
+
+lemma accept_honest [reuse, heuristic=o "oracle_evict.py"]:
+  "All pk C #i. SatAccept(pk, C) @ i ==> (Ex #j. CommitGen(C) @ j) & (Ex #k. MCGen(pk) @ k)"
+
+lemma commitments_honest [heuristic=o "oracle_evict.py"]:
+  "All x #i. SatCommit(x) @ i ==> (Ex #j. CommitGen(x) @ j)"
+
+// As before: the satellite only installs MC keys, now also with the satellite's key leaked and
+// with mission control timing out and starting again.
+lemma no_hijack_hashchain [heuristic=o "oracle_evict.py"]:
+  "All o n #i. SatInstall(o, n) @ i ==> (Ex #j. MCGen(n) @ j)"
+
+// ---- helper lemmas for eviction: each is one short step, and the next one reuses it -------------
+// 1. Every key the ground generated has a secret that was generated in the same step.
+lemma key_has_secret [reuse]:
+  "All pk #i. MCGen(pk) @ i ==> (Ex s. GenKey(s) @ i & pk = kpk(s))"
+
+// 2. The attacker learns the secret of a ground key only through a reveal of that very key.
+lemma mc_key_secret [reuse, hide_lemma=commit_open, hide_lemma=sat_state_honest, hide_lemma=accept_honest, hide_lemma=key_has_secret]:
+  "All s #g #k. GenKey(s) @ g & KU(s) @ k ==>
+       (Ex #r. RevealCur(kpk(s)) @ r & #r < #k) | (Ex #r. RevealNext(kpk(s)) @ r & #r < #k)"
+
+// 3a. Pure cryptography: the secret the satellite encapsulates to kpk(s) is learnt only by someone
+//     who knew s first (the psk and the satellite's key do not help).
+lemma hs_needs_sk [reuse, hide_lemma=commit_open, hide_lemma=sat_state_honest, hide_lemma=accept_honest, hide_lemma=key_has_secret, hide_lemma=mc_key_secret, heuristic=o "oracle_fresh.py"]:
+  "All s k3 #i #k. SatHsSecret(kpk(s), k3) @ i & KU(k3) @ k ==> (Ex #j. KU(s) @ j & #j < #k)"
+
+// 3b. The key the satellite holds in an ordinary handshake is a ground key.
+lemma hs_key_is_ground [reuse, heuristic=o "oracle_agility.py"]:
+  "All pk k3 #i. SatHsSecret(pk, k3) @ i ==> (Ex s #g. GenKey(s) @ g & pk = kpk(s))"
+
+// 3. Together: the handshake secret leaks only after a reveal of that very key.
+lemma hs_secret [reuse, hide_lemma=commit_open, hide_lemma=sat_state_honest, hide_lemma=accept_honest, hide_lemma=key_has_secret]:
+  "All pk k3 #i #k. SatHsSecret(pk, k3) @ i & KU(k3) @ k ==>
+       (Ex #r. RevealCur(pk) @ r & #r < #k) | (Ex #r. RevealNext(pk) @ r & #r < #k)"
+
+// EVICTION. A session accepted under the stored key pk was run by mission control, unless the secret
+// key of pk itself leaked before. With the three helpers the proof is short: the confirmation either
+// comes from mission control's own run, or the attacker built it and so knew k3 (helper 3).
+lemma session_needs_current_key [hide_lemma=commit_open, hide_lemma=sat_state_honest, hide_lemma=accept_honest, hide_lemma=key_has_secret, hide_lemma=mc_key_secret, hide_lemma=hs_needs_sk, hide_lemma=hs_key_is_ground]:
+  "All pk ks #i. SatSession(pk, ks) @ i ==>
+       (Ex #j. MCSession(pk, ks) @ j & #j < #i)
+     | (Ex #r. RevealCur(pk) @ r & #r < #i)
+     | (Ex #r. RevealNext(pk) @ r & #r < #i)"
+
+// The session key of such a session stays secret, under the same single condition.
+lemma session_key_secret [hide_lemma=commit_open, hide_lemma=sat_state_honest, hide_lemma=accept_honest, hide_lemma=key_has_secret, hide_lemma=mc_key_secret, hide_lemma=hs_needs_sk, hide_lemma=hs_key_is_ground]:
+  "All pk ks #i #x. SatSession(pk, ks) @ i & K(ks) @ x ==>
+       (Ex #r. RevealCur(pk) @ r) | (Ex #r. RevealNext(pk) @ r)"
+
+// ---------------------------------------------------------------- sanity (exists-trace)
+lemma executable_one_update [hide_lemma=accept_honest, hide_lemma=sat_state_honest, hide_lemma=commit_open, hide_lemma=key_has_secret, hide_lemma=mc_key_secret, hide_lemma=hs_needs_sk, hide_lemma=hs_key_is_ground, hide_lemma=hs_secret,
+                             heuristic=o "oracle_evict.py"]:
+  exists-trace
+  "Ex a b #i. SatInstall(a, b) @ i
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #t. MCTimeout() @ t) & not (Ex #r. Resend() @ r)
+     & not (Ex x #r. RevealCur(x) @ r) & not (Ex x #r. RevealNext(x) @ r)
+     & not (Ex #r. RevealPsk() @ r) & not (Ex #r. RevealSat() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)
+     & not (Ex #g0 #g1. GenStep() @ g0 & GenStep() @ g1 & #g0 < #g1)"
+
+// One update, then an ordinary handshake under the NEW key completes, with no leaks.
+lemma executable_session_after_update [hide_lemma=accept_honest, hide_lemma=sat_state_honest, hide_lemma=commit_open, hide_lemma=key_has_secret, hide_lemma=mc_key_secret, hide_lemma=hs_needs_sk, hide_lemma=hs_key_is_ground, hide_lemma=hs_secret,
+                                       heuristic=I]:
+  exists-trace
+  "Ex o n ks #i #s #m. SatInstall(o, n) @ i & SatSession(n, ks) @ s & MCSession(n, ks) @ m & #i < #s
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & (All x y #s2. SatSession(x, y) @ s2 ==> #s2 = #s)
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #t. MCTimeout() @ t) & not (Ex #r. Resend() @ r)
+     & not (Ex x #r. RevealCur(x) @ r) & not (Ex x #r. RevealNext(x) @ r)
+     & not (Ex #r. RevealPsk() @ r) & not (Ex #r. RevealSat() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)
+     & not (Ex #g0 #g1. GenStep() @ g0 & GenStep() @ g1 & #g0 < #g1)"
+
+// The lemma above is not empty: with the CURRENT key and nothing else leaked... the thief does open
+// a session (this is the attack the rotation is there to end).
+lemma thief_of_current_key_opens_session [hide_lemma=accept_honest, hide_lemma=sat_state_honest, hide_lemma=commit_open, hide_lemma=key_has_secret, hide_lemma=mc_key_secret, hide_lemma=hs_needs_sk, hide_lemma=hs_key_is_ground, hide_lemma=hs_secret,
+                                          heuristic=o "oracle_evict.py"]:
+  exists-trace
+  "Ex pk ks #i #r. SatSession(pk, ks) @ i & RevealCur(pk) @ r & #r < #i
+     & not (Ex k2 #j. MCSession(pk, k2) @ j)
+     & not (Ex x y #i2. SatInstall(x, y) @ i2)
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #t. MCTimeout() @ t) & not (Ex #q. Resend() @ q)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)
+     & not (Ex #g0 #g1. GenStep() @ g0 & GenStep() @ g1 & #g0 < #g1)"
+
+end

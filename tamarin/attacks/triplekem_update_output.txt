@@ -1,0 +1,634 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory TripleKEM_Update] Theory loaded
+[Theory TripleKEM_Update] Theory translated
+[Theory TripleKEM_Update] Derivation checks started
+[Theory TripleKEM_Update] Derivation checks ended
+[Theory TripleKEM_Update] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+theory TripleKEM_Update
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: decaps/2, encaps/2, fst/1, h/1, kdf/1, kpk/1, mac/2, pair/2,
+           sdec/2, senc/2, snd/1
+equations:
+    decaps(sk, encaps(k, kpk(sk))) = k,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(m, k), k) = m,
+    snd(<x.1, x.2>) = x.2
+
+restriction Eq:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction OneInstall:
+  "∀ a b c d #i #j.
+    ((SatInstall( a, b ) @ #i) ∧ (SatInstall( c, d ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ a b c d #i #j.
+    ((SatInstall( a, b ) @ #i) ∧ (SatInstall( c, d ) @ #j)) ⇒ (#i = #j)"
+  */
+
+restriction OneMCUpdate:
+  "∀ a b #i #j. ((MCSwitch( a ) @ #i) ∧ (MCSwitch( b ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ a b #i #j. ((MCSwitch( a ) @ #i) ∧ (MCSwitch( b ) @ #j)) ⇒ (#i = #j)"
+  */
+
+restriction SetupOnce:
+  "∀ #i #j. ((Setup( ) @ #i) ∧ (Setup( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Setup( ) @ #i) ∧ (Setup( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) Setup:
+   [ Fr( ~skS ), Fr( ~skM ), Fr( ~psk ) ]
+  --[ Setup( ), MCGen( kpk(~skM) ) ]->
+   [
+   SatState( kpk(~skM) ), !SatLtk( ~skS ), !SatPub( kpk(~skS) ),
+   MCState( ~skM ), !MCKey( ~skM ), !Psk( ~psk ), Out( kpk(~skS) ),
+   Out( kpk(~skM) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_MC_Key:
+   [ !MCKey( sk ) ] --[ RevealCur( kpk(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Psk:
+   [ !Psk( p ) ] --[ RevealPsk( ) ]-> [ Out( p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_1:
+   [ MCState( ~sk ), !SatPub( pkS ), !Psk( p ), Fr( ~k1 ), Fr( ~skN ) ]
+  --[ MCGen( kpk(~skN) ) ]->
+   [
+   MC_W( ~sk, ~skN, ~k1, <encaps(~k1, pkS), senc(kpk(~skN), kdf(<p, ~k1>))>
+   ),
+   !MCKey( ~skN ), Out( <encaps(~k1, pkS), senc(kpk(~skN), kdf(<p, ~k1>))> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_2:
+   [ MC_W( ~sk, ~skN, ~k1, m1 ), In( c3 ), !Psk( p ) ]
+  --[ MCSwitch( kpk(~skN) ) ]->
+   [
+   MCState( ~skN ),
+   Out( mac(kdf(<'confirm', p, ~k1, decaps(~sk, c3), m1, c3>), 'mc') )
+   ]
+
+  // loop breaker: [0]
+  /*
+  rule (modulo AC) MC_2:
+     [ MC_W( ~sk, ~skN, ~k1, m1 ), In( c3 ), !Psk( p ) ]
+    --[ MCSwitch( kpk(~skN) ) ]->
+     [ MCState( ~skN ), Out( mac(kdf(<'confirm', p, ~k1, z, m1, c3>), 'mc') )
+     ]
+    variants (modulo AC)
+    1. ~sk   = ~sk.12
+       c3    = c3.14
+       z     = decaps(~sk.12, c3.14)
+    
+    2. ~sk   = ~sk.16
+       c3    = encaps(z.22, kpk(~sk.16))
+       z     = z.22
+    // loop breaker: [0]
+  */
+
+rule (modulo E) SAT_1:
+   [ SatState( pkM ), In( <c1, enc> ), !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+   ]
+  -->
+   [
+   SAT_W( pkM, sdec(enc, kdf(<p, decaps(skS, c1)>)),
+          kdf(<'confirm', p, decaps(skS, c1), ~k3, <c1, enc>, encaps(~k3, pkM)>)
+   ),
+   Out( encaps(~k3, pkM) )
+   ]
+
+  /*
+  rule (modulo AC) SAT_1:
+     [ SatState( pkM ), In( <c1, enc> ), !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+     ]
+    -->
+     [
+     SAT_W( pkM, z, kdf(<'confirm', p, z.1, ~k3, <c1, enc>, encaps(~k3, pkM)>)
+     ),
+     Out( encaps(~k3, pkM) )
+     ]
+    variants (modulo AC)
+    1. c1    = c1.11
+       enc   = enc.12
+       p     = p.13
+       skS   = skS.15
+       z     = sdec(enc.12, kdf(<p.13, decaps(skS.15, c1.11)>))
+       z.1   = decaps(skS.15, c1.11)
+    
+    2. c1    = c1.14
+       enc   = senc(z.19, kdf(<p.16, decaps(skS.18, c1.14)>))
+       p     = p.16
+       skS   = skS.18
+       z     = z.19
+       z.1   = decaps(skS.18, c1.14)
+    
+    3. c1    = encaps(z.19, kpk(skS.16))
+       enc   = enc.13
+       p     = p.14
+       skS   = skS.16
+       z     = sdec(enc.13, kdf(<p.14, z.19>))
+       z.1   = z.19
+    
+    4. c1    = encaps(z.19, kpk(skS.16))
+       enc   = senc(z.17, kdf(<p.14, z.19>))
+       p     = p.14
+       skS   = skS.16
+       z     = z.17
+       z.1   = z.19
+  */
+
+rule (modulo E) SAT_2:
+   [ SAT_W( pkM, pkN, kc ), In( t ) ]
+  --[ Eq( t, mac(kc, 'mc') ), SatInstall( pkM, pkN ) ]->
+   [ SatState( pkN ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+lemma executable:
+  exists-trace
+  "∃ o n #i.
+    (((SatInstall( o, n ) @ #i) ∧ (∃ #j. MCGen( n ) @ #j)) ∧
+     (¬(∃ k #r. RevealCur( k ) @ #r))) ∧
+    (¬(∃ #r. RevealPsk( ) @ #r))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ o n #i.
+  (SatInstall( o, n ) @ #i)
+ ∧
+  (∃ #j. (MCGen( n ) @ #j)) ∧
+  (∀ k #r. (RevealCur( k ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevealPsk( ) @ #r) ⇒ ⊥)"
+*/
+simplify
+solve( MCGen( n ) @ #j )
+  case MC_1
+  solve( MCState( ~sk ) ▶₀ #j )
+    case Setup
+    solve( !SatPub( pkS ) ▶₁ #j )
+      case Setup
+      solve( !Psk( p ) ▶₂ #j )
+        case Setup
+        solve( SAT_W( o, kpk(~skN), kc ) ▶₀ #i )
+          case SAT_1_case_1
+          solve( splitEqs(2) )
+            case split_case_2
+            solve( !KU( mac(kdf(<'confirm', ~psk, z, ~k3, 
+                                 <encaps(z, kpk(~skS)), senc(kpk(~skN), kdf(<~psk, z>))>, 
+                                 encaps(~k3, kpk(~sk))>),
+                            'mc')
+                   ) @ #vk )
+              case MC_2
+              solve( !KU( senc(kpk(~skN), kdf(<~psk, ~k1>)) ) @ #vk.3 )
+                case MC_1
+                solve( MC_W( ~sk, ~skN.1, ~k1,
+                             <encaps(~k1, kpk(~skS)), senc(kpk(~skN), kdf(<~psk, ~k1>))>
+                       ) ▶₀ #vr.2 )
+                  case MC_1
+                  solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.3 )
+                    case MC_1
+                    solve( !KU( encaps(~k3, kpk(~sk)) ) @ #vk.4 )
+                      case SAT_1
+                      SOLVED // trace found
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma no_hijack:
+  all-traces
+  "∀ o n #i. (SatInstall( o, n ) @ #i) ⇒ (∃ #j. MCGen( n ) @ #j)"
+/*
+guarded formula characterizing all counter-examples:
+"∃ o n #i. (SatInstall( o, n ) @ #i) ∧ ∀ #j. (MCGen( n ) @ #j) ⇒ ⊥"
+*/
+simplify
+solve( SAT_W( o, n, kc ) ▶₀ #i )
+  case SAT_1_case_1
+  solve( !KU( mac(kdf(<'confirm', ~psk, z, ~k3, <c1, enc>, 
+                       encaps(~k3, kpk(~skM))>),
+                  'mc')
+         ) @ #vk )
+    case c_mac
+    solve( !KU( kdf(<'confirm', ~psk, z, ~k3, <c1, enc>, 
+                     encaps(~k3, kpk(~skM))>)
+           ) @ #vk.4 )
+      case c_kdf
+      solve( !KU( ~psk ) @ #vk.10 )
+        case Reveal_Psk
+        solve( !KU( ~k3 ) @ #vk.14 )
+          case SAT_1
+          solve( !KU( ~skM ) @ #vk.16 )
+            case Reveal_MC_Key
+            solve( splitEqs(1) )
+              case split_case_3
+              solve( !KU( encaps(z, kpk(~skS)) ) @ #vk.12 )
+                case c_encaps
+                solve( !KU( encaps(~k3, kpk(~skM)) ) @ #vk.6 )
+                  case SAT_1
+                  solve( !KU( kpk(~skS) ) @ #vk.17 )
+                    case Setup
+                    SOLVED // trace found
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma no_hijack_unless_current_key_and_psk_leak:
+  all-traces
+  "∀ o n #i.
+    (SatInstall( o, n ) @ #i) ⇒
+    ((∃ #j. MCGen( n ) @ #j) ∨
+     ((∃ #r. RevealCur( o ) @ #r) ∧ (∃ #s. RevealPsk( ) @ #s)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ o n #i.
+  (SatInstall( o, n ) @ #i)
+ ∧
+  (∀ #j. (MCGen( n ) @ #j) ⇒ ⊥) ∧
+  (((∀ #r. (RevealCur( o ) @ #r) ⇒ ⊥) ∨ (∀ #s. (RevealPsk( ) @ #s) ⇒ ⊥)))"
+*/
+simplify
+solve( (∀ #r. (RevealCur( o ) @ #r) ⇒ ⊥)  ∥
+       (∀ #s. (RevealPsk( ) @ #s) ⇒ ⊥) )
+  case case_1
+  solve( SAT_W( o, n, kc ) ▶₀ #i )
+    case SAT_1_case_1
+    solve( !KU( mac(kdf(<'confirm', ~psk, z, ~k3, <c1, enc>, 
+                         encaps(~k3, kpk(~skM))>),
+                    'mc')
+           ) @ #vk )
+      case MC_2
+      solve( splitEqs(1) )
+        case split_case_1
+        solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2 )
+          case MC_1_case_1
+          solve( MC_W( ~skM, ~skN, ~k1, <encaps(~k1, kpk(~skS)), enc> ) ▶₀ #vr.2 )
+            case MC_1
+            by contradiction /* non-normal terms */
+          qed
+        next
+          case MC_1_case_2
+          by contradiction /* cyclic */
+        next
+          case c_encaps
+          solve( !KU( ~k1 ) @ #vk.5 )
+            case MC_1_case_1
+            by solve( !KU( ~skS ) @ #vk.7 )
+          next
+            case MC_1_case_2
+            by contradiction /* cyclic */
+          next
+            case Reveal_MC_Key_case_1
+            by contradiction /* from formulas */
+          next
+            case Reveal_MC_Key_case_2
+            by solve( MC_W( ~skM, ~skN, ~k1, <encaps(~k1, kpk(~skS)), enc>
+                      ) ▶₀ #vr.2 )
+          next
+            case Reveal_MC_Key_case_3
+            by contradiction /* cyclic */
+          next
+            case Reveal_Psk
+            by solve( MC_W( ~skM, ~skN, ~k1, <encaps(~k1, kpk(~skS)), enc>
+                      ) ▶₀ #vr.2 )
+          next
+            case SAT_1
+            by contradiction /* cyclic */
+          next
+            case fresh
+            by solve( MC_W( ~skM, ~skN, ~k1, <encaps(~k1, kpk(~skS)), enc>
+                      ) ▶₀ #vr.2 )
+          qed
+        qed
+      next
+        case split_case_2
+        solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2 )
+          case MC_1_case_1
+          solve( !KU( senc(n, kdf(<~psk, ~k1>)) ) @ #vk.3 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.6 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.8 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.9 )
+                  case MC_1
+                  by solve( !KU( ~skS ) @ #vk.10 )
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_2
+          by contradiction /* cyclic */
+        next
+          case SAT_1
+          by contradiction /* cyclic */
+        next
+          case c_encaps
+          solve( !KU( ~k1 ) @ #vk.5 )
+            case MC_1_case_1
+            by solve( !KU( ~skS ) @ #vk.7 )
+          next
+            case MC_1_case_2
+            by contradiction /* cyclic */
+          next
+            case Reveal_MC_Key_case_1
+            by contradiction /* from formulas */
+          next
+            case Reveal_MC_Key_case_2
+            solve( !KU( senc(n, kdf(<~psk, ~k1>)) ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.8 )
+                case c_kdf
+                solve( !KU( ~psk ) @ #vk.10 )
+                  case Reveal_Psk
+                  by solve( MC_W( ~skM, ~skN, ~k1,
+                                  <encaps(~k1, kpk(~skS)), senc(n, kdf(<~psk, ~k1>))>
+                            ) ▶₀ #vr.2 )
+                qed
+              qed
+            qed
+          next
+            case Reveal_MC_Key_case_3
+            by contradiction /* cyclic */
+          next
+            case Reveal_Psk
+            solve( !KU( senc(n, kdf(<~k1, ~k1>)) ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~k1, ~k1>) ) @ #vk.8 )
+                case c_kdf
+                by solve( MC_W( ~skM, ~skN, ~k1,
+                                <encaps(~k1, kpk(~skS)), senc(n, kdf(<~k1, ~k1>))>
+                          ) ▶₀ #vr.2 )
+              qed
+            qed
+          next
+            case SAT_1_case_1
+            by contradiction /* cyclic */
+          next
+            case SAT_1_case_2
+            by contradiction /* cyclic */
+          next
+            case fresh
+            solve( !KU( senc(n, kdf(<~psk, ~k1>)) ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.8 )
+                case c_kdf
+                solve( !KU( ~psk ) @ #vk.10 )
+                  case Reveal_Psk
+                  by solve( MC_W( ~skM, ~skN, ~k1,
+                                  <encaps(~k1, kpk(~skS)), senc(n, kdf(<~psk, ~k1>))>
+                            ) ▶₀ #vr.2 )
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case c_mac
+      solve( !KU( kdf(<'confirm', ~psk, z, ~k3, <c1, enc>, 
+                       encaps(~k3, kpk(~skM))>)
+             ) @ #vk.4 )
+        case c_kdf
+        solve( !KU( ~psk ) @ #vk.10 )
+          case Reveal_Psk
+          solve( !KU( ~k3 ) @ #vk.14 )
+            case SAT_1
+            solve( !KU( ~skM ) @ #vk.16 )
+              case Reveal_MC_Key
+              by contradiction /* from formulas */
+            qed
+          qed
+        qed
+      qed
+    qed
+  next
+    case SAT_1_case_2
+    by contradiction /* cyclic */
+  qed
+next
+  case case_2
+  solve( SAT_W( o, n, kc ) ▶₀ #i )
+    case SAT_1_case_1
+    solve( !KU( mac(kdf(<'confirm', ~psk, z, ~k3, <c1, enc>, 
+                         encaps(~k3, kpk(~skM))>),
+                    'mc')
+           ) @ #vk )
+      case MC_2
+      solve( splitEqs(1) )
+        case split_case_1
+        solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2 )
+          case MC_1_case_1
+          solve( MC_W( ~skM, ~skN, ~k1, <encaps(~k1, kpk(~skS)), enc> ) ▶₀ #vr.2 )
+            case MC_1
+            by contradiction /* non-normal terms */
+          qed
+        next
+          case MC_1_case_2
+          by contradiction /* cyclic */
+        next
+          case c_encaps
+          solve( !KU( ~k1 ) @ #vk.5 )
+            case MC_1_case_1
+            by solve( !KU( ~skS ) @ #vk.7 )
+          next
+            case MC_1_case_2
+            by contradiction /* cyclic */
+          next
+            case Reveal_MC_Key_case_1
+            by solve( MC_W( ~k1, ~skN, ~k1, <encaps(~k1, kpk(~skS)), enc>
+                      ) ▶₀ #vr.2 )
+          next
+            case Reveal_MC_Key_case_2
+            by solve( MC_W( ~skM, ~skN, ~k1, <encaps(~k1, kpk(~skS)), enc>
+                      ) ▶₀ #vr.2 )
+          next
+            case Reveal_MC_Key_case_3
+            by contradiction /* cyclic */
+          next
+            case Reveal_Psk
+            by contradiction /* from formulas */
+          next
+            case SAT_1
+            by contradiction /* cyclic */
+          next
+            case fresh
+            by solve( MC_W( ~skM, ~skN, ~k1, <encaps(~k1, kpk(~skS)), enc>
+                      ) ▶₀ #vr.2 )
+          qed
+        qed
+      next
+        case split_case_2
+        solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2 )
+          case MC_1_case_1
+          solve( !KU( senc(n, kdf(<~psk, ~k1>)) ) @ #vk.3 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.6 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.8 )
+                case Reveal_Psk
+                by contradiction /* from formulas */
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_2
+          by contradiction /* cyclic */
+        next
+          case SAT_1
+          by contradiction /* cyclic */
+        next
+          case c_encaps
+          solve( !KU( ~k1 ) @ #vk.5 )
+            case MC_1_case_1
+            by solve( !KU( ~skS ) @ #vk.7 )
+          next
+            case MC_1_case_2
+            by contradiction /* cyclic */
+          next
+            case Reveal_MC_Key_case_1
+            solve( !KU( senc(n, kdf(<~psk, ~k1>)) ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.8 )
+                case c_kdf
+                solve( !KU( ~psk ) @ #vk.10 )
+                  case Reveal_Psk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          next
+            case Reveal_MC_Key_case_2
+            solve( !KU( senc(n, kdf(<~psk, ~k1>)) ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.8 )
+                case c_kdf
+                solve( !KU( ~psk ) @ #vk.10 )
+                  case Reveal_Psk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          next
+            case Reveal_MC_Key_case_3
+            by contradiction /* cyclic */
+          next
+            case Reveal_Psk
+            by contradiction /* from formulas */
+          next
+            case SAT_1_case_1
+            by contradiction /* cyclic */
+          next
+            case SAT_1_case_2
+            by contradiction /* cyclic */
+          next
+            case fresh
+            solve( !KU( senc(n, kdf(<~psk, ~k1>)) ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.8 )
+                case c_kdf
+                solve( !KU( ~psk ) @ #vk.10 )
+                  case Reveal_Psk
+                  by contradiction /* from formulas */
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    next
+      case c_mac
+      solve( !KU( kdf(<'confirm', ~psk, z, ~k3, <c1, enc>, 
+                       encaps(~k3, kpk(~skM))>)
+             ) @ #vk.4 )
+        case c_kdf
+        solve( !KU( ~psk ) @ #vk.10 )
+          case Reveal_Psk
+          by contradiction /* from formulas */
+        qed
+      qed
+    qed
+  next
+    case SAT_1_case_2
+    by contradiction /* cyclic */
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: triplekem_update.spthy
+
+  processing time: 4.44s
+  
+  executable (exists-trace): verified (13 steps)
+  no_hijack (all-traces): falsified - found trace (12 steps)
+  no_hijack_unless_current_key_and_psk_leak (all-traces): verified (98 steps)
+
+==============================================================================

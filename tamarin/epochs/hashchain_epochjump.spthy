@@ -1,0 +1,168 @@
+/*
+ * Hash chain with an EPOCH POINTER (epoch jump), on the chain of key digests of section 4:
+ *     C_i = h(< h(pk_i), C_{i+1}, E_i >)
+ * E_i points to a later commitment of the same chain: in keychain.py, the first link of the next
+ * epoch. A normal update opens C_i to (pk_i, C_{i+1}, E_i). A JUMP opens it to (h(pk_i), C_{i+1})
+ * and then opens E_i to (pk_t, C_{t+1}, E_t): the satellite installs pk_t, the first key of the next
+ * epoch, in ONE update, and stores C_{t+1}. Use: the operator learns that the seed of the current
+ * epoch was stolen and moves the satellite past it at once.
+ *
+ * The pointer is any commitment generated before the link (any later link of the chain, or 'end'):
+ * the model does not need it to be an epoch boundary. The mission identifier is a public constant and
+ * is left out. Every MC key may leak (Reveal_MC_*): the safety lemmas hold against an attacker who
+ * knows every key and therefore every seed.
+ * Eviction of the thief of the old epoch after the jump is not modelled here: the jump installs a
+ * committed key like any update, and eviction is the property of hashchain_evict3.spthy.
+ * Derived from skip_and_signed/hashchain_digest_skip.spthy (verified): same psk-bound handshake.
+ */
+theory HashChain_EpochJump
+begin
+
+builtins: hashing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction LaunchOnce:
+  "All #i #j. Launch() @ i & Launch() @ j ==> #i = #j"
+
+rule Gen_End:
+  [ Fr(~sk) ]
+  --[ MCGen(kpk(~sk)), CommitGen('end'), GenEnd() ]->
+  [ Chain(~sk, 'end'), !MCNext(~sk), !PtrOK('end') ]
+
+// The new link of key sk points to any commitment generated before it (E).
+rule Gen_Step:
+  let C = h(<h(kpk(sk)), Ca, E>) in
+  [ Chain(sk, Ca), Fr(~s), !PtrOK(E) ]
+  --[ MCGen(kpk(~s)), CommitGen(C), GenStep() ]->
+  [ Chain(~s, C), !Succ(~s, sk, Ca, E), !Opens(C, sk, Ca, E), !MCNext(~s), !PtrOK(C) ]
+
+rule Launch:
+  [ Chain(~sk0, C1), Fr(~skS), Fr(~psk) ]
+  --[ Launch(), SatSt(kpk(~sk0), C1) ]->
+  [ SatState(kpk(~sk0), C1), !SatLtk(~skS), !SatPub(kpk(~skS)),
+    MCState(~sk0, C1), !MCCur(~sk0), !Psk(~psk),
+    Out(kpk(~skS)), Out(kpk(~sk0)) ]
+
+rule Reveal_MC_Current:
+  [ !MCCur(sk) ] --[ RevealCur(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_MC_Next:
+  [ !MCNext(sk) ] --[ RevealNext(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+// ---------------------------------------------------------------- normal update
+rule MC_1:
+  let m1 = <encaps(~k1, pkS), senc(<kpk(~nxt), Cn, E>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, Ccur), !Succ(~cur, ~nxt, Cn, E), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  -->
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1), Out(m1) ]
+
+rule MC_2:
+  let c3 = encaps(k3, kpk(~nxt))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~nxt)) ]->
+  [ MCState(~nxt, Cn), !MCCur(~nxt), Out(mac(kc, 'mc')) ]
+
+rule SAT_1:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<pkN, Cn, E>, kdf(<p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, h(<h(pkN), Cn, E>)), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn) ]->
+  [ SAT_W(pkM, h(<h(pkN), Cn, E>), pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, C, pkN, Cn, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkN), SatCommit(Cn), SatSt(pkN, Cn) ]->
+  [ SatState(pkN, Cn) ]
+
+rule SAT_Timeout:
+  [ SAT_W(pkM, C, pkN, Cn, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- jump: follow the pointer
+// Ccur = h(<h(kpk(a)), Ca, E>) and E = h(<h(kpk(t)), Ct, Et>): install t, store Ct.
+rule MC_Jump_1:
+  let m1 = <encaps(~k1, pkS), senc(<'jump', h(kpk(~a)), Ca, kpk(~t), Ct, Et>, kdf(<'jump', p, ~k1>))> in
+  [ MCState(~cur, Ccur), !Succ(~cur, ~a, Ca, E), !Opens(E, ~t, Ct, Et), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ MCJumpStart(kpk(~t)) ]->
+  [ MC_JW(~cur, Ccur, ~t, Ct, ~k1, m1), Out(m1) ]
+
+rule MC_Jump_2:
+  let c3 = encaps(k3, kpk(~t))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_JW(~cur, Ccur, ~t, Ct, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~t)) ]->
+  [ MCState(~t, Ct), !MCCur(~t), Out(mac(kc, 'mc')) ]
+
+rule SAT_Jump_1:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<'jump', dA, Ca, pkT, Ct, Et>, kdf(<'jump', p, k1>))
+      E   = h(<h(pkT), Ct, Et>)
+      C   = h(<dA, Ca, E>)
+      c3  = encaps(~k3, pkT)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, C), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkT, Ct), SatAcceptJump(dA, Ca, E) ]->
+  [ SAT_JW(pkM, C, pkT, Ct, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_Jump_2:
+  [ SAT_JW(pkM, C, pkT, Ct, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkT), SatJump(pkT), SatCommit(Ct), SatSt(pkT, Ct) ]->
+  [ SatState(pkT, Ct) ]
+
+rule SAT_Jump_Timeout:
+  [ SAT_JW(pkM, C, pkT, Ct, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- lemmas
+
+// Opening a launch commitment gives an MC key digest, a launch commitment and a launch pointer,
+// both generated earlier.
+lemma commit_open [reuse]:
+  "All x Ca E #i. CommitGen(h(<x, Ca, E>)) @ i ==>
+     (Ex #j. CommitGen(Ca) @ j & #j < #i) & (Ex #l. CommitGen(E) @ l & #l < #i)
+     & (Ex key #k. MCGen(key) @ k & x = h(key))"
+
+// State invariant: every commitment the satellite holds is a launch commitment.
+lemma sat_state_honest [use_induction, reuse, heuristic=o "oracle_state.py"]:
+  "All pk C #i. SatSt(pk, C) @ i ==> (Ex #j. CommitGen(C) @ j)"
+
+lemma accept_honest [reuse, heuristic=o "oracle_state.py"]:
+  "All pk C #i. SatAccept(pk, C) @ i ==> (Ex #j. CommitGen(C) @ j) & (Ex #k. MCGen(pk) @ k)"
+
+// What the satellite checks in a jump: the skipped digest, the next commitment and the pointer all
+// belong to the launch chain.
+lemma jump_checks_honest [heuristic=o "oracle_state.py"]:
+  "All d Ca E #i. SatAcceptJump(d, Ca, E) @ i ==>
+     (Ex #j. CommitGen(Ca) @ j) & (Ex #l. CommitGen(E) @ l) & (Ex key #k. MCGen(key) @ k & d = h(key))"
+
+lemma commitments_honest [heuristic=o "oracle_state.py"]:
+  "All x #i. SatCommit(x) @ i ==> (Ex #j. CommitGen(x) @ j)"
+
+// MAIN: with jumps, the satellite only installs MC keys, even if the psk and every MC key leak.
+lemma no_hijack_epochjump [heuristic=o "oracle_state.py"]:
+  "All o n #i. SatInstall(o, n) @ i ==> (Ex #j. MCGen(n) @ j)"
+
+// Sanity: a jump completes with no leaks, as the satellite's first and only install, with no timeout.
+lemma executable_jump [hide_lemma=accept_honest, hide_lemma=sat_state_honest, hide_lemma=commit_open, heuristic=o "oracle_exec.py"]:
+  exists-trace
+  "Ex t o #s #i. SatJump(t) @ s & SatInstall(o, t) @ i & #s = #i
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex #t2. SatTimeout() @ t2)
+     & not (Ex x #r. RevealCur(x) @ r) & not (Ex x #r. RevealNext(x) @ r) & not (Ex #r. RevealPsk() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)
+     & not (Ex #g0 #g1 #g2. GenStep() @ g0 & GenStep() @ g1 & GenStep() @ g2 & #g0 < #g1 & #g1 < #g2)"
+
+end

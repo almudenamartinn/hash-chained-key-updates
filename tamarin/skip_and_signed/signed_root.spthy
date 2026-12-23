@@ -1,0 +1,170 @@
+/*
+ * Run in Tamarin 1.12.0 (see signed_root_output.txt).
+ *
+ * The baseline the chain is compared with: Triple-KEM key update authorised by an OFFLINE SIGNING ROOT
+ * (variants.py, mode "signed"). Until now this row of the comparison was "argued, not modelled".
+ *
+ * At launch the satellite stores the root public key, mission control's key pk0 and a counter (0).
+ * For update number n the offline root signs <n, pk_n>; mission control sends <n, pk_n, signature>
+ * inside the same three-packet update as the chain models. The satellite accepts only n = its
+ * counter + 1 and a signature that verifies under the stored root key, then stores (pk_n, n).
+ * Keys are generated when they are signed (not at launch): this is what the root buys.
+ *
+ * Counter: s/1 is "plus one", 'zero' the launch value. Accepting exactly counter + 1 is stricter than
+ * "any larger counter" (no skip); it keeps the model free of arithmetic.
+ * Signature check: standard verify(sig, <n, pk_n>, rootpk) = true, enforced by the Eq restriction
+ * (an earlier draft pattern-matched sign(<..>, r) against !RootPk(pk(r)); Tamarin flagged it in its
+ * wellformedness check, so it was replaced).
+ *
+ * Attacker: Dolev-Yao network; may reveal the psk, the satellite's key, every MC key, AND the root.
+ * Lemmas:
+ *   no_hijack_signed        the satellite only installs keys the root signed, unless the ROOT leaked
+ *                           (psk, satellite key and every MC key may leak).
+ *   root_theft_hijacks      (exists-trace) with the root and the psk leaked, the thief installs a key
+ *                           of its own. This is the difference from the hash chain, where no secret
+ *                           at all lets anyone install a key that was not fixed at launch.
+ *   executable_one_update   sanity.
+ */
+theory SignedRoot_Update
+begin
+
+builtins: hashing, signing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2, s/1
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction Equality:
+  "All x y #i. Eq(x, y) @ i ==> x = y"
+
+restriction LaunchOnce:
+  "All #i #j. Launch() @ i & Launch() @ j ==> #i = #j"
+
+rule Launch:
+  [ Fr(~r), Fr(~sk0), Fr(~skS), Fr(~psk) ]
+  --[ Launch(), MCGen(kpk(~sk0)) ]->
+  [ SatState(kpk(~sk0), 'zero'), !RootPk(pk(~r)), !RootSk(~r), RootCtr('zero'),
+    !SatLtk(~skS), !SatPub(kpk(~skS)), MCState(~sk0, 'zero'), !MCCur(~sk0), !MCKey(~sk0), !Psk(~psk),
+    Out(kpk(~skS)), Out(kpk(~sk0)), Out(pk(~r)) ]
+
+// Offline ceremony: a fresh MC key is generated and signed together with the next counter value.
+rule Root_Sign:
+  [ RootCtr(c), !RootSk(r), Fr(~nxt) ]
+  --[ MCGen(kpk(~nxt)), RootSign() ]->
+  [ RootCtr(s(c)), !Cert(s(c), ~nxt, sign(<s(c), kpk(~nxt)>, r)), !MCKey(~nxt) ]
+
+// ---------------------------------------------------------------- leaks
+rule Reveal_Root:
+  [ !RootSk(r) ] --[ RevealRoot() ]-> [ Out(r) ]
+
+rule Reveal_MC_Key:                                         // any MC key, current or future
+  [ !MCKey(sk) ] --[ RevealKey(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+rule Reveal_Sat:
+  [ !SatLtk(sk) ] --[ RevealSat() ]-> [ Out(sk) ]
+
+// ---------------------------------------------------------------- mission control
+rule MC_1:
+  let m1 = <encaps(~k1, pkS), senc(<s(c), kpk(~nxt), sig>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, c), !Cert(s(c), ~nxt, sig), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  -->
+  [ MC_W(~cur, c, ~nxt, ~k1, m1), Out(m1) ]
+
+rule MC_2:
+  let c3 = encaps(k3, kpk(~nxt))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(~cur, c, ~nxt, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~nxt)) ]->
+  [ MCState(~nxt, s(c)), !MCCur(~nxt), Out(mac(kc, 'mc')) ]
+
+rule MC_Timeout:
+  [ MC_W(~cur, c, ~nxt, ~k1, m1) ]
+  --[ MCTimeout() ]->
+  [ MCState(~cur, c) ]
+
+// recovery after a lost packet 3: present the CURRENT key again, with its own counter and signature
+rule MC_Resend_1:
+  let m1 = <encaps(~k1, pkS), senc(<c, kpk(~cur), sig>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, c), !Cert(c, ~cur, sig), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ Resend() ]->
+  [ MC_RW(~cur, c, ~k1, m1), Out(m1) ]
+
+rule MC_Resend_2:
+  let c3 = encaps(k3, kpk(~cur))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_RW(~cur, c, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ Recovered(kpk(~cur)) ]->
+  [ MCState(~cur, c), Out(mac(kc, 'mc')) ]
+
+rule MC_Resend_Timeout:
+  [ MC_RW(~cur, c, ~k1, m1) ]
+  --[ MCTimeout() ]->
+  [ MCState(~cur, c) ]
+
+// ---------------------------------------------------------------- satellite
+rule SAT_1:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<s(cnt), pkN, sig>, kdf(<p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, cnt), In(<c1, enc>), !RootPk(rootpk), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN), Eq(verify(sig, <s(cnt), pkN>, rootpk), true) ]->
+  [ SAT_W(pkM, cnt, pkN, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, cnt, pkN, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkN) ]->
+  [ SatState(pkN, s(cnt)) ]
+
+rule SAT_Timeout:
+  [ SAT_W(pkM, cnt, pkN, kc) ]
+  --[ SatTimeout() ]->
+  [ SatState(pkM, cnt) ]
+
+// ---------------------------------------------------------------- lemmas
+
+// Whatever the satellite accepts was signed by the root, unless the root key leaked.
+lemma accept_signed [reuse]:
+  "All key #i. SatAccept(key) @ i ==> (Ex #j. MCGen(key) @ j) | (Ex #r. RevealRoot() @ r & #r < #i)"
+
+// Main result for the baseline: only the ROOT can authorise a key. The psk, the satellite's key and
+// every MC key may leak.
+lemma no_hijack_signed:
+  "All o n #i. SatInstall(o, n) @ i ==> (Ex #j. MCGen(n) @ j) | (Ex #r. RevealRoot() @ r & #r < #i)"
+
+// The other side of the coin: whoever steals the root (and the psk) installs a key of its own.
+lemma root_theft_hijacks [hide_lemma=accept_signed, heuristic=o "oracle_signed.py"]:
+  exists-trace
+  "Ex o n #i. SatInstall(o, n) @ i & not (Ex #j. MCGen(n) @ j)
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #g. RootSign() @ g)
+     & not (Ex x #q. RevealKey(x) @ q) & not (Ex #q. RevealSat() @ q)"
+
+// Sanity: one honest update completes with no leaks.
+lemma executable_one_update [hide_lemma=accept_signed, heuristic=o "oracle_signed.py"]:
+  exists-trace
+  "Ex a b #i. SatInstall(a, b) @ i
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #t. MCTimeout() @ t) & not (Ex #q. Resend() @ q)
+     & not (Ex #q. RevealRoot() @ q) & not (Ex x #q. RevealKey(x) @ q)
+     & not (Ex #q. RevealPsk() @ q) & not (Ex #q. RevealSat() @ q)
+     & (All #g1 #g2. RootSign() @ g1 & RootSign() @ g2 ==> #g1 = #g2)"
+
+// Sanity: an interrupted update recovers. Mission control switched, packet 3 was lost, the satellite
+// timed out, and the resend of the current key with its own certificate brings the satellite to it.
+lemma desync_recovery_possible [hide_lemma=accept_signed, heuristic=o "oracle_signed.py"]:
+  exists-trace
+  "Ex pk o #s #t #r #i. MCSwitch(pk) @ s & SatTimeout() @ t & Recovered(pk) @ r & SatInstall(o, pk) @ i
+     & #s < #t & #t < #i
+     & (All #t2. SatTimeout() @ t2 ==> #t2 = #t)
+     & (All #r1 #r2. Resend() @ r1 & Resend() @ r2 ==> #r1 = #r2)
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex #q. RevealRoot() @ q) & not (Ex x #q. RevealKey(x) @ q)
+     & not (Ex #q. RevealPsk() @ q) & not (Ex #q. RevealSat() @ q)
+     & (All #g1 #g2. RootSign() @ g1 & RootSign() @ g2 ==> #g1 = #g2)"
+
+end

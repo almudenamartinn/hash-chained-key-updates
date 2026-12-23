@@ -1,0 +1,26 @@
+                               passes  <120 s  shortest  shortest>=120  median  longest
+Madrid, 500 km SSO, built-in      192       0    122.9s         122.9s    381s     439s
+STF-1 / Wallops, built-in         184       8     17.8s         134.5s    387s     448s
+STF-1 / Wallops, GMAT             180       5     42.5s         124.5s    390s     448s
+
+share of passes each case fits (%)                                           median s     Madrid built-in   STF-1 /  built-in       STF-1 /  GMAT
+chained update, UHF 1.2 kbit/s                                                   63.2               100.0                98.9                98.9
+chained update, UHF 2.4 kbit/s                                                   31.1               100.0                98.9               100.0
+signed by offline root (ML-DSA-65), UHF 1.2 kbit/s                               91.0               100.0                97.3                98.3
+signed by offline root (ML-DSA-65), UHF 2.4 kbit/s                               46.6               100.0                98.9                98.9
+signed by offline root (SLH-DSA-192s, size only), UHF 1.2 kbit/s                207.5                87.5                88.6                88.9
+signed by offline root (SLH-DSA-192s, size only), UHF 2.4 kbit/s                104.6               100.0                97.3                98.3
+update skipping 16 keys, UHF 1.2 kbit/s                                          69.4               100.0                98.9                98.9
+update skipping 16 keys, UHF 4.8 kbit/s                                          18.0               100.0                99.5               100.0
+re-provisioning, root LMS, 32 signatures, UHF 1.2 kbit/s                         73.6               100.0                98.4                98.9
+re-provisioning, root LMS, 32 signatures, UHF 4.8 kbit/s                         19.1               100.0                99.5               100.0
+handshake, all three keys on HQC, UHF 1.2 kbit/s                                279.9                75.5                77.7                78.3
+handshake, all three keys on HQC, UHF 4.8 kbit/s                                 73.1               100.0                98.4                98.9
+update, all three keys on HQC, UHF 1.2 kbit/s                                   364.8                60.9                58.2                58.9
+update, all three keys on HQC, UHF 4.8 kbit/s                                    93.9               100.0                97.3                98.3
+UPKE ciphertext, 2^5 updates, UHF 1.2 kbit/s                                    398.5                37.5                45.7                46.1
+UPKE ciphertext, 2^5 updates, UHF 2.4 kbit/s                                    202.8                87.5                88.6                90.0
+UPKE ciphertext, 2^10 updates, UHF 1.2 kbit/s                                   535.5                 0.0                 0.0                 0.0
+UPKE ciphertext, 2^10 updates, UHF 2.4 kbit/s                                   270.4                78.6                79.9                80.0
+UPKE ciphertext, 2^20 updates, UHF 1.2 kbit/s                                   777.9                 0.0                 0.0                 0.0
+UPKE ciphertext, 2^20 updates, UHF 2.4 kbit/s                                   393.3                39.6                47.8                48.3

@@ -1,0 +1,10 @@
+summary of summaries:
+
+analyzed: control_no_hash_check.spthy
+
+  processing time: 4.79s
+  
+  commitments_honest (all-traces): falsified - found trace (14 steps)
+  no_hijack_hashchain (all-traces): falsified - found trace (13 steps)
+
+==============================================================================

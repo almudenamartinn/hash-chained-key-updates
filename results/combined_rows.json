@@ -1,0 +1,101 @@
+[
+ {
+  "name": "routine update (hash chain)",
+  "on_board": "48 B",
+  "bytes": 7226,
+  "uhf_s": 63.157218551801755,
+  "uhf_fit": 98.88888888888889,
+  "tc_s": 34.42444111153035,
+  "tc_fit": 100.0
+ },
+ {
+  "name": "re-provisioning, ML-DSA-65 (level 3, run)",
+  "on_board": "48 B + 1,952 B",
+  "bytes": 10535,
+  "uhf_s": 91.6966055100327,
+  "uhf_fit": 98.33333333333333,
+  "tc_s": 65.69247409064582,
+  "tc_fit": 98.88888888888889
+ },
+ {
+  "name": "re-provisioning, Falcon-512 (level 1, size only)",
+  "on_board": "48 B + 897 B",
+  "bytes": 7892,
+  "uhf_s": 67.48586457268628,
+  "uhf_fit": 98.88888888888889,
+  "tc_s": 40.669012540101775,
+  "tc_fit": 100.0
+ },
+ {
+  "name": "re-provisioning, Falcon-1024 (level 5, size only)",
+  "on_board": "48 B + 1,793 B",
+  "bytes": 8506,
+  "uhf_s": 73.09721855180175,
+  "uhf_fit": 98.88888888888889,
+  "tc_s": 46.28272682581606,
+  "tc_fit": 98.88888888888889
+ },
+ {
+  "name": "re-provisioning, MAYO_three (level 3, size only)",
+  "on_board": "48 B + 2,986 B",
+  "bytes": 7907,
+  "uhf_s": 68.54388521846842,
+  "uhf_fit": 98.88888888888889,
+  "tc_s": 40.80615539724463,
+  "tc_fit": 100.0
+ },
+ {
+  "name": "re-provisioning, MAYO_five (level 5, size only)",
+  "on_board": "48 B + 5,554 B",
+  "bytes": 8190,
+  "uhf_s": 70.72388521846842,
+  "uhf_fit": 98.88888888888889,
+  "tc_s": 43.393583968673205,
+  "tc_fit": 98.88888888888889
+ },
+ {
+  "name": "re-provisioning, root committed, ML-DSA-65 (level 3, run)",
+  "on_board": "48 B + 48 B",
+  "bytes": 12487,
+  "uhf_s": 110.48327217669936,
+  "uhf_fit": 97.77777777777777,
+  "tc_s": 83.8501883763601,
+  "tc_fit": 98.88888888888889
+ },
+ {
+  "name": "re-provisioning, root committed, Falcon-512 (level 1, size only)",
+  "on_board": "48 B + 48 B",
+  "bytes": 8789,
+  "uhf_s": 75.11721855180174,
+  "uhf_fit": 98.88888888888889,
+  "tc_s": 49.0255839686732,
+  "tc_fit": 98.88888888888889
+ },
+ {
+  "name": "re-provisioning, root committed, Falcon-1024 (level 5, size only)",
+  "on_board": "48 B + 48 B",
+  "bytes": 10299,
+  "uhf_s": 89.79325984336603,
+  "uhf_fit": 98.33333333333333,
+  "tc_s": 63.498080804931526,
+  "tc_fit": 98.88888888888889
+ },
+ {
+  "name": "re-provisioning, root committed, MAYO_three (level 3, size only)",
+  "on_board": "48 B + 48 B",
+  "bytes": 10893,
+  "uhf_s": 94.17992651003269,
+  "uhf_fit": 98.33333333333333,
+  "tc_s": 69.08436651921724,
+  "tc_fit": 98.88888888888889
+ },
+ {
+  "name": "re-provisioning, root committed, MAYO_five (level 5, size only)",
+  "on_board": "48 B + 48 B",
+  "bytes": 13744,
+  "uhf_s": 120.30263446826365,
+  "uhf_fit": 97.22222222222221,
+  "tc_s": 95.4615093763601,
+  "tc_fit": 98.33333333333333
+ }
+]

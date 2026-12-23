@@ -1,0 +1,106 @@
+/*
+ * CONTROL MODEL: identical to hashchain_n3.spthy but the satellite does NOT check h(<pkN, Cn>)
+ * against its stored commitment. Expected: no_hijack_hashchain is falsified.
+ * Resend and timeout rules are left out: fewer rules means fewer traces, so an attack found here
+ * is also an attack on the full control model.
+ *
+ * Hash-chained pre-rotation for a KEM-only key update (Triple-KEM as case study).
+ * Update budget n = 3, fixed at launch.
+ *
+ * At launch mission control (MC) generates pk1..pk3 offline and chains them:
+ *     C3 = h(<pk3, 'end'>),  C2 = h(<pk2, C3>),  C1 = h(<pk1, C2>)
+ * The satellite stores (pk0, C1). Update i sends pk_i and C_{i+1}; the satellite accepts only if
+ * h(<pk_i, C_{i+1}>) equals its stored commitment, then stores (pk_i, C_{i+1}).
+ * Because no commitment is ever chosen online, there is nothing to poison.
+ *
+ * Packets:  1 MC->SAT  encaps(k1, pkS) || senc(<pk_i, C_{i+1}>, kdf(psk, k1))
+ *           2 SAT->MC  senc(encaps(k3, pk_i), kdf('p2', psk, k1))
+ *           3 MC->SAT  mac(kc, 'mc')
+ * Lost packet 3 -> the satellite times out and keeps its old (pk, C).
+ * MC then resends with its CURRENT key and the commitment that follows it.
+ *
+ * Attacker: Dolev-Yao network; may reveal the psk, every current MC key and every offline MC key.
+ * Same protocol as f_hashchain_prerotation.spthy, written with pattern matching instead of
+ * destructors + Eq restrictions, SatAccept/SatSt labels, and an oracle (oracle.py) that applies
+ * the induction hypothesis before attacker-knowledge goals.
+ */
+theory Control_NoHashCheck
+begin
+
+builtins: hashing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction SetupOnce:
+  "All #i #j. Setup() @ i & Setup() @ j ==> #i = #j"
+
+rule Setup:
+  let C3 = h(<kpk(~sk3), 'end'>)
+      C2 = h(<kpk(~sk2), C3>)
+      C1 = h(<kpk(~sk1), C2>)
+  in
+  [ Fr(~skS), Fr(~sk0), Fr(~sk1), Fr(~sk2), Fr(~sk3), Fr(~psk) ]
+  --[ Setup(), MCGen(kpk(~sk0)), MCGen(kpk(~sk1)), MCGen(kpk(~sk2)), MCGen(kpk(~sk3)),
+      CommitGen(C1), CommitGen(C2), CommitGen(C3), CommitGen('end'),
+      SatSt(kpk(~sk0), C1) ]->
+  [ SatState(kpk(~sk0), C1), !SatLtk(~skS), !SatPub(kpk(~skS)),
+    MCState(~sk0, C1), !Succ(~sk0, ~sk1, C2), !Succ(~sk1, ~sk2, C3), !Succ(~sk2, ~sk3, 'end'),
+    !MCCur(~sk0), !MCNext(~sk1), !MCNext(~sk2), !MCNext(~sk3), !Psk(~psk),
+    Out(kpk(~skS)), Out(kpk(~sk0)) ]
+
+rule Reveal_MC_Current:
+  [ !MCCur(sk) ] --[ RevealCur(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_MC_Next:
+  [ !MCNext(sk) ] --[ RevealNext(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+// MC state: its current key and the commitment that follows it (what the satellite stores
+// once it has installed that key). !Succ(cur, nxt, Cn) says Ccur = h(<kpk(nxt), Cn>).
+// MC: update to its next key, sending the commitment that follows it
+rule MC_1:
+  let m1 = <encaps(~k1, pkS), senc(<kpk(~nxt), Cn>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, Ccur), !Succ(~cur, ~nxt, Cn), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  -->
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1), Out(m1) ]
+
+rule MC_2:
+  let c3 = encaps(k3, kpk(~nxt))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(~cur, Ccur, ~nxt, Cn, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~nxt)) ]->
+  [ MCState(~nxt, Cn), !MCCur(~nxt), Out(mac(kc, 'mc')) ]
+
+// Satellite: the hash check is the pattern h(<pkN, Cn>) on the stored commitment.
+// Decapsulation and decryption are pattern matches (standard symbolic modelling): a malformed
+// ciphertext gives the receiver a key nobody else has, so the run fails at the MAC anyway.
+rule SAT_1:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<pkN, Cn>, kdf(<p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, C), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn) ]->
+  [ SAT_W(pkM, C, pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, C, pkN, Cn, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkN), SatCommit(Cn), SatSt(pkN, Cn) ]->
+  [ SatState(pkN, Cn) ]
+
+// ---------------------------------------------------------------- lemmas
+
+// Every commitment the satellite stores comes from the launch chain (fixes the poisoning in model a).
+lemma commitments_honest:
+  "All x #i. SatCommit(x) @ i ==> (Ex #j. CommitGen(x) @ j)"
+
+// Main result: the satellite only installs keys MC generated, in every run up to the budget,
+// with lost packets, timeouts and resends, even if the psk and ALL MC keys leak.
+lemma no_hijack_hashchain:
+  "All o n #i. SatInstall(o, n) @ i ==> (Ex #j. MCGen(n) @ j)"
+
+end

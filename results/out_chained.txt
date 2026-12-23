@@ -1,0 +1,9 @@
+honest update accepted:           True
+thief's key refused:              True
+honest key + poisoned link refused: True
+                                             bytes  uplink   UHF s  CCSDS s
+Triple-KEM                                    4682    2402    5.12     2.94
+Triple-KEM + key update                       7130    3618    8.08     4.37
+Triple-KEM + chained pre-rotated update       7226    3666    8.19     4.42
+build chain n=16: 0.06 s  (3.9 ms per link)
+build chain n=64: 0.26 s  (4.0 ms per link)

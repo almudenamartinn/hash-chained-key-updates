@@ -1,0 +1,2 @@
+at UHF 1.2 kbit/s, 7 of 10 cases of the figure fit every pass of at least 2 min
+first UHF rate at which every case fits every pass of at least 2 min: 4.8 kbit/s

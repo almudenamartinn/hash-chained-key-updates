@@ -1,0 +1,13 @@
+summary of summaries:
+
+analyzed: a_prerotation_update_commit.spthy
+
+  processing time: 7.14s
+  
+  executable (exists-trace): verified (10 steps)
+  executable_attack_attempt (exists-trace): verified (12 steps)
+  no_hijack_unless_offline_key_leaks (all-traces): verified (4 steps)
+  commitments_honest_one_install (all-traces): falsified - found trace (18 steps)
+  commitments_honest_no_escape (all-traces): falsified - found trace (16 steps)
+
+==============================================================================

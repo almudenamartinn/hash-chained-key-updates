@@ -1,0 +1,9 @@
+summary of summaries:
+
+analyzed: kemtls_pdk_chain_advance.spthy
+
+  processing time: 5.37s
+  
+  server_pushed_by_outsider (exists-trace): verified (20 steps)
+
+==============================================================================

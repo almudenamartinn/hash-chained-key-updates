@@ -1,0 +1,785 @@
+{
+ "meta": {
+  "level": 3,
+  "kem": "ML-KEM-768 + X25519",
+  "second_family": "HQC-3 + X25519 (size only)",
+  "passes": 180,
+  "shortest_pass_s": 42.546243151,
+  "median_pass_s": 389.91231237,
+  "long_pass_s": 120.0,
+  "long_passes": 175,
+  "shortest_long_pass_s": 124.49791592,
+  "mission": "STF-1 (503 km, 85.03 deg) over Wallops, elevation >= 10 deg (assumed)",
+  "pass_source": "GMAT contact report STF1_Wallops_contacts.txt (TLE of 27 Feb 2019, gravity 10x10, drag)"
+ },
+ "rows": [
+  {
+   "group": "reference",
+   "name": "Triple-KEM handshake, no update",
+   "bytes": 4682,
+   "uplink": 2402,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 39.38216693734641,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 5.121177260237474,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 22.696505111530342,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 38.95451059357081,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 19.981177260237473,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 10.074510593570807,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 4.91669790601961,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "reference",
+   "name": "routine update (hash chain)",
+   "bytes": 7226,
+   "uplink": 3666,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 62.99253123935295,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 8.194405864250548,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 34.42444111153035,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 63.73721855180176,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 32.06789554135948,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 16.14721855180175,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 8.178885218468412,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "a. revocation",
+   "name": "update skipping 1 key",
+   "bytes": 7274,
+   "uplink": 3714,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 62.384874895577354,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 8.23164554135948,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 34.863298254387495,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 62.37721855180176,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 32.22388521846841,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 16.18721855180175,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 8.228885218468413,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "a. revocation",
+   "name": "update skipping 4 keys",
+   "bytes": 7418,
+   "uplink": 3858,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 63.86018758312854,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 8.578885218468411,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 36.17986968295892,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 64.32487489557735,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 32.667895541359485,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 16.927218551801747,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 8.578885218468411,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "a. revocation",
+   "name": "update skipping 16 keys",
+   "bytes": 7994,
+   "uplink": 4434,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 69.41721855180175,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 9.209405864250549,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 41.601583968673204,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 69.41721855180175,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 34.82388521846841,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 17.987218551801746,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 9.108885218468412,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "b. algorithm",
+   "name": "update, HQC alternative committed",
+   "bytes": 7274,
+   "uplink": 3714,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 62.23253123935295,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 8.254405864250549,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 34.863298254387495,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 62.377218551801754,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 31.513885218468417,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 16.68721855180175,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 8.228885218468413,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "b. algorithm",
+   "name": "update that switches the ground key to HQC",
+   "bytes": 18494,
+   "uplink": 7044,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 161.61679207227667,
+     "fit": 92.22222222222223,
+     "fit_long": 94.85714285714286,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 21.889812718058828,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 66.37821723350295,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 161.53580239516774,
+     "fit": 92.22222222222223,
+     "fit_long": 94.85714285714286
+    },
+    "2.4": {
+     "seconds": 81.56679207227671,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 42.157989707616565,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 21.889812718058828,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "b. algorithm",
+   "name": "handshake, ground key on HQC",
+   "bytes": 12572,
+   "uplink": 2402,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 110.09804282248149,
+     "fit": 98.33333333333333,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 14.882834864250547,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 22.788070111530345,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 107.46002217669935,
+     "fit": 98.33333333333333,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 56.29335551003268,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 28.428042822481487,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 14.882834864250547,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "b. algorithm",
+   "name": "handshake, all three keys on HQC",
+   "bytes": 31682,
+   "uplink": 13622,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 280.86136592608506,
+     "fit": 78.33333333333333,
+     "fit_long": 80.57142857142857,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 38.096781842546854,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 128.18658149833269,
+     "fit": 96.66666666666667,
+     "fit_long": 99.42857142857143,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 279.87173022809156,
+     "fit": 78.33333333333333,
+     "fit_long": 80.57142857142857
+    },
+    "2.4": {
+     "seconds": 141.38870958230933,
+     "fit": 95.0,
+     "fit_long": 97.71428571428571
+    },
+    "4.8": {
+     "seconds": 73.05391754054031,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 37.82740721764925,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "b. algorithm",
+   "name": "update, all three keys on HQC",
+   "bytes": 40982,
+   "uplink": 18264,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 364.21886442567546,
+     "fit": 58.88888888888889,
+     "fit_long": 60.57142857142858,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 49.244385071457536,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 171.30744664118984,
+     "fit": 92.22222222222223,
+     "fit_long": 94.85714285714286,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 364.82355173812425,
+     "fit": 58.88888888888889,
+     "fit_long": 60.57142857142858
+    },
+    "2.4": {
+     "seconds": 183.2028231341111,
+     "fit": 91.11111111111111,
+     "fit_long": 93.71428571428572
+    },
+    "4.8": {
+     "seconds": 93.91917711322657,
+     "fit": 98.33333333333333,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 49.52542636302181,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "c. emergency root",
+   "name": "re-provisioning, root LMS, 32 signatures",
+   "bytes": 8578,
+   "uplink": 5018,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 74.73721855180175,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 9.88440586425055,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 46.941012540101774,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 73.57721855180175,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 37.82388521846841,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 19.147843926904144,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 10.074666187141617,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "c. emergency root",
+   "name": "re-provisioning, root LMS, 1,024 signatures",
+   "bytes": 8738,
+   "uplink": 5178,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 75.13721855180175,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 10.249926510032683,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 48.559298254387485,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 76.45721855180174,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 38.42388521846842,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 19.84690586425055,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 9.804405864250548,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "c. emergency root",
+   "name": "re-provisioning, root ML-DSA-65",
+   "bytes": 12491,
+   "uplink": 8931,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 109.49462615581483,
+     "fit": 98.33333333333333,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 14.84191819758388,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 83.88675980493153,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 110.15660551003269,
+     "fit": 98.33333333333333,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 54.92795948914816,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 28.01629282248149,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 14.84191819758388,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "d. epoch seed",
+   "name": "routine update, chain with epoch pointers",
+   "bytes": 7274,
+   "uplink": 3714,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 63.384874895577354,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 8.228885218468413,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 34.863298254387495,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 63.39253123935295,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 31.22388521846841,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 16.68721855180175,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 8.438885218468412,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "d. epoch seed",
+   "name": "update skipping 4 keys, chain with epoch pointers",
+   "bytes": 7466,
+   "uplink": 3906,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 65.4705518851351,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 8.61555188513508,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 36.61872682581606,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 65.63055188513508,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 32.93055188513508,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 17.00055188513508,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 8.61555188513508,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  },
+  {
+   "group": "d. epoch seed",
+   "name": "jump to the next epoch (seed of this epoch stolen)",
+   "bytes": 7370,
+   "uplink": 3810,
+   "links": {
+    "UHF 1.2 kbit/s": {
+     "seconds": 64.69721855180175,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "UHF 9.6 kbit/s": {
+     "seconds": 8.518885218468412,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    },
+    "CCSDS 1 ksym/s": {
+     "seconds": 35.74101254010178,
+     "fit": 100.0,
+     "fit_long": 100.0,
+     "completed": 100.0
+    }
+   },
+   "uhf_sweep": {
+    "1.2": {
+     "seconds": 63.055500270679744,
+     "fit": 98.88888888888889,
+     "fit_long": 100.0
+    },
+    "2.4": {
+     "seconds": 32.45586457268628,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "4.8": {
+     "seconds": 16.847218551801745,
+     "fit": 100.0,
+     "fit_long": 100.0
+    },
+    "9.6": {
+     "seconds": 8.538885218468412,
+     "fit": 100.0,
+     "fit_long": 100.0
+    }
+   }
+  }
+ ]
+}

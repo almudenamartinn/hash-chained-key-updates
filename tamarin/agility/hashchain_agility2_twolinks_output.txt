@@ -1,0 +1,463 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory HashChain_Agility2_TwoLinks] Theory loaded
+[Theory HashChain_Agility2_TwoLinks] Theory translated
+[Theory HashChain_Agility2_TwoLinks] Derivation checks started
+[Theory HashChain_Agility2_TwoLinks] Derivation checks ended
+[Theory HashChain_Agility2_TwoLinks] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+theory HashChain_Agility2_TwoLinks
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: decaps/2, encaps/2, fst/1, h/1, kdf/1, kpk/1, kpkB/1, mac/2,
+           pair/2, sdec/2, senc/2, snd/1
+equations:
+    decaps(sk, encaps(k, kpk(sk))) = k,
+    decaps(sk, encaps(k, kpkB(sk))) = k,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(m, k), k) = m,
+    snd(<x.1, x.2>) = x.2
+
+restriction LaunchOnce:
+  "∀ #i #j. ((Launch( ) @ #i) ∧ (Launch( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Launch( ) @ #i) ∧ (Launch( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) Gen_Two:
+   [ Fr( ~a1 ), Fr( ~b1 ), Fr( ~a2 ), Fr( ~b2 ) ]
+  --[
+  MCGen( kpk(~a1) ), MCGen( kpkB(~b1) ), MCGenA( kpk(~a1) ),
+  MCGenB( kpkB(~b1) ), MCGen( kpk(~a2) ), MCGen( kpkB(~b2) ),
+  MCGenA( kpk(~a2) ), MCGenB( kpkB(~b2) ), CommitGen( 'end' ),
+  CommitGen( h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>) ),
+  CommitGen( h(<h(kpk(~a1)), h(kpkB(~b1)), 
+                h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)>)
+  ),
+  GenEnd( )
+  ]->
+   [
+   Chain( h(<h(kpk(~a1)), h(kpkB(~b1)), 
+             h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)>)
+   ),
+   !Link( h(<h(kpk(~a1)), h(kpkB(~b1)), 
+             h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)>),
+          ~a1, ~b1, h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)
+   ),
+   !Link( h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>), ~a2, ~b2, 'end' ),
+   !KeyA( ~a1 ), !KeyB( ~b1 ), !KeyA( ~a2 ), !KeyB( ~b2 )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Launch:
+   [ Chain( C1 ), Fr( ~sk0 ), Fr( ~skS ), Fr( ~psk ) ]
+  --[ Launch( ), SatSt( kpk(~sk0), C1 ) ]->
+   [
+   SatState( kpk(~sk0), C1 ), !SatLtk( ~skS ), !SatPub( kpk(~skS) ),
+   !Psk( ~psk ), MCState( 'none', C1, 'none' ), Out( kpk(~skS) ),
+   Out( kpk(~sk0) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_A:
+   [ !KeyA( sk ) ] --[ RevealA( kpk(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_B:
+   [ !KeyB( sk ) ] --[ RevealB( kpkB(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Psk:
+   [ !Psk( p ) ] --[ RevealPsk( ) ]-> [ Out( p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_1A:
+   [
+   MCState( Cprev, C, alg ), !Link( C, ~a, ~b, Cn ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  --[ MCStart( 'A' ) ]->
+   [
+   MC_W( C, Cn, 'A', ~a, ~k1,
+         <encaps(~k1, pkS), 
+          senc(<'A', kpk(~a), h(kpkB(~b)), Cn>, kdf(<'A', p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), 
+         senc(<'A', kpk(~a), h(kpkB(~b)), Cn>, kdf(<'A', p, ~k1>))>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_1B:
+   [
+   MCState( Cprev, C, alg ), !Link( C, ~a, ~b, Cn ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  --[ MCStart( 'B' ) ]->
+   [
+   MC_W( C, Cn, 'B', ~b, ~k1,
+         <encaps(~k1, pkS), 
+          senc(<'B', h(kpk(~a)), kpkB(~b), Cn>, kdf(<'B', p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), 
+         senc(<'B', h(kpk(~a)), kpkB(~b), Cn>, kdf(<'B', p, ~k1>))>
+   )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_2A:
+   [
+   MC_W( C, Cn, 'A', ~a, ~k1, m1 ),
+   In( senc(encaps(k3, kpk(~a)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ MCSwitch( kpk(~a) ), MCSwitchAlg( 'A' ) ]->
+   [
+   MCState( C, Cn, 'A' ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpk(~a))>), 'mc') )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_2B:
+   [
+   MC_W( C, Cn, 'B', ~b, ~k1, m1 ),
+   In( senc(encaps(k3, kpkB(~b)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ MCSwitch( kpkB(~b) ), MCSwitchAlg( 'B' ) ]->
+   [
+   MCState( C, Cn, 'B' ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpkB(~b))>), 'mc') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_1A:
+   [
+   MCState( Cprev, C, 'A' ), !Link( Cprev, ~a, ~b, C ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  --[ Resend( ) ]->
+   [
+   MC_RW( Cprev, C, 'A', ~a, ~k1,
+          <encaps(~k1, pkS), 
+           senc(<'A', kpk(~a), h(kpkB(~b)), C>, kdf(<'A', p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), 
+         senc(<'A', kpk(~a), h(kpkB(~b)), C>, kdf(<'A', p, ~k1>))>
+   )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_1B:
+   [
+   MCState( Cprev, C, 'B' ), !Link( Cprev, ~a, ~b, C ), !SatPub( pkS ),
+   !Psk( p ), Fr( ~k1 )
+   ]
+  --[ Resend( ) ]->
+   [
+   MC_RW( Cprev, C, 'B', ~b, ~k1,
+          <encaps(~k1, pkS), 
+           senc(<'B', h(kpk(~a)), kpkB(~b), C>, kdf(<'B', p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), 
+         senc(<'B', h(kpk(~a)), kpkB(~b), C>, kdf(<'B', p, ~k1>))>
+   )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_2A:
+   [
+   MC_RW( Cprev, C, 'A', ~a, ~k1, m1 ),
+   In( senc(encaps(k3, kpk(~a)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ Recovered( kpk(~a) ) ]->
+   [
+   MCState( Cprev, C, 'A' ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpk(~a))>), 'mc') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_2B:
+   [
+   MC_RW( Cprev, C, 'B', ~b, ~k1, m1 ),
+   In( senc(encaps(k3, kpkB(~b)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ Recovered( kpkB(~b) ) ]->
+   [
+   MCState( Cprev, C, 'B' ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpkB(~b))>), 'mc') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_1A:
+   [
+   SatState( pkM, h(<h(pkN), hB, Cn>) ),
+   In( <encaps(k1, kpk(skS)), senc(<'A', pkN, hB, Cn>, kdf(<'A', p, k1>))>
+   ),
+   !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+   ]
+  --[ SatAccept( pkN, Cn ), SatAcceptA( pkN ) ]->
+   [
+   SAT_W( pkM, h(<h(pkN), hB, Cn>), pkN, Cn,
+          kdf(<'confirm', p, k1, ~k3, 
+               <encaps(k1, kpk(skS)), senc(<'A', pkN, hB, Cn>, kdf(<'A', p, k1>))>, 
+               encaps(~k3, pkN)>)
+   ),
+   Out( senc(encaps(~k3, pkN), kdf(<'p2', p, k1>)) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_1B:
+   [
+   SatState( pkM, h(<hA, h(pkN), Cn>) ),
+   In( <encaps(k1, kpk(skS)), senc(<'B', hA, pkN, Cn>, kdf(<'B', p, k1>))>
+   ),
+   !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+   ]
+  --[ SatAccept( pkN, Cn ), SatAcceptB( pkN ) ]->
+   [
+   SAT_W( pkM, h(<hA, h(pkN), Cn>), pkN, Cn,
+          kdf(<'confirm', p, k1, ~k3, 
+               <encaps(k1, kpk(skS)), senc(<'B', hA, pkN, Cn>, kdf(<'B', p, k1>))>, 
+               encaps(~k3, pkN)>)
+   ),
+   Out( senc(encaps(~k3, pkN), kdf(<'p2', p, k1>)) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_2:
+   [ SAT_W( pkM, C, pkN, Cn, kc ), In( mac(kc, 'mc') ) ]
+  --[ SatInstall( pkM, pkN ), SatCommit( Cn ), SatSt( pkN, Cn ) ]->
+   [ SatState( pkN, Cn ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_Timeout:
+   [ SAT_W( pkM, C, pkN, Cn, kc ) ]
+  --[ SatTimeout( ), SatSt( pkM, C ) ]->
+   [ SatState( pkM, C ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+lemma executable_switch_to_B [heuristic=I]:
+  exists-trace
+  "∃ o pk #i #k.
+    ((((((((SatInstall( o, pk ) @ #i) ∧ (MCGenB( pk ) @ #k)) ∧
+          (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ (#i2 = #i))) ∧
+         (¬(∃ #t. SatTimeout( ) @ #t))) ∧
+        (¬(∃ #r. Resend( ) @ #r))) ∧
+       (¬(∃ x #r. RevealA( x ) @ #r))) ∧
+      (¬(∃ x #r. RevealB( x ) @ #r))) ∧
+     (¬(∃ #r. RevealPsk( ) @ #r))) ∧
+    (∀ #e1 #e2. ((GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2)) ⇒ (#e1 = #e2))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ o pk #i #k.
+  (SatInstall( o, pk ) @ #i) ∧ (MCGenB( pk ) @ #k)
+ ∧
+  (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ #i2 = #i) ∧
+  (∀ #t. (SatTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #r. (Resend( ) @ #r) ⇒ ⊥) ∧
+  (∀ x #r. (RevealA( x ) @ #r) ⇒ ⊥) ∧
+  (∀ x #r. (RevealB( x ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevealPsk( ) @ #r) ⇒ ⊥) ∧
+  (∀ #e1 #e2. (GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2) ⇒ #e1 = #e2)"
+*/
+simplify
+solve( MCGenB( pk ) @ #k )
+  case Gen_Two_case_1
+  solve( SAT_W( o, C, kpkB(~b1), Cn, kc ) ▶₀ #i )
+    case SAT_1B_case_1
+    solve( !KU( mac(kdf(<'confirm', ~psk, k1, ~k3, 
+                         <encaps(k1, kpk(~skS)), 
+                          senc(<'B', h(kpk(~a1)), kpkB(~b1), h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)
+                               >,
+                               kdf(<'B', ~psk, k1>))
+                         >, 
+                         encaps(~k3, kpkB(~b1))>),
+                    'mc')
+           ) @ #vk )
+      case MC_2B
+      solve( MCState( Cprev,
+                      h(<h(kpk(~a1)), h(kpkB(~b1)), h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)>),
+                      alg
+             ) ▶₀ #vr.3 )
+        case Launch
+        solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2 )
+          case MC_1B
+          solve( !KU( senc(<'B', h(kpk(~a1)), kpkB(~b1), 
+                            h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)>,
+                           kdf(<'B', ~psk, ~k1>))
+                 ) @ #vk.3 )
+            case MC_1B
+            solve( !KU( senc(encaps(~k3, kpkB(~b1)), kdf(<'p2', ~psk, ~k1>))
+                   ) @ #vk.4 )
+              case SAT_1B
+              SOLVED // trace found
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma executable_A_then_B [heuristic=I]:
+  exists-trace
+  "∃ o1 pa o2 pb #i1 #i2 #k1 #k2.
+    (((((((((((SatInstall( o1, pa ) @ #i1) ∧ (SatInstall( o2, pb ) @ #i2)) ∧
+             (#i1 < #i2)) ∧
+            (MCGenA( pa ) @ #k1)) ∧
+           (MCGenB( pb ) @ #k2)) ∧
+          (∀ x y #j. (SatInstall( x, y ) @ #j) ⇒ ((#j = #i1) ∨ (#j = #i2)))) ∧
+         (¬(∃ #t. SatTimeout( ) @ #t))) ∧
+        (¬(∃ #r. Resend( ) @ #r))) ∧
+       (¬(∃ x #r. RevealA( x ) @ #r))) ∧
+      (¬(∃ x #r. RevealB( x ) @ #r))) ∧
+     (¬(∃ #r. RevealPsk( ) @ #r))) ∧
+    (∀ #e1 #e2. ((GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2)) ⇒ (#e1 = #e2))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ o1 pa o2 pb #i1 #i2 #k1 #k2.
+  (SatInstall( o1, pa ) @ #i1) ∧
+  (SatInstall( o2, pb ) @ #i2) ∧
+  (MCGenA( pa ) @ #k1) ∧
+  (MCGenB( pb ) @ #k2)
+ ∧
+  (#i1 < #i2) ∧
+  (∀ x y #j. (SatInstall( x, y ) @ #j) ⇒ ((#j = #i1) ∨ (#j = #i2))) ∧
+  (∀ #t. (SatTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #r. (Resend( ) @ #r) ⇒ ⊥) ∧
+  (∀ x #r. (RevealA( x ) @ #r) ⇒ ⊥) ∧
+  (∀ x #r. (RevealB( x ) @ #r) ⇒ ⊥) ∧
+  (∀ #r. (RevealPsk( ) @ #r) ⇒ ⊥) ∧
+  (∀ #e1 #e2. (GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2) ⇒ #e1 = #e2)"
+*/
+simplify
+solve( MCGenA( pa ) @ #k1 )
+  case Gen_Two_case_1
+  solve( MCGenB( pb ) @ #k2 )
+    case Gen_Two_case_2
+    solve( SAT_W( o1, C, kpk(~a1), Cn, kc ) ▶₀ #i1 )
+      case SAT_1A_case_1
+      solve( SAT_W( o2, C, kpkB(~b2), Cn, kc ) ▶₀ #i2 )
+        case SAT_1B_case_1
+        solve( !KU( mac(kdf(<'confirm', ~psk, k1, ~k3, 
+                             <encaps(k1, kpk(~skS)), 
+                              senc(<'A', kpk(~a1), h(kpkB(~b1)), h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)
+                                   >,
+                                   kdf(<'A', ~psk, k1>))
+                             >, 
+                             encaps(~k3, kpk(~a1))>),
+                        'mc')
+               ) @ #vk )
+          case MC_2A
+          solve( MC_W( C, Cn, 'A', ~a1, ~k1,
+                       <encaps(~k1, kpk(~skS)), 
+                        senc(<'A', kpk(~a1), h(kpkB(~b1)), h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)
+                             >,
+                             kdf(<'A', ~psk, ~k1>))
+                       >
+                 ) ▶₀ #vr.3 )
+            case MC_1A_case_1
+            solve( !KU( mac(kdf(<'confirm', ~psk, k1.1, ~k3.1, 
+                                 <encaps(k1.1, kpk(~skS)), 
+                                  senc(<'B', h(kpk(~a2)), kpkB(~b2), 'end'>, kdf(<'B', ~psk, k1.1>))>, 
+                                 encaps(~k3.1, kpkB(~b2))>),
+                            'mc')
+                   ) @ #vk.1 )
+              case MC_2B
+              solve( MCState( Cprev, h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>), alg
+                     ) ▶₀ #vr.6 )
+                case MC_2A
+                solve( MC_W( Cprev, h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>), 'A', ~a,
+                             ~k1.3, m1
+                       ) ▶₀ #vr.7 )
+                  case MC_1A_case_1
+                  solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.3 )
+                    case MC_1A
+                    solve( !KU( senc(<'A', kpk(~a), h(kpkB(~b1)), 
+                                      h(<h(kpk(~a2)), h(kpkB(~b2)), 'end'>)>,
+                                     kdf(<'A', ~psk, ~k1>))
+                           ) @ #vk.4 )
+                      case MC_1A
+                      solve( !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.6 )
+                        case MC_1B
+                        solve( !KU( senc(<'B', h(kpk(~a2)), kpkB(~b2), 'end'>,
+                                         kdf(<'B', ~psk, ~k1.1>))
+                               ) @ #vk.7 )
+                          case MC_1B
+                          solve( !KU( senc(encaps(~k3, kpk(~a)), kdf(<'p2', ~psk, ~k1>))
+                                 ) @ #vk.8 )
+                            case SAT_1A
+                            solve( !KU( senc(encaps(~k3.1, kpkB(~b2)), kdf(<'p2', ~psk, ~k1.1>))
+                                   ) @ #vk.9 )
+                              case SAT_1B
+                              SOLVED // trace found
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: hashchain_agility2_twolinks.spthy
+
+  processing time: 6.21s
+  
+  executable_switch_to_B (exists-trace): verified (9 steps)
+  executable_A_then_B (exists-trace): verified (17 steps)
+
+==============================================================================

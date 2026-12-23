@@ -1,0 +1,23 @@
+summary of summaries:
+
+analyzed: hashchain_evict3.spthy
+
+  processing time: 39.29s
+  
+  commit_open (all-traces): verified (10 steps)
+  sat_state_honest (all-traces): verified (85 steps)
+  accept_honest (all-traces): verified (18 steps)
+  commitments_honest (all-traces): verified (2 steps)
+  no_hijack_hashchain (all-traces): verified (2 steps)
+  key_has_secret (all-traces): verified (4 steps)
+  mc_key_secret (all-traces): verified (12 steps)
+  hs_needs_sk (all-traces): verified (6 steps)
+  hs_key_is_ground (all-traces): verified (2 steps)
+  hs_secret (all-traces): verified (4 steps)
+  session_needs_current_key (all-traces): verified (14 steps)
+  session_key_secret (all-traces): verified (10 steps)
+  executable_one_update (exists-trace): verified (9 steps)
+  executable_session_after_update (exists-trace): verified (20 steps)
+  thief_of_current_key_opens_session (exists-trace): verified (15 steps)
+
+==============================================================================

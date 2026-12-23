@@ -1,0 +1,93 @@
+/*
+ * Triple-KEM with the long-term key update (Huelsing, Lange, Weber), as in pq_satlink.py "kem_pre_update",
+ * reduced to what decides WHO may change mission control's long-term key on the satellite.
+ *
+ *  packet 1 (MC -> SAT): c_sat = encaps(k1, pk_SAT) || Enc_{kdf(psk,k1)}( pk_MC_new )
+ *  packet 2 (SAT -> MC): c_mc  = encaps(k3, pk_MC_current)
+ *  packet 3 (MC -> SAT): key confirmation MAC over the transcript under kdf(psk, k1, k3)
+ *  The satellite then replaces mission control's key by pk_MC_new. Mission control switches when it
+ *  sends packet 3.
+ *
+ * Abstractions: symbolic KEM and symmetric encryption; the ephemeral exchange and X25519 halves are
+ * left out (they give forward secrecy, not the authority to change keys). The pre-shared key is
+ * modelled and can leak (pq_satlink.py uses none: NO_PSK, a public constant).
+ */
+theory TripleKEM_Update
+begin
+
+builtins: hashing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction Eq:
+  "All x y #i. Eq(x, y) @ i ==> x = y"
+
+// One key update per run: enough to show (or exclude) a hijack, and keeps the search finite.
+restriction OneInstall:
+  "All a b c d #i #j. SatInstall(a, b) @ i & SatInstall(c, d) @ j ==> #i = #j"
+
+restriction OneMCUpdate:
+  "All a b #i #j. MCSwitch(a) @ i & MCSwitch(b) @ j ==> #i = #j"
+
+restriction SetupOnce:
+  "All #i #j. Setup() @ i & Setup() @ j ==> #i = #j"
+
+rule Setup:
+  [ Fr(~skS), Fr(~skM), Fr(~psk) ]
+  --[ Setup(), MCGen(kpk(~skM)) ]->
+  [ SatState(kpk(~skM)), !SatLtk(~skS), !SatPub(kpk(~skS)), MCState(~skM), !MCKey(~skM), !Psk(~psk),
+    Out(kpk(~skS)), Out(kpk(~skM)) ]
+
+// mission control's current long-term key leaks (it is online: it is used in every handshake)
+rule Reveal_MC_Key:
+  [ !MCKey(sk) ] --[ RevealCur(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+// honest mission control runs a key update
+rule MC_1:
+  let m1 = <encaps(~k1, pkS), senc(kpk(~skN), kdf(<p, ~k1>))> in
+  [ MCState(~sk), !SatPub(pkS), !Psk(p), Fr(~k1), Fr(~skN) ]
+  --[ MCGen(kpk(~skN)) ]->
+  [ MC_W(~sk, ~skN, ~k1, m1), !MCKey(~skN), Out(m1) ]
+
+rule MC_2:
+  let k3 = decaps(~sk, c3)
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(~sk, ~skN, ~k1, m1), In(c3), !Psk(p) ]
+  --[ MCSwitch(kpk(~skN)) ]->
+  [ MCState(~skN), Out(mac(kc, 'mc')) ]
+
+// the satellite
+rule SAT_1:
+  let k1  = decaps(skS, c1)
+      pkN = sdec(enc, kdf(<p, k1>))
+      c3  = encaps(~k3, pkM)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  -->
+  [ SAT_W(pkM, pkN, kc), Out(c3) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, pkN, kc), In(t) ]
+  --[ Eq(t, mac(kc, 'mc')), SatInstall(pkM, pkN) ]->
+  [ SatState(pkN) ]
+
+lemma executable:
+  exists-trace
+  "Ex o n #i. SatInstall(o, n) @ i & (Ex #j. MCGen(n) @ j)
+     & not (Ex k #r. RevealCur(k) @ r) & not (Ex #r. RevealPsk() @ r)"
+
+// HIJACK: can the satellite end up trusting a key that mission control never generated?
+lemma no_hijack:
+  "All o n #i. SatInstall(o, n) @ i ==> (Ex #j. MCGen(n) @ j)"
+
+// Is stealing the current key (plus the psk, if one is used) enough?
+lemma no_hijack_unless_current_key_and_psk_leak:
+  "All o n #i. SatInstall(o, n) @ i ==>
+     (Ex #j. MCGen(n) @ j) | ((Ex #r. RevealCur(o) @ r) & (Ex #s. RevealPsk() @ s))"
+
+end

@@ -1,0 +1,299 @@
+{
+ "cases": [
+  {
+   "group": "reference",
+   "name": "Triple-KEM handshake, no update",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "reference",
+   "name": "routine update (hash chain)",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "a. revocation",
+   "name": "update skipping 1 key",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "a. revocation",
+   "name": "update skipping 4 keys",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "a. revocation",
+   "name": "update skipping 16 keys",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "b. algorithm",
+   "name": "update, HQC alternative committed",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "b. algorithm",
+   "name": "update that switches the ground key to HQC",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 1,
+    "dh_keygen": 2,
+    "hqc_encaps": 1
+   },
+   "m4_ms": 1985.0236488095238,
+   "A3200 at 64 MHz": 4.723974548849587,
+   "A3200 at 32 MHz": 8.773095590720663,
+   "A3200 at 8 MHz": 35.09238236288265
+  },
+  {
+   "group": "b. algorithm",
+   "name": "handshake, ground key on HQC",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 1,
+    "dh_keygen": 2,
+    "hqc_encaps": 1
+   },
+   "m4_ms": 1985.0236488095238,
+   "A3200 at 64 MHz": 4.723974548849587,
+   "A3200 at 32 MHz": 8.773095590720663,
+   "A3200 at 8 MHz": 35.09238236288265
+  },
+  {
+   "group": "b. algorithm",
+   "name": "handshake, all three keys on HQC",
+   "ops": {
+    "hqc_decaps": 1,
+    "dh": 3,
+    "hqc_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 6787.396505952381,
+   "A3200 at 64 MHz": 16.152698415607826,
+   "A3200 at 32 MHz": 29.997868486128823,
+   "A3200 at 8 MHz": 119.99147394451529
+  },
+  {
+   "group": "b. algorithm",
+   "name": "update, all three keys on HQC",
+   "ops": {
+    "hqc_decaps": 1,
+    "dh": 3,
+    "hqc_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 6787.396505952381,
+   "A3200 at 64 MHz": 16.152698415607826,
+   "A3200 at 32 MHz": 29.997868486128823,
+   "A3200 at 8 MHz": 119.99147394451529
+  },
+  {
+   "group": "c. emergency root",
+   "name": "re-provisioning, root LMS, 32 signatures",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "c. emergency root",
+   "name": "re-provisioning, root LMS, 1,024 signatures",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "c. emergency root",
+   "name": "re-provisioning, root ML-DSA-65",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "dsa_verify": 1,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 104.784,
+   "A3200 at 64 MHz": 0.24936576923076922,
+   "A3200 at 32 MHz": 0.4631078571428571,
+   "A3200 at 8 MHz": 1.8524314285714285
+  },
+  {
+   "group": "d. epoch seed",
+   "name": "routine update, chain with epoch pointers",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "d. epoch seed",
+   "name": "update skipping 4 keys, chain with epoch pointers",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  },
+  {
+   "group": "d. epoch seed",
+   "name": "jump to the next epoch (seed of this epoch stolen)",
+   "ops": {
+    "kem_decaps": 1,
+    "dh": 3,
+    "kem_encaps": 2,
+    "dh_keygen": 2
+   },
+   "m4_ms": 68.105,
+   "A3200 at 64 MHz": 0.16207680288461537,
+   "A3200 at 32 MHz": 0.30099977678571427,
+   "A3200 at 8 MHz": 1.203999107142857
+  }
+ ],
+ "signatures": [
+  {
+   "scheme": "ml-dsa-65",
+   "cycles": 2415944,
+   "m4_ms": 14.380619047619048,
+   "A3200 at 64 MHz": 34.223107829670326,
+   "A3200 at 32 MHz": 63.55720025510203,
+   "A3200 at 8 MHz": 254.22880102040813
+  },
+  {
+   "scheme": "fn-dsa-512 (Falcon-512, level 1)",
+   "cycles": 396949,
+   "m4_ms": 2.362791666666667,
+   "A3200 at 64 MHz": 5.622989783653846,
+   "A3200 at 32 MHz": 10.4426953125,
+   "A3200 at 8 MHz": 41.77078125
+  },
+  {
+   "scheme": "fn-dsa-1024 (Falcon-1024, level 5)",
+   "cycles": 793856,
+   "m4_ms": 4.725333333333333,
+   "A3200 at 64 MHz": 11.245384615384614,
+   "A3200 at 32 MHz": 20.884285714285713,
+   "A3200 at 8 MHz": 83.53714285714285
+  },
+  {
+   "scheme": "mayo-2",
+   "cycles": 6028386,
+   "m4_ms": 35.88325,
+   "A3200 at 64 MHz": 85.39523437499999,
+   "A3200 at 32 MHz": 158.5911495535714,
+   "A3200 at 8 MHz": 634.3645982142856
+  },
+  {
+   "scheme": "mayo-3",
+   "cycles": 28446810,
+   "m4_ms": 169.32625,
+   "A3200 at 64 MHz": 402.9639122596153,
+   "A3200 at 32 MHz": 748.3615513392856,
+   "A3200 at 8 MHz": 2993.4462053571424
+  },
+  {
+   "scheme": "slh-dsa-sha2-192s",
+   "cycles": 13494855,
+   "m4_ms": 80.32651785714286,
+   "A3200 at 64 MHz": 191.16166509271977,
+   "A3200 at 32 MHz": 355.0145208864796,
+   "A3200 at 8 MHz": 1420.0580835459184
+  }
+ ],
+ "a3200_factor": {
+  "A3200 at 64 MHz": 2.379807692307692,
+  "A3200 at 32 MHz": 4.419642857142857,
+  "A3200 at 8 MHz": 17.678571428571427
+ },
+ "pqm4_cycles": {
+  "hqc192_keygen": 161458617,
+  "hqc192_encaps": 323146261,
+  "hqc192_decaps": 486156251,
+  "mlkem768_encaps_pqm4": 658754,
+  "mlkem768_decaps_pqm4": 707827,
+  "verify_ml-dsa-65": 2415944,
+  "verify_fn-dsa-512 (Falcon-512, level 1)": 396949,
+  "verify_fn-dsa-1024 (Falcon-1024, level 5)": 793856,
+  "verify_mayo-2": 6028386,
+  "verify_mayo-3": 28446810,
+  "verify_slh-dsa-sha2-192s": 13494855
+ }
+}

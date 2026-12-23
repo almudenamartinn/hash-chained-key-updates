@@ -1,0 +1,46 @@
+thief's key and chain:                      refused
+replay of an installed link:                refused
+second rotation in one pass:                refused
+key shown as the other algorithm:           refused
+re-provisioning signed by a thief's root:   refused
+thief of the epoch-1 seed, after the jump:  refused
+jump replayed:                              refused
+
+                                                       bytes  uplink        UHF 1.2 kbit/s        UHF 9.6 kbit/s        CCSDS 1 ksym/s
+Triple-KEM handshake, no update                         4682    2402       39.4 s  100.0%         5.1 s  100.0%        22.7 s  100.0% 
+routine update (hash chain)                             7226    3666       63.0 s   98.9%         8.2 s  100.0%        34.4 s  100.0% 
+update skipping 1 key                                   7274    3714       62.4 s   98.9%         8.2 s  100.0%        34.9 s  100.0% 
+update skipping 4 keys                                  7418    3858       63.9 s   98.9%         8.6 s  100.0%        36.2 s  100.0% 
+update skipping 16 keys                                 7994    4434       69.4 s   98.9%         9.2 s  100.0%        41.6 s  100.0% 
+update, HQC alternative committed                       7274    3714       62.2 s   98.9%         8.3 s  100.0%        34.9 s  100.0% 
+update that switches the ground key to HQC             18494    7044      161.6 s   92.2%        21.9 s  100.0%        66.4 s   98.9% 
+handshake, ground key on HQC                           12572    2402      110.1 s   98.3%        14.9 s  100.0%        22.8 s  100.0% 
+handshake, all three keys on HQC                       31682   13622      280.9 s   78.3%        38.1 s  100.0%       128.2 s   96.7% 
+update, all three keys on HQC                          40982   18264      364.2 s   58.9%        49.2 s   98.9%       171.3 s   92.2% 
+re-provisioning, root LMS, 32 signatures                8578    5018       74.7 s   98.9%         9.9 s  100.0%        46.9 s   98.9% 
+re-provisioning, root LMS, 1,024 signatures             8738    5178       75.1 s   98.9%        10.2 s  100.0%        48.6 s   98.9% 
+re-provisioning, root ML-DSA-65                        12491    8931      109.5 s   98.3%        14.8 s  100.0%        83.9 s   98.9% 
+routine update, chain with epoch pointers               7274    3714       63.4 s   98.9%         8.2 s  100.0%        34.9 s  100.0% 
+update skipping 4 keys, chain with epoch pointers       7466    3906       65.5 s   98.9%         8.6 s  100.0%        36.6 s  100.0% 
+jump to the next epoch (seed of this epoch stolen)      7370    3810       64.7 s   98.9%         8.5 s  100.0%        35.7 s  100.0% 
+
+passes: 180 (GMAT contact report STF1_Wallops_contacts.txt (TLE of 27 Feb 2019, gravity 10x10, drag)); 175 of at least 120 s, the shortest of those 124.5 s
+share of the passes of at least 2 min that each case fits, UHF sweep (kbit/s):
+  Triple-KEM handshake, no update                        1.2: 100.0% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  routine update (hash chain)                            1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  update skipping 1 key                                  1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  update skipping 4 keys                                 1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  update skipping 16 keys                                1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  update, HQC alternative committed                      1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  update that switches the ground key to HQC             1.2:  92.2% all,  94.9% long   2.4:  98.9% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  handshake, ground key on HQC                           1.2:  98.3% all, 100.0% long   2.4:  98.9% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  handshake, all three keys on HQC                       1.2:  78.3% all,  80.6% long   2.4:  95.0% all,  97.7% long   4.8:  98.9% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  update, all three keys on HQC                          1.2:  58.9% all,  60.6% long   2.4:  91.1% all,  93.7% long   4.8:  98.3% all, 100.0% long   9.6:  98.9% all, 100.0% long
+  re-provisioning, root LMS, 32 signatures               1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  re-provisioning, root LMS, 1,024 signatures            1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  re-provisioning, root ML-DSA-65                        1.2:  98.3% all, 100.0% long   2.4:  98.9% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  routine update, chain with epoch pointers              1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  update skipping 4 keys, chain with epoch pointers      1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+  jump to the next epoch (seed of this epoch stolen)     1.2:  98.9% all, 100.0% long   2.4: 100.0% all, 100.0% long   4.8: 100.0% all, 100.0% long   9.6: 100.0% all, 100.0% long
+
+saved extensions_rows.json (figure_extensions.py reads it)

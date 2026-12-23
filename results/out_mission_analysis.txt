@@ -1,0 +1,5 @@
+Reference mission (STF-1, 85.03 deg at 503 km over Wallops, 37.9 N): GMAT against the built-in model
+                                 passes/day  long/day    mean  median  longest  contact/day  longest gap
+    GMAT (gravity 10x10, drag)         3.00      2.92    352s    390s     448s      17.6 min       12.0 h
+    built-in (J2 only)                 3.07      2.93    350s    387s     448s      17.9 min       12.1 h
+

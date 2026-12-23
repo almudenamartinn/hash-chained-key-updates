@@ -1,0 +1,13 @@
+summary of summaries:
+
+analyzed: hashchain_anyn.spthy
+
+  processing time: 48.44s
+  
+  accept_honest (all-traces): verified (161 steps)
+  commitments_honest (all-traces): verified (7 steps)
+  no_hijack_hashchain (all-traces): verified (7 steps)
+  executable_one_update (exists-trace): verified (10 steps)
+  desync_recovery_possible (exists-trace): verified (17 steps)
+
+==============================================================================

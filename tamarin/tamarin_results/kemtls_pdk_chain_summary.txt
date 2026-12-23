@@ -1,0 +1,15 @@
+summary of summaries:
+
+analyzed: kemtls_pdk_chain.spthy
+
+  processing time: 7.60s
+  
+  commit_open (all-traces): verified (10 steps)
+  store_state_honest (all-traces): verified (26 steps)
+  accept_honest (all-traces): verified (12 steps)
+  commitments_honest (all-traces): verified (2 steps)
+  no_hijack_kemtls (all-traces): verified (3 steps)
+  executable_one_update (exists-trace): verified (12 steps)
+  recovery_possible (exists-trace): verified (25 steps)
+
+==============================================================================

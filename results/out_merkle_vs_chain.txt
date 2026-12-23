@@ -1,0 +1,32 @@
+== bytes per update, handshake included; time and pass fit at UHF 1.2 kbit/s ==
+tree n=2^10: built in 4 s on the ground (pure Python), satellite stores 48 B root + 1 B depth + 4 B index
+  tree 2^10, skip  0 keys:   7662 B     67 s  fits  98.9%
+  tree 2^10, skip  1 keys:   7662 B     66 s  fits  98.9%
+  tree 2^10, skip  4 keys:   7662 B     66 s  fits  98.9%
+  tree 2^10, skip 16 keys:   7662 B     67 s  fits  98.9%
+  old index: refused
+  old key replayed as index 3 + 2^depth (rollback): refused
+  truncated path: refused
+  forged path: refused
+tree n=2^16: built in 246 s on the ground (pure Python), satellite stores 48 B root + 1 B depth + 4 B index
+  tree 2^16, skip  0 keys:   7950 B     69 s  fits  98.9%
+  tree 2^16, skip  1 keys:   7950 B     69 s  fits  98.9%
+  tree 2^16, skip  4 keys:   7950 B     69 s  fits  98.9%
+  tree 2^16, skip 16 keys:   7950 B     68 s  fits  98.9%
+  old index: refused
+  old key replayed as index 3 + 2^depth (rollback): refused
+  truncated path: refused
+  forged path: refused
+  chain, skip  0 keys:           7226 B     62 s  fits  98.9%
+  chain, skip  1 keys:           8442 B     73 s  fits  98.9%
+  chain, skip  4 keys:          12090 B    107 s  fits  98.3%
+  chain, skip 16 keys:          26682 B    237 s  fits  84.4%
+  digest chain, skip  0 keys:    7226 B     63 s  fits  98.9%
+  digest chain, skip  1 keys:    7274 B     64 s  fits  98.9%
+  digest chain, skip  4 keys:    7418 B     63 s  fits  98.9%
+  digest chain, skip 16 keys:    7994 B     69 s  fits  98.9%
+  digest chain, skip with a wrong digest: refused
+  digest chain, skip to a thief's key: refused
+  digest chain, skip with a planted next link: refused
+  digest chain, old link replayed after the install: refused
+saved merkle_rows.json (figure_merkle.py reads it)

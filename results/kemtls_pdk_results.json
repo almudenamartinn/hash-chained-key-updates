@@ -1,0 +1,162 @@
+{
+ "tests": [
+  {
+   "name": "1 plain session under the installation key",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "2 BEFORE rotation the thief of key 0 is accepted (the theft; expected)",
+   "passed": true,
+   "detail": "same as Tamarin trace thief_of_current_key_opens_session"
+  },
+  {
+   "name": "3 thief of the current key offers its own key: refused",
+   "passed": true,
+   "detail": "update refused: the update does not open the stored commitment"
+  },
+  {
+   "name": "4 without an operator decision a session never moves the server",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "5 operator rotates: update installed, RTU on key 1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "6 AFTER rotation the thief of key 0 is evicted",
+   "passed": true,
+   "detail": "server could not decapsulate under the stored key"
+  },
+  {
+   "name": "7 confirmation lost: RTU times out and keeps key 1; server already on 2",
+   "passed": true,
+   "detail": "no confirmation: update kept pending, old key kept"
+  },
+  {
+   "name": "8 next session: resend brings the RTU to key 2",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "9 an outsider spends two operator decisions: server moves exactly two links, no more",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "9b ... one more decision, one more link (decisions bound the advance)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "10 RTU three links behind: one opening with skip brings it to the current key (tested, not in Tamarin)",
+   "passed": true,
+   "detail": "installed [1, 2, 5]"
+  },
+  {
+   "name": "11 revocation: operator skips leaked key 7, RTU installs 8",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "12 thief of the revoked key 7 is refused",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "13 an opening from another deployment's chain does not open the stored commitment",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "14 a client more than 4 links behind is refused for good: it needs re-provisioning",
+   "passed": true,
+   "detail": "key id 3 not served (current 8)"
+  }
+ ],
+ "measurements": {
+  "classical": {
+   "plain": {
+    "flights": [
+     66,
+     97,
+     48
+    ],
+    "total_bytes": 211,
+    "ms_median": 0.6954369964660145,
+    "client_peak_kB": 1.89,
+    "server_peak_kB": 2.182
+   },
+   "update": {
+    "flights": [
+     66,
+     129,
+     32,
+     48
+    ],
+    "total_bytes": 275,
+    "ms_median": 1.0297919943695888,
+    "client_peak_kB": 2.006,
+    "server_peak_kB": 2.436
+   },
+   "rtu_persistent_bytes": 82,
+   "rtu_installed_links": 10
+  },
+  "hybrid": {
+   "plain": {
+    "flights": [
+     2338,
+     1185,
+     48
+    ],
+    "total_bytes": 3571,
+    "ms_median": 31.196624993754085,
+    "client_peak_kB": 248.741,
+    "server_peak_kB": 245.573
+   },
+   "update": {
+    "flights": [
+     2338,
+     2401,
+     1120,
+     48
+    ],
+    "total_bytes": 5907,
+    "ms_median": 46.716062497580424,
+    "client_peak_kB": 250.245,
+    "server_peak_kB": 252.234
+   },
+   "rtu_persistent_bytes": 1266,
+   "rtu_installed_links": 10
+  },
+  "pq": {
+   "plain": {
+    "flights": [
+     2274,
+     1153,
+     48
+    ],
+    "total_bytes": 3475,
+    "ms_median": 30.56487499998184,
+    "client_peak_kB": 246.708,
+    "server_peak_kB": 244.432
+   },
+   "update": {
+    "flights": [
+     2274,
+     2337,
+     1088,
+     48
+    ],
+    "total_bytes": 5747,
+    "ms_median": 45.7684170032735,
+    "client_peak_kB": 248.509,
+    "server_peak_kB": 251.001
+   },
+   "rtu_persistent_bytes": 1234,
+   "rtu_installed_links": 10
+  }
+ }
+}

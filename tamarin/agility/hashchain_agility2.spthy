@@ -1,0 +1,193 @@
+/*
+ * VERIFIED 20 Dec 2026 (Tamarin 1.12.0, full run, no wellformedness warning; summaries in tamarin_results). Was a draft: hashchain_agility.spthy with one change: mission control's
+ * waiting state carries the secret key it expects an answer for, and MC_2 / MC_Resend_2 are split
+ * per algorithm. The verified run of hashchain_agility.spthy ended with
+ *   "WARNING: 1 wellformedness check failed! The analysis results might be wrong!"
+ * (k3 not derivable in MC_2 and MC_Resend_2). The protocol and the lemmas are unchanged.
+ * Your oracle (oracle_agility.py in the lemma annotations of your copy) applies unchanged.
+ */
+/*
+ * Hash-chained pre-rotation with COMMITTED ALGORITHM AGILITY.
+ * Every link commits to TWO keys of different algorithms, A (e.g. ML-KEM + X25519) and B (e.g. HQC):
+ *     C_i = h(< h(pkA_i), h(pkB_i), C_{i+1} >),   C_{n+1} = 'end'
+ * An update uses either key of the next link: it sends that key, the HASH of the other one and C_{i+1};
+ * the position (left = A, right = B) is fixed, so a key can only be opened as the algorithm it was
+ * committed for. If algorithm A is broken, mission control switches to B with no signature.
+ * kpk/1 = public key of algorithm A, kpkB/1 = public key of algorithm B.
+ *
+ * Same setting as n_updates/hashchain_anyn.spthy: any chain length, lost packet 3 (timeout), resend,
+ * and the attacker may learn the psk, EVERY A key and EVERY B key (both algorithms broken).
+ */
+theory HashChain_Agility2
+begin
+
+builtins: hashing
+functions: kpk/1, kpkB/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, decaps(sk, encaps(k, kpkB(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction LaunchOnce:
+  "All #i #j. Launch() @ i & Launch() @ j ==> #i = #j"
+
+// ---------------------------------------------------------------- chain generation (offline, any n)
+rule Gen_End:
+  let C = h(<h(kpk(~a)), h(kpkB(~b)), 'end'>) in
+  [ Fr(~a), Fr(~b) ]
+  --[ MCGen(kpk(~a)), MCGen(kpkB(~b)), MCGenA(kpk(~a)), MCGenB(kpkB(~b)),
+      CommitGen('end'), CommitGen(C), GenEnd() ]->
+  [ Chain(C), !Link(C, ~a, ~b, 'end'), !KeyA(~a), !KeyB(~b) ]
+
+rule Gen_Step:
+  let C = h(<h(kpk(~a)), h(kpkB(~b)), Ca>) in
+  [ Chain(Ca), Fr(~a), Fr(~b) ]
+  --[ MCGen(kpk(~a)), MCGen(kpkB(~b)), MCGenA(kpk(~a)), MCGenB(kpkB(~b)), CommitGen(C), GenStep() ]->
+  [ Chain(C), !Link(C, ~a, ~b, Ca), !KeyA(~a), !KeyB(~b) ]
+
+rule Launch:
+  [ Chain(C1), Fr(~sk0), Fr(~skS), Fr(~psk) ]
+  --[ Launch(), SatSt(kpk(~sk0), C1) ]->
+  [ SatState(kpk(~sk0), C1), !SatLtk(~skS), !SatPub(kpk(~skS)), !Psk(~psk),
+    MCState('none', C1, 'none'), Out(kpk(~skS)), Out(kpk(~sk0)) ]
+
+rule Reveal_A:   [ !KeyA(sk) ] --[ RevealA(kpk(sk)) ]->  [ Out(sk) ]
+rule Reveal_B:   [ !KeyB(sk) ] --[ RevealB(kpkB(sk)) ]-> [ Out(sk) ]
+rule Reveal_Psk: [ !Psk(p) ]   --[ RevealPsk() ]->       [ Out(p) ]
+
+// ---------------------------------------------------------------- mission control
+// MCState(Cprev, Ccur, alg): the satellite should now hold Ccur; the key MC uses opens Cprev.
+rule MC_1A:
+  let m1 = <encaps(~k1, pkS), senc(<'A', kpk(~a), h(kpkB(~b)), Cn>, kdf(<'A', p, ~k1>))> in
+  [ MCState(Cprev, C, alg), !Link(C, ~a, ~b, Cn), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ MCStart('A') ]->
+  [ MC_W(C, Cn, 'A', ~a, ~k1, m1), Out(m1) ]
+
+rule MC_1B:
+  let m1 = <encaps(~k1, pkS), senc(<'B', h(kpk(~a)), kpkB(~b), Cn>, kdf(<'B', p, ~k1>))> in
+  [ MCState(Cprev, C, alg), !Link(C, ~a, ~b, Cn), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ MCStart('B') ]->
+  [ MC_W(C, Cn, 'B', ~b, ~k1, m1), Out(m1) ]
+
+// One rule per algorithm: the waiting state carries the SECRET key of the answer it expects, so the
+// shared secret k3 is something mission control can really compute (no wellformedness warning).
+rule MC_2A:
+  let c3 = encaps(k3, kpk(~a))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(C, Cn, 'A', ~a, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpk(~a)), MCSwitchAlg('A') ]->
+  [ MCState(C, Cn, 'A'), Out(mac(kc, 'mc')) ]
+
+rule MC_2B:
+  let c3 = encaps(k3, kpkB(~b))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(C, Cn, 'B', ~b, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ MCSwitch(kpkB(~b)), MCSwitchAlg('B') ]->
+  [ MCState(C, Cn, 'B'), Out(mac(kc, 'mc')) ]
+
+// recovery after a lost packet 3: present the key in use again (same algorithm)
+rule MC_Resend_1A:
+  let m1 = <encaps(~k1, pkS), senc(<'A', kpk(~a), h(kpkB(~b)), C>, kdf(<'A', p, ~k1>))> in
+  [ MCState(Cprev, C, 'A'), !Link(Cprev, ~a, ~b, C), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ Resend() ]->
+  [ MC_RW(Cprev, C, 'A', ~a, ~k1, m1), Out(m1) ]
+
+rule MC_Resend_1B:
+  let m1 = <encaps(~k1, pkS), senc(<'B', h(kpk(~a)), kpkB(~b), C>, kdf(<'B', p, ~k1>))> in
+  [ MCState(Cprev, C, 'B'), !Link(Cprev, ~a, ~b, C), !SatPub(pkS), !Psk(p), Fr(~k1) ]
+  --[ Resend() ]->
+  [ MC_RW(Cprev, C, 'B', ~b, ~k1, m1), Out(m1) ]
+
+rule MC_Resend_2A:
+  let c3 = encaps(k3, kpk(~a))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_RW(Cprev, C, 'A', ~a, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ Recovered(kpk(~a)) ]->
+  [ MCState(Cprev, C, 'A'), Out(mac(kc, 'mc')) ]
+
+rule MC_Resend_2B:
+  let c3 = encaps(k3, kpkB(~b))
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_RW(Cprev, C, 'B', ~b, ~k1, m1), In(senc(c3, kdf(<'p2', p, ~k1>))), !Psk(p) ]
+  --[ Recovered(kpkB(~b)) ]->
+  [ MCState(Cprev, C, 'B'), Out(mac(kc, 'mc')) ]
+
+// ---------------------------------------------------------------- satellite
+rule SAT_1A:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<'A', pkN, hB, Cn>, kdf(<'A', p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, h(<h(pkN), hB, Cn>)), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn), SatAcceptA(pkN) ]->
+  [ SAT_W(pkM, h(<h(pkN), hB, Cn>), pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_1B:
+  let c1  = encaps(k1, kpk(skS))
+      enc = senc(<'B', hA, pkN, Cn>, kdf(<'B', p, k1>))
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, h(<hA, h(pkN), Cn>)), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ SatAccept(pkN, Cn), SatAcceptB(pkN) ]->
+  [ SAT_W(pkM, h(<hA, h(pkN), Cn>), pkN, Cn, kc), Out(senc(c3, kdf(<'p2', p, k1>))) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, C, pkN, Cn, kc), In(mac(kc, 'mc')) ]
+  --[ SatInstall(pkM, pkN), SatCommit(Cn), SatSt(pkN, Cn) ]->
+  [ SatState(pkN, Cn) ]
+
+rule SAT_Timeout:
+  [ SAT_W(pkM, C, pkN, Cn, kc) ]
+  --[ SatTimeout(), SatSt(pkM, C) ]->
+  [ SatState(pkM, C) ]
+
+// ---------------------------------------------------------------- lemmas
+// Helper: opening a launch commitment gives the next one (generated earlier) and the two keys,
+// each one generated for its own algorithm.
+lemma commit_open [reuse]:
+  "All x y Ca #i. CommitGen(h(<x, y, Ca>)) @ i ==>
+     (Ex #j. CommitGen(Ca) @ j & (#j < #i | #j = #i))
+   & (Ex pa #k. MCGenA(pa) @ k & x = h(pa)) & (Ex pb #l. MCGenB(pb) @ l & y = h(pb))"
+
+lemma sat_state_honest [use_induction, reuse, heuristic=o "oracle_agility.py"]:
+  "All pk C #i. SatSt(pk, C) @ i ==> (Ex #j. CommitGen(C) @ j)"
+
+// Every accepted key belongs to the launch chain AND to the algorithm it was committed for:
+// a B key can never be opened in the A position or the other way round.
+lemma accept_honest [reuse, heuristic=o "oracle_agility.py"]:
+  "All pk C #i. SatAccept(pk, C) @ i ==> (Ex #j. CommitGen(C) @ j) & (Ex #k. MCGen(pk) @ k)"
+
+lemma algorithm_binding_A [heuristic=o "oracle_agility.py"]:
+  "All pk #i. SatAcceptA(pk) @ i ==> (Ex #k. MCGenA(pk) @ k)"
+
+lemma algorithm_binding_B [heuristic=o "oracle_agility.py"]:
+  "All pk #i. SatAcceptB(pk) @ i ==> (Ex #k. MCGenB(pk) @ k)"
+
+lemma commitments_honest [heuristic=o "oracle_agility.py"]:
+  "All x #i. SatCommit(x) @ i ==> (Ex #j. CommitGen(x) @ j)"
+
+// Main result: the satellite only installs MC keys, with either algorithm, even if the psk and
+// every key of BOTH algorithms leak.
+lemma no_hijack_agility [heuristic=o "oracle_agility.py"]:
+  "All o n #i. SatInstall(o, n) @ i ==> (Ex #j. MCGen(n) @ j)"
+
+// Sanity: mission control switches to algorithm B and the satellite installs the B key (no leaks,
+// one link, no timeout or resend).
+lemma executable_switch_to_B [hide_lemma=accept_honest, hide_lemma=sat_state_honest, hide_lemma=commit_open,
+                              heuristic=I]:
+  exists-trace
+  "Ex o pk #i #k. SatInstall(o, pk) @ i & MCGenB(pk) @ k
+     & (All x y #i2. SatInstall(x, y) @ i2 ==> #i2 = #i)
+     & not (Ex #t. SatTimeout() @ t) & not (Ex #r. Resend() @ r)
+     & not (Ex x #r. RevealA(x) @ r) & not (Ex x #r. RevealB(x) @ r) & not (Ex #r. RevealPsk() @ r)
+     & (All #e1 #e2. GenEnd() @ e1 & GenEnd() @ e2 ==> #e1 = #e2)
+     & not (Ex #g. GenStep() @ g)"
+
+// Sanity: an update with A followed by a switch to B (two links).
+// Two updates in a row (A, then a switch to B): checked in hashchain_agility2_twolinks.spthy, on a
+// fixed two-link chain; with the recursive chain generation of this file Tamarin did not finish.
+
+end

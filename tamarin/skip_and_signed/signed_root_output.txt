@@ -1,0 +1,4940 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory SignedRoot_Update] Theory loaded
+[Theory SignedRoot_Update] Theory translated
+[Theory SignedRoot_Update] Derivation checks started
+[Theory SignedRoot_Update] Derivation checks ended
+[Theory SignedRoot_Update] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SAT_W( o, cnt, n, kc ) ▶₀ #i
+1: !KU( mac(kc, 'mc') ) @ #vk
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: MC_W( ~cur, c, ~nxt, ~k1, m1 ) ▶₀ #s
+1: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk
+2: !Psk( p ) ▶₂ #s
+3: SAT_W( pkM, cnt, pkN, kc ) ▶₀ #t
+4: MC_RW( ~nxt, c.1, ~k1.1, m1.1 ) ▶₀ #r
+5: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>))) @ #vk.1
+6: !Psk( p.1 ) ▶₂ #r
+7: SAT_W( o, cnt.1, kpk(~nxt), kc.1 ) ▶₀ #i
+8: !KU( mac(kc.1, 'mc') ) @ #vk.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+3
+4
+7
+1
+5
+8
+2
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: SAT_W( a, cnt, b, kc ) ▶₀ #i
+1: !KU( mac(kc, 'mc') ) @ #vk
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>, kdf(<~psk, k1>))>,               encaps(~k3, n)>),         'mc')) @ #vk
+1: !KU( encaps(k1, kpk(~skS)) ) @ #vk.2
+2: !KU( senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>,          kdf(<~psk, k1>))) @ #vk.3
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, k1>))>,               encaps(~k3, b)>),         'mc')) @ #vk
+1: !KU( encaps(k1, kpk(~skS)) ) @ #vk.2
+2: !KU( senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>,          kdf(<~psk, k1>))) @ #vk.3
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: SAT_W( pkM, cnt.1, pkN, kc.1 ) ▶₀ #t
+3: MC_RW( ~nxt, c, ~k1, m1 ) ▶₀ #r
+4: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+5: !Psk( p ) ▶₂ #r
+6: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+7: !KU( mac(kc, 'mc') ) @ #vk.2
+8: RootCtr( 'zero' ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+3
+6
+8
+0
+4
+7
+1
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: SAT_W( pkM, cnt.1, pkN, kc.1 ) ▶₀ #t
+3: MC_RW( ~nxt, c, ~k1, m1 ) ▶₀ #r
+4: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+5: !Psk( p ) ▶₂ #r
+6: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+7: !KU( mac(kc, 'mc') ) @ #vk.2
+8: !KU( senc(encaps(k3.2, kpk(~cur)), kdf(<'p2', ~psk, ~k1.2>))) @ #vk.3
+9: MC_W( ~cur.1, c.1, ~cur, ~k1.2, m1.1 ) ▶₀ #vr.1
+10: RootCtr( s(c.1) ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+3
+6
+9
+10
+0
+4
+7
+8
+1
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: SAT_W( pkM, cnt.1, pkN, kc.1 ) ▶₀ #t
+3: MC_RW( ~nxt, c, ~k1, m1 ) ▶₀ #r
+4: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+5: !Psk( p ) ▶₂ #r
+6: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+7: !KU( mac(kc, 'mc') ) @ #vk.2
+8: MC_W( ~cur, c.1, ~nxt.1, ~k1.2, m1.1 ) ▶₀ #vr.1
+9: RootCtr( c.1 ) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+3
+6
+8
+9
+0
+4
+7
+1
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+2: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+3: MC_W( ~cur, c, ~nxt, ~k1,      <encaps(~k1, kpk(~skS)),        senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,            kdf(<~psk, ~k1>))      >) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+2: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+3: MC_W( ~cur, c, ~nxt, ~k1,      <encaps(~k1, kpk(~skS)),        senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,            kdf(<~psk, ~k1>))      >) ▶₀ #vr.2
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(~skS)) ) @ #vk.2
+1: !KU( senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>,          kdf(<~psk, k1>))) @ #vk.3
+2: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, k1>))>,           encaps(~k3, b)>)) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(k1, kpk(~skS)) ) @ #vk.2
+1: !KU( senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>,          kdf(<~psk, k1>))) @ #vk.3
+2: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>, kdf(<~psk, k1>))>,           encaps(~k3, n)>)) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: MC_RW( ~nxt, c, ~k1, m1 ) ▶₀ #r
+3: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+4: !Psk( p ) ▶₂ #r
+5: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+6: !KU( mac(kc, 'mc') ) @ #vk.2
+7: RootCtr( 'zero' ) ▶₀ #vr.2
+8: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+9: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r.1)>,          kdf(<~psk, k1.2>))) @ #vk.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+5
+7
+0
+3
+6
+8
+9
+1
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+2: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+3: RootCtr( 'zero' ) ▶₀ #vr.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: MC_RW( ~nxt, c, ~k1, m1 ) ▶₀ #r
+3: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+4: !Psk( p ) ▶₂ #r
+5: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+6: !KU( mac(kc, 'mc') ) @ #vk.2
+7: !KU( senc(encaps(k3.3, kpk(~cur)), kdf(<'p2', ~psk, ~k1.3>))) @ #vk.3
+8: MC_W( ~cur.1, c.1, ~cur, ~k1.3, m1.1 ) ▶₀ #vr.1
+9: RootCtr( s(c.1) ) ▶₀ #vr.2
+10: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.5
+11: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r.1)>,          kdf(<~psk, k1.2>))) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+5
+8
+9
+0
+3
+6
+7
+10
+11
+1
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+3: !Psk( p ) ▶₂ #r
+4: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+5: !KU( mac(kc, 'mc') ) @ #vk.2
+6: RootCtr( 'zero' ) ▶₀ #vr.2
+7: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+8: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r.1)>,          kdf(<~psk, k1.2>))) @ #vk.5
+9: MCState( ~nxt, s('zero') ) ▶₀ #vr.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+4
+6
+9
+0
+2
+5
+7
+8
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+2: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: MC_RW( ~nxt, c, ~k1, m1 ) ▶₀ #r
+3: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+4: !Psk( p ) ▶₂ #r
+5: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+6: !KU( mac(kc, 'mc') ) @ #vk.2
+7: MC_W( ~cur, c.1, ~nxt.1, ~k1.3, m1.1 ) ▶₀ #vr.1
+8: RootCtr( c.1 ) ▶₀ #vr.2
+9: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+10: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r.1)>,          kdf(<~psk, k1.2>))) @ #vk.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+5
+7
+8
+0
+3
+6
+9
+10
+1
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>,          kdf(<~psk, k1>))) @ #vk.3
+1: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>, kdf(<~psk, k1>))>,           encaps(~k3, n)>)) @ #vk.4
+2: !KU( kpk(~skS) ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.2, kpk(~nxt)), kdf(<'p2', p.1, ~k1.2>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk.1
+3: !Psk( p ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: RootCtr( 'zero' ) ▶₀ #vr.2
+6: !KU( encaps(k1.3, kpk(~skS)) ) @ #vk.4
+7: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.3>))) @ #vk.5
+8: MCState( ~nxt, s('zero') ) ▶₀ #vr.4
+9: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+10: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+8
+0
+2
+4
+6
+7
+9
+10
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>, kdf(<~psk, k1>))>,           encaps(~k3, n)>)) @ #vk.4
+1: !KU( kpk(~skS) ) @ #vk.7
+2: !KU( kdf(<~psk, k1>) ) @ #vk.9
+3: !KU( s('zero') ) @ #vk.10
+4: !KU( sign(<s('zero'), n>, ~r) ) @ #vk.13
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+6: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+7: MCState( ~nxt, s('zero') ) ▶₀ #vr.4
+8: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+9: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+7
+0
+2
+4
+5
+6
+8
+9
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+1: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+2: !KU( ~k1 ) @ #vk.5
+3: !KU( kpk(~skS) ) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+3
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+1: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kpk(~skS) ) @ #vk.9
+1: !KU( kdf(<~psk, k1>) ) @ #vk.11
+2: !KU( s('zero') ) @ #vk.12
+3: !KU( sign(<s('zero'), n>, ~r) ) @ #vk.15
+4: !KU( ~psk ) @ #vk.19
+5: !KU( ~k3 ) @ #vk.21
+6: !KU( encaps(~k3, n) ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+6
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+1: !KU( kdf(<~psk, ~k1>) ) @ #vk.6
+2: !KU( s('zero') ) @ #vk.7
+3: !KU( kpk(~nxt) ) @ #vk.9
+4: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+6: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+7: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+8: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+9: !KU( senc(encaps(k3.4, kpk(~nxt)), kdf(<'p2', ~psk, ~k1.4>))) @ #vk.9
+10: MC_W( ~cur.1, 'zero', ~nxt, ~k1.4, m1 ) ▶₀ #vr.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+10
+0
+2
+4
+5
+6
+7
+8
+9
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+6: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+7: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+8: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+9: MC_W( ~nxt, s('zero'), ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+0
+2
+4
+5
+6
+7
+8
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k3, kpk(~nxt)) ) @ #vk.5
+1: !KU( kdf(<'p2', ~psk, ~k1>) ) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<~psk, k1>) ) @ #vk.13
+1: !KU( s('zero') ) @ #vk.14
+2: !KU( sign(<s('zero'), n>, ~r) ) @ #vk.17
+3: !KU( ~psk ) @ #vk.20
+4: !KU( ~k3 ) @ #vk.21
+5: !KU( encaps(~k3, n) ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+5
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<~psk, k1>) ) @ #vk.13
+1: !KU( s('zero') ) @ #vk.14
+2: !KU( sign(<s('zero'), n>, ~r) ) @ #vk.17
+3: !KU( ~psk ) @ #vk.20
+4: !KU( ~k3 ) @ #vk.21
+5: !KU( encaps(~k3, n) ) @ #vk.22
+6: !KU( ~skS ) @ #vk.23
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+5
+3
+4
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+1: !KU( ~k1 ) @ #vk.5
+2: !KU( kpk(~skS) ) @ #vk.6
+3: !KU( kdf(<~psk, ~k1>) ) @ #vk.8
+4: !KU( s('zero') ) @ #vk.9
+5: !KU( kpk(~nxt) ) @ #vk.11
+6: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+3
+4
+5
+6
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>)) ) @ #vk.4
+1: !KU( ~k1 ) @ #vk.5
+2: !KU( kpk(~skS) ) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+3: !Psk( p ) ▶₂ #r
+4: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+5: !KU( mac(kc, 'mc') ) @ #vk.2
+6: !KU( senc(encaps(k3.3, kpk(~cur)), kdf(<'p2', ~psk, ~k1.3>))) @ #vk.3
+7: MC_W( ~cur.1, c, ~cur, ~k1.3, m1 ) ▶₀ #vr.1
+8: RootCtr( s(c) ) ▶₀ #vr.2
+9: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.5
+10: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r.1)>,          kdf(<~psk, k1.2>))) @ #vk.6
+11: MCState( ~nxt, s(s(c)) ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+4
+7
+8
+11
+0
+2
+5
+6
+9
+10
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( s('zero') ) @ #vk.16
+1: !KU( sign(<s('zero'), n>, ~r) ) @ #vk.19
+2: !KU( ~psk ) @ #vk.21
+3: !KU( ~k3 ) @ #vk.22
+4: !KU( encaps(~k3, n) ) @ #vk.23
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+4
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~k1 ) @ #vk.5
+1: !KU( kpk(~skS) ) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, ~k1>))>,           encaps(~k3, b)>)) @ #vk.4
+2: RootCtr( 'zero' ) ▶₀ #vr.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.2, kpk(~nxt)), kdf(<'p2', p.1, ~k1.2>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk.1
+3: !Psk( p ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: !KU( senc(encaps(k3.4, kpk(~cur)), kdf(<'p2', ~psk, ~k1.4>))) @ #vk.3
+6: MC_W( ~cur.1, c, ~cur, ~k1.4, m1 ) ▶₀ #vr.1
+7: RootCtr( s(c) ) ▶₀ #vr.2
+8: !KU( encaps(k1.3, kpk(~skS)) ) @ #vk.5
+9: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.3>))) @ #vk.6
+10: MCState( ~nxt, s(s(c)) ) ▶₀ #vr.5
+11: !KU( encaps(k1, kpk(~skS)) ) @ #vk.8
+12: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+7
+10
+0
+2
+4
+5
+8
+9
+11
+12
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, ~k1>))>,           encaps(~k3, b)>)) @ #vk.4
+2: !KU( senc(encaps(k3.1, kpk(~cur)), kdf(<'p2', ~psk, ~k1.1>))) @ #vk.6
+3: MC_W( ~cur.1, c, ~cur, ~k1.1, m1 ) ▶₀ #vr.4
+4: RootCtr( s(c) ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+4
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>,          kdf(<~psk, k1>))) @ #vk.3
+1: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, k1>))>,           encaps(~k3, b)>)) @ #vk.4
+2: !KU( kpk(~skS) ) @ #vk.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.3
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, ~k1>))>,           encaps(~k3, b)>)) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( sign(<s('zero'), n>, ~r) ) @ #vk.19
+1: !KU( ~psk ) @ #vk.21
+2: !KU( ~k3 ) @ #vk.22
+3: !KU( encaps(~k3, n) ) @ #vk.23
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+3
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p.1, ~k1.1>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: !KU( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ) @ #vk.1
+3: !Psk( p ) ▶₂ #r
+4: SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i
+5: !KU( mac(kc, 'mc') ) @ #vk.2
+6: MC_W( ~cur, c, ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.1
+7: RootCtr( c ) ▶₀ #vr.2
+8: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+9: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r.1)>,          kdf(<~psk, k1.2>))) @ #vk.5
+10: MCState( ~nxt, s(c) ) ▶₀ #vr.5
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+4
+6
+7
+10
+0
+2
+5
+8
+9
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.4
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, ~k1>))>,           encaps(~k3, b)>)) @ #vk.4
+1: !KU( kdf(<~psk, ~k1>) ) @ #vk.7
+2: !KU( s('zero') ) @ #vk.8
+3: !KU( sign(<s('zero'), b>, ~r) ) @ #vk.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~psk ) @ #vk.22
+1: !KU( ~k3 ) @ #vk.23
+2: !KU( encaps(~k3, n) ) @ #vk.24
+3: !KU( ~r ) @ #vk.26
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+0
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.2, kpk(~nxt)), kdf(<'p2', p.1, ~k1.2>)) ) @ #vk
+1: !Psk( p.1 ) ▶₂ #s
+2: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk.1
+3: !Psk( p ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: MC_W( ~cur, c, ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.1
+6: RootCtr( c ) ▶₀ #vr.2
+7: !KU( encaps(k1.3, kpk(~skS)) ) @ #vk.4
+8: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.3>))) @ #vk.5
+9: MCState( ~nxt, s(c) ) ▶₀ #vr.5
+10: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+11: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+6
+9
+0
+2
+4
+7
+8
+10
+11
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~psk ) @ #vk.10
+1: !KU( ~k1 ) @ #vk.12
+2: !KU( ~k3 ) @ #vk.14
+3: !KU( encaps(~k3, kpk(~nxt)) ) @ #vk.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: RootCtr( s(c) ) ▶₀ #vr.2
+6: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+7: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+8: MCState( ~nxt, s(s(c)) ) ▶₀ #vr.5
+9: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+10: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+11: !KU( senc(encaps(k3.4, kpk(~cur)), kdf(<'p2', ~psk, ~k1.5>))) @ #vk.9
+12: MC_W( ~cur.1, c, ~cur, ~k1.5, m1 ) ▶₀ #vr.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+8
+12
+0
+2
+4
+6
+7
+9
+10
+11
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: RootCtr( c ) ▶₀ #vr.2
+6: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+7: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+8: MCState( ~nxt, s(c) ) ▶₀ #vr.5
+9: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+10: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+11: MC_W( ~cur, c, ~nxt.1, ~k1.5, m1 ) ▶₀ #vr.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+8
+11
+0
+2
+4
+6
+7
+9
+10
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: RootCtr( 'zero' ) ▶₀ #vr.2
+6: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+7: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+8: MCState( ~nxt, s('zero') ) ▶₀ #vr.5
+9: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+10: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+8
+0
+2
+4
+6
+7
+9
+10
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~psk ) @ #vk.25
+1: !KU( ~k3 ) @ #vk.26
+2: !KU( ~r ) @ #vk.28
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~psk ) @ #vk.23
+1: !KU( ~k3 ) @ #vk.24
+2: !KU( ~r ) @ #vk.26
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+6: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+7: MCState( ~nxt, s('zero') ) ▶₀ #vr.5
+8: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+9: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+7
+0
+2
+4
+5
+6
+8
+9
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~psk ) @ #vk.12
+1: !KU( ~k1 ) @ #vk.14
+2: !KU( ~k3 ) @ #vk.15
+3: !KU( kpk(~nxt) ) @ #vk.16
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+3
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~psk ) @ #vk.13
+1: !KU( ~k1 ) @ #vk.16
+2: !KU( ~k3 ) @ #vk.17
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<~psk, ~k1>) ) @ #vk.8
+1: !KU( s('zero') ) @ #vk.9
+2: !KU( sign(<s('zero'), b>, ~r) ) @ #vk.12
+3: !KU( ~psk ) @ #vk.16
+4: !KU( ~k1 ) @ #vk.18
+5: !KU( ~k3 ) @ #vk.20
+6: !KU( encaps(~k3, b) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+6
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.4
+1: !KU( kpk(~skS) ) @ #vk.7
+2: RootCtr( 'zero' ) ▶₀ #vr.4
+3: !KU( ~k1 ) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+2
+0
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+6: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+7: MCState( ~nxt, s('zero') ) ▶₀ #vr.5
+8: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+9: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+10: MC_W( ~cur, 'zero', ~nxt.1, ~k1.5, m1 ) ▶₀ #vr.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+7
+10
+0
+2
+4
+5
+6
+8
+9
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, k1>))>,           encaps(~k3, b)>)) @ #vk.4
+1: !KU( kpk(~skS) ) @ #vk.7
+2: !KU( kdf(<~psk, k1>) ) @ #vk.9
+3: !KU( s('zero') ) @ #vk.10
+4: !KU( sign(<s('zero'), b>, ~r) ) @ #vk.13
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.4
+1: !KU( kpk(~skS) ) @ #vk.7
+2: !KU( ~k1 ) @ #vk.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kpk(~skS) ) @ #vk.9
+1: !KU( ~k1 ) @ #vk.7
+2: !KU( ~psk ) @ #vk.13
+3: !KU( ~k3 ) @ #vk.15
+4: !KU( encaps(~k3, kpk(~nxt)) ) @ #vk.16
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+4
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~k3 ) @ #vk.26
+1: !KU( ~r ) @ #vk.28
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', ~psk, ~k1.1>))) @ #vk
+1: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p, ~k1.3>)) ) @ #vk.1
+2: !Psk( p ) ▶₂ #r.1
+3: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+4: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+5: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+6: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+7: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+3
+4
+5
+6
+7
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', p, ~k1.1>)) ) @ #vk
+1: !Psk( p ) ▶₂ #s
+2: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p.1, ~k1.3>))) @ #vk.1
+3: !Psk( p.1 ) ▶₂ #r.1
+4: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+5: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+6: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+7: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+8: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+9: !KU( senc(encaps(k3.4, kpk(~nxt)), kdf(<'p2', ~psk, ~k1.4>))) @ #vk.9
+10: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.5, m1 ) ▶₀ #vr.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+10
+0
+2
+4
+5
+6
+7
+8
+9
+1
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.2, kpk(~nxt)), kdf(<'p2', p, ~k1.2>)) ) @ #vk.1
+1: !Psk( p ) ▶₂ #r.1
+2: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+3: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+5: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+6: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+3
+4
+5
+6
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kpk(~skS) ) @ #vk.9
+1: !KU( kdf(<~psk, k1>) ) @ #vk.11
+2: !KU( s('zero') ) @ #vk.12
+3: !KU( sign(<s('zero'), b>, ~r) ) @ #vk.15
+4: !KU( ~psk ) @ #vk.19
+5: !KU( ~k3 ) @ #vk.21
+6: !KU( encaps(~k3, b) ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+6
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(encaps(k3.3, kpk(~nxt)), kdf(<'p2', p, ~k1.3>)) ) @ #vk.1
+1: !Psk( p ) ▶₂ #r.1
+2: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+3: !KU( encaps(k1.2, kpk(~skS)) ) @ #vk.4
+4: !KU( senc(<s('zero'), pkN, sign(<s('zero'), pkN>, ~r)>,          kdf(<~psk, k1.2>))) @ #vk.5
+5: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+6: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+7: !KU( encaps(k3.1, kpk(~nxt)) ) @ #vk.9
+8: !KU( kdf(<'p2', ~psk, ~k1.1>) ) @ #vk.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+3
+4
+5
+6
+7
+8
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~r ) @ #vk.28
+1: !KU( kpk(sk) ) @ #vk.25
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+2: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+3: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+4: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+5: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+6: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+7: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( mac(kdf(<'confirm', ~psk, ~k1, ~k3,               <encaps(~k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, ~k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+2: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+3: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+4: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+5: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( p ) ▶₂ #r.1
+1: !KU( mac(kdf(<'confirm', ~psk, k1, ~k3,               <encaps(k1, kpk(~skS)),                senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                    kdf(<~psk, k1>))              >,               encaps(~k3, kpk(~nxt))>),         'mc')) @ #vk.2
+2: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+3: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+4: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+5: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+6: !KU( encaps(k3.2, kpk(~nxt)) ) @ #vk.9
+7: !KU( kdf(<'p2', p, ~k1.2>) ) @ #vk.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<~psk, k1>) ) @ #vk.13
+1: !KU( s('zero') ) @ #vk.14
+2: !KU( sign(<s('zero'), b>, ~r) ) @ #vk.17
+3: !KU( ~psk ) @ #vk.20
+4: !KU( ~k3 ) @ #vk.21
+5: !KU( encaps(~k3, b) ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+5
+3
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<~psk, k1>) ) @ #vk.13
+1: !KU( s('zero') ) @ #vk.14
+2: !KU( sign(<s('zero'), b>, ~r) ) @ #vk.17
+3: !KU( ~psk ) @ #vk.20
+4: !KU( ~k3 ) @ #vk.21
+5: !KU( encaps(~k3, b) ) @ #vk.22
+6: !KU( ~skS ) @ #vk.23
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+5
+3
+4
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( s('zero') ) @ #vk.16
+1: !KU( sign(<s('zero'), b>, ~r) ) @ #vk.19
+2: !KU( ~psk ) @ #vk.21
+3: !KU( ~k3 ) @ #vk.22
+4: !KU( encaps(~k3, b) ) @ #vk.23
+5: !KU( ~skS ) @ #vk.24
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+4
+2
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+3: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+5: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+6: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+7: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>))) @ #vk.12
+8: MC_W( ~cur.1, c, ~nxt, ~k1,      <encaps(~k1, kpk(~skS)),        senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,            kdf(<~psk, ~k1>))      >) ▶₀ #vr.7
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+3: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+5: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+6: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+7: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~r ) @ #vk.27
+1: !KU( ~skS ) @ #vk.29
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~r ) @ #vk.28
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+3: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+5: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+6: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+7: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>))) @ #vk.12
+8: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+3: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+5: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+6: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+7: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>))) @ #vk.12
+8: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( ~skS ) @ #vk.29
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+3: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+5: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+6: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+7: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>))) @ #vk.12
+8: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.5, m1 ) ▶₀ #vr.13
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+3: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+5: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+6: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+7: !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>))) @ #vk.12
+8: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.6, m1 ) ▶₀ #vr.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+8
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+2: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+3: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+4: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+5: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+6: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+2: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+3: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+4: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+5: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+6: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+7: !KU( ~k1.1 ) @ #vk.14
+8: !KU( kpk(~skS) ) @ #vk.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+8
+0
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+3: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+4: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+5: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+3: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+4: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+5: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+6: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.15
+7: !KU( s('zero') ) @ #vk.16
+8: !KU( kpk(~nxt) ) @ #vk.18
+9: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( kpk(~skS) ) @ #vk.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+1
+2
+3
+4
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.9
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+3: !KU( ~k1.1 ) @ #vk.11
+4: !KU( kpk(~skS) ) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.13
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+1
+2
+3
+4
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( kdf(<~psk, ~k1>) ) @ #vk.14
+4: !KU( s('zero') ) @ #vk.15
+5: !KU( kpk(~nxt) ) @ #vk.17
+6: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.18
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( kpk(~skS) ) @ #vk.15
+5: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.11
+6: !KU( ~k1 ) @ #vk.14
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+1
+2
+3
+4
+0
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( kpk(~skS) ) @ #vk.14
+4: !KU( ~k1 ) @ #vk.13
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+0
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( kpk(~skS) ) @ #vk.15
+5: !KU( kdf(<~psk, k1>) ) @ #vk.17
+6: !KU( s('zero') ) @ #vk.18
+7: !KU( kpk(~nxt) ) @ #vk.20
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+8
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( kpk(~skS) ) @ #vk.15
+5: !KU( ~k1 ) @ #vk.14
+6: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.13
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+1
+2
+3
+4
+0
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+2: !KU( kpk(~skS) ) @ #vk.14
+3: !KU( ~k1 ) @ #vk.13
+4: !KU( kdf(<~psk, ~k1>) ) @ #vk.16
+5: !KU( s(s('zero')) ) @ #vk.17
+6: !KU( kpk(~nxt) ) @ #vk.19
+7: !KU( sign(<s(s('zero')), kpk(~nxt)>, ~r) ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+5
+6
+7
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+4: !KU( kdf(<~psk, ~k1>) ) @ #vk.12
+5: !KU( s('zero') ) @ #vk.13
+6: !KU( kpk(~nxt) ) @ #vk.15
+7: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.16
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.15
+6: !KU( s('zero') ) @ #vk.16
+7: !KU( kpk(~nxt) ) @ #vk.18
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+9: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+1
+2
+3
+4
+5
+6
+7
+8
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.9
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+4: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.14
+5: !KU( s('zero') ) @ #vk.15
+6: !KU( kpk(~nxt) ) @ #vk.17
+7: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.18
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.15
+6: !KU( s('zero') ) @ #vk.16
+7: !KU( kpk(~nxt) ) @ #vk.18
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+9: !KU( kpk(~skS) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+3: !KU( kdf(<~psk, ~k1>) ) @ #vk.12
+4: !KU( s('zero') ) @ #vk.13
+5: !KU( kpk(~nxt) ) @ #vk.15
+6: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.16
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+3: !KU( kdf(<~psk, ~k1>) ) @ #vk.12
+4: !KU( s('zero') ) @ #vk.13
+5: !KU( kpk(~nxt) ) @ #vk.15
+6: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.16
+7: !KU( ~k1.1 ) @ #vk.17
+8: !KU( kpk(~skS) ) @ #vk.18
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+8
+0
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+2: !KU( kdf(<~psk, ~k1>) ) @ #vk.12
+3: !KU( s('zero') ) @ #vk.13
+4: !KU( kpk(~nxt) ) @ #vk.15
+5: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.17
+6: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.19
+7: !KU( s(s('zero')) ) @ #vk.20
+8: !KU( sign(<s(s('zero')), kpk(~nxt)>, ~r) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+8
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.15
+6: !KU( s('zero') ) @ #vk.16
+7: !KU( kpk(~nxt) ) @ #vk.18
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+9: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+1
+2
+3
+4
+5
+6
+7
+8
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.14
+4: !KU( s('zero') ) @ #vk.15
+5: !KU( kpk(~nxt) ) @ #vk.17
+6: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.18
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.14
+4: !KU( s('zero') ) @ #vk.15
+5: !KU( kpk(~nxt) ) @ #vk.17
+6: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.18
+7: !KU( kdf(<~psk, ~k1>) ) @ #vk.19
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.15
+6: !KU( s('zero') ) @ #vk.16
+7: !KU( kpk(~nxt) ) @ #vk.18
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+9: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.5, m1 ) ▶₀ #vr.14
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+1
+2
+3
+4
+5
+6
+7
+8
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.15
+5: !KU( s('zero') ) @ #vk.16
+6: !KU( kpk(~nxt) ) @ #vk.18
+7: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+8: !KU( kpk(~skS) ) @ #vk.21
+9: !KU( kdf(<~psk, k1>) ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.15
+5: !KU( s('zero') ) @ #vk.16
+6: !KU( kpk(~nxt) ) @ #vk.18
+7: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+8: !KU( kpk(~skS) ) @ #vk.21
+9: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.10
+10: !KU( ~k1 ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+9
+1
+2
+3
+4
+5
+6
+7
+8
+0
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.14
+4: !KU( s('zero') ) @ #vk.15
+5: !KU( kpk(~nxt) ) @ #vk.17
+6: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.18
+7: !KU( kpk(~skS) ) @ #vk.20
+8: !KU( ~k1 ) @ #vk.19
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+7
+0
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.15
+5: !KU( s('zero') ) @ #vk.16
+6: !KU( kpk(~nxt) ) @ #vk.18
+7: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+8: !KU( kpk(~skS) ) @ #vk.21
+9: !KU( ~k1 ) @ #vk.20
+10: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+10
+1
+2
+3
+4
+5
+6
+7
+8
+0
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+2: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.14
+3: !KU( s('zero') ) @ #vk.15
+4: !KU( kpk(~nxt) ) @ #vk.17
+5: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.19
+6: !KU( kpk(~skS) ) @ #vk.21
+7: !KU( ~k1 ) @ #vk.20
+8: !KU( kdf(<~psk, ~k1>) ) @ #vk.23
+9: !KU( s(s('zero')) ) @ #vk.24
+10: !KU( sign(<s(s('zero')), kpk(~nxt)>, ~r) ) @ #vk.25
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+6
+8
+9
+10
+0
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+3: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+4: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+5: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+6: !KU( ~k1.1 ) @ #vk.14
+7: !KU( kpk(~skS) ) @ #vk.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+7
+0
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(k1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+3: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+4: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+5: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+6: !KU( ~k1.1 ) @ #vk.14
+7: !KU( kpk(~skS) ) @ #vk.15
+8: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.17
+9: !KU( s('zero') ) @ #vk.18
+10: !KU( kpk(~nxt) ) @ #vk.20
+11: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+7
+8
+9
+10
+11
+0
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.9
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+4: !KU( ~k1.1 ) @ #vk.13
+5: !KU( kpk(~skS) ) @ #vk.14
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+5
+0
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( ~k1.1 ) @ #vk.14
+6: !KU( kpk(~skS) ) @ #vk.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+6
+0
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( ~k1.1 ) @ #vk.14
+6: !KU( kpk(~skS) ) @ #vk.15
+7: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+7
+1
+2
+3
+4
+6
+0
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( ~k1.1 ) @ #vk.14
+6: !KU( kpk(~skS) ) @ #vk.15
+7: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+7
+1
+2
+3
+4
+6
+0
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( ~k1.1 ) @ #vk.13
+4: !KU( kpk(~skS) ) @ #vk.14
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( ~k1.1 ) @ #vk.13
+4: !KU( kpk(~skS) ) @ #vk.14
+5: !KU( kdf(<~psk, ~k1>) ) @ #vk.16
+6: !KU( s('zero') ) @ #vk.17
+7: !KU( kpk(~nxt) ) @ #vk.19
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+5
+6
+7
+8
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+4: !KU( ~k1 ) @ #vk.11
+5: !KU( kpk(~skS) ) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+5
+0
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( ~k1.1 ) @ #vk.14
+5: !KU( kpk(~skS) ) @ #vk.15
+6: !KU( kdf(<~psk, k1>) ) @ #vk.18
+7: !KU( s('zero') ) @ #vk.19
+8: !KU( kpk(~nxt) ) @ #vk.21
+9: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+5
+6
+7
+8
+9
+0
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( ~k1.1 ) @ #vk.13
+4: !KU( kpk(~skS) ) @ #vk.14
+5: !KU( ~k1 ) @ #vk.15
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+0
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+2: !KU( ~k1.1 ) @ #vk.13
+3: !KU( kpk(~skS) ) @ #vk.14
+4: !KU( kdf(<~psk, ~k1>) ) @ #vk.16
+5: !KU( s(s('zero')) ) @ #vk.17
+6: !KU( kpk(~nxt) ) @ #vk.19
+7: !KU( sign(<s(s('zero')), kpk(~nxt)>, ~r) ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+3
+4
+5
+6
+7
+0
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( ~k1.1 ) @ #vk.14
+5: !KU( kpk(~skS) ) @ #vk.15
+6: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.10
+7: !KU( ~k1 ) @ #vk.16
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+6
+1
+2
+3
+5
+0
+4
+7
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( ~k1.1 ) @ #vk.14
+5: !KU( kpk(~skS) ) @ #vk.15
+6: !KU( ~k1 ) @ #vk.16
+7: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+7
+1
+2
+3
+5
+0
+4
+6
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+3: !KU( ~k1 ) @ #vk.11
+4: !KU( kpk(~skS) ) @ #vk.12
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.8
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+3: !KU( ~k1 ) @ #vk.11
+4: !KU( kpk(~skS) ) @ #vk.12
+5: !KU( ~k1.1 ) @ #vk.13
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+0
+3
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+2: !KU( ~k1.1 ) @ #vk.13
+3: !KU( kpk(~skS) ) @ #vk.14
+4: !KU( ~k1 ) @ #vk.15
+5: !KU( kdf(<~psk, ~k1>) ) @ #vk.17
+6: !KU( s(s('zero')) ) @ #vk.18
+7: !KU( kpk(~nxt) ) @ #vk.20
+8: !KU( sign(<s(s('zero')), kpk(~nxt)>, ~r) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+3
+5
+6
+7
+8
+0
+2
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( ~k1.1 ) @ #vk.14
+6: !KU( kpk(~skS) ) @ #vk.15
+7: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.17
+8: !KU( s('zero') ) @ #vk.18
+9: !KU( kpk(~nxt) ) @ #vk.20
+10: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+11: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+1
+2
+3
+4
+6
+7
+8
+9
+10
+0
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.9
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+4: !KU( ~k1.1 ) @ #vk.13
+5: !KU( kpk(~skS) ) @ #vk.14
+6: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.16
+7: !KU( s('zero') ) @ #vk.17
+8: !KU( kpk(~nxt) ) @ #vk.19
+9: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+5
+6
+7
+8
+9
+0
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( ~k1.1 ) @ #vk.14
+6: !KU( kpk(~skS) ) @ #vk.15
+7: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.17
+8: !KU( s('zero') ) @ #vk.18
+9: !KU( kpk(~nxt) ) @ #vk.20
+10: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+6
+7
+8
+9
+10
+0
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+3: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+4: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+5: !KU( ~k1.1 ) @ #vk.14
+6: !KU( kpk(~skS) ) @ #vk.15
+7: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.17
+8: !KU( s('zero') ) @ #vk.18
+9: !KU( kpk(~nxt) ) @ #vk.20
+10: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+11: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+1
+2
+3
+4
+6
+7
+8
+9
+10
+0
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( ~k1.1 ) @ #vk.13
+4: !KU( kpk(~skS) ) @ #vk.14
+5: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.16
+6: !KU( s('zero') ) @ #vk.17
+7: !KU( kpk(~nxt) ) @ #vk.19
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.20
+9: !KU( kdf(<~psk, ~k1>) ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+5
+6
+7
+8
+9
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( ~k1.1 ) @ #vk.13
+4: !KU( kpk(~skS) ) @ #vk.14
+5: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.16
+6: !KU( s('zero') ) @ #vk.17
+7: !KU( kpk(~nxt) ) @ #vk.19
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.20
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+5
+6
+7
+8
+0
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( ~k1.1 ) @ #vk.14
+5: !KU( kpk(~skS) ) @ #vk.15
+6: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.17
+7: !KU( s('zero') ) @ #vk.18
+8: !KU( kpk(~nxt) ) @ #vk.20
+9: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+10: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.3, m1 ) ▶₀ #vr.9
+11: !KU( ~k1 ) @ #vk.22
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+10
+1
+2
+3
+5
+6
+7
+8
+9
+0
+4
+11
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.10
+2: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+3: !KU( ~k1.1 ) @ #vk.13
+4: !KU( kpk(~skS) ) @ #vk.14
+5: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.16
+6: !KU( s('zero') ) @ #vk.17
+7: !KU( kpk(~nxt) ) @ #vk.19
+8: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.20
+9: !KU( ~k1 ) @ #vk.21
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+4
+5
+6
+7
+8
+0
+3
+9
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, k1, ~k3,           <encaps(k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( ~k1.1 ) @ #vk.14
+5: !KU( kpk(~skS) ) @ #vk.15
+6: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.17
+7: !KU( s('zero') ) @ #vk.18
+8: !KU( kpk(~nxt) ) @ #vk.20
+9: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+10: !KU( kdf(<~psk, k1>) ) @ #vk.23
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+5
+6
+7
+8
+9
+10
+0
+4
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.2, kpk(~skS)) ) @ #vk.10
+2: !KU( senc(<s(s('zero')), kpk(~nxt),            sign(<s(s('zero')), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.2>))) @ #vk.11
+3: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.12
+4: !KU( ~k1.1 ) @ #vk.14
+5: !KU( kpk(~skS) ) @ #vk.15
+6: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.17
+7: !KU( s('zero') ) @ #vk.18
+8: !KU( kpk(~nxt) ) @ #vk.20
+9: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+10: !KU( ~k1 ) @ #vk.22
+11: MC_W( ~cur.1, 'zero', ~nxt.1, ~k1.4, m1 ) ▶₀ #vr.11
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+11
+1
+2
+3
+5
+6
+7
+8
+9
+0
+4
+10
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.11
+2: !KU( ~k1.1 ) @ #vk.13
+3: !KU( kpk(~skS) ) @ #vk.14
+4: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.16
+5: !KU( s('zero') ) @ #vk.17
+6: !KU( kpk(~nxt) ) @ #vk.19
+7: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.21
+8: !KU( ~k1 ) @ #vk.22
+9: !KU( kdf(<~psk, ~k1>) ) @ #vk.24
+10: !KU( s(s('zero')) ) @ #vk.25
+11: !KU( sign(<s(s('zero')), kpk(~nxt)>, ~r) ) @ #vk.26
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+3
+4
+5
+6
+7
+9
+10
+11
+0
+2
+8
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+3: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+5: MC_W( ~cur.1, c, ~nxt, ~k1,      <encaps(~k1, kpk(~skS)),        senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,            kdf(<~psk, ~k1>))      >) ▶₀ #vr.6
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+5
+1
+2
+3
+4
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+2: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+3: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !Psk( ~psk ) ▶₂ #r.1
+1: !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+3: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+4: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+5: !KU( kdf(<'confirm', ~psk, ~k1, ~k3,           <encaps(~k1, kpk(~skS)),            senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,                kdf(<~psk, ~k1>))          >,           encaps(~k3, kpk(~nxt))>)) @ #vk.9
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+1
+2
+3
+4
+5
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+1: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+3: !KU( ~k1.1 ) @ #vk.9
+4: !KU( kpk(~skS) ) @ #vk.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+4
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1.1>))) @ #vk.5
+1: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+2: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7
+1: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+2: !KU( kdf(<~psk, ~k1.1>) ) @ #vk.10
+3: !KU( s('zero') ) @ #vk.11
+4: !KU( kpk(~nxt) ) @ #vk.13
+5: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.14
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+4
+5
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,          kdf(<~psk, ~k1>))) @ #vk.8
+1: !KU( ~k1 ) @ #vk.9
+2: !KU( kpk(~skS) ) @ #vk.10
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+2
+1
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+>>>>>>>>>>>>>>>>>>>>>>>> START INPUT
+0: !KU( kdf(<~psk, ~k1>) ) @ #vk.10
+1: !KU( s('zero') ) @ #vk.11
+2: !KU( kpk(~nxt) ) @ #vk.13
+3: !KU( sign(<s('zero'), kpk(~nxt)>, ~r) ) @ #vk.14
+
+>>>>>>>>>>>>>>>>>>>>>>>> START OUTPUT
+0
+1
+2
+3
+
+>>>>>>>>>>>>>>>>>>>>>>>> END Oracle call
+
+theory SignedRoot_Update
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: decaps/2, encaps/2, fst/1, h/1, kdf/1, kpk/1, mac/2, pair/2,
+           pk/1, s/1, sdec/2, senc/2, sign/2, snd/1, true/0, verify/3
+equations:
+    decaps(sk, encaps(k, kpk(sk))) = k,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(m, k), k) = m,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction LaunchOnce:
+  "∀ #i #j. ((Launch( ) @ #i) ∧ (Launch( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Launch( ) @ #i) ∧ (Launch( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) Launch:
+   [ Fr( ~r ), Fr( ~sk0 ), Fr( ~skS ), Fr( ~psk ) ]
+  --[ Launch( ), MCGen( kpk(~sk0) ) ]->
+   [
+   SatState( kpk(~sk0), 'zero' ), !RootPk( pk(~r) ), !RootSk( ~r ),
+   RootCtr( 'zero' ), !SatLtk( ~skS ), !SatPub( kpk(~skS) ),
+   MCState( ~sk0, 'zero' ), !MCCur( ~sk0 ), !MCKey( ~sk0 ), !Psk( ~psk ),
+   Out( kpk(~skS) ), Out( kpk(~sk0) ), Out( pk(~r) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Root_Sign:
+   [ RootCtr( c ), !RootSk( r ), Fr( ~nxt ) ]
+  --[ MCGen( kpk(~nxt) ), RootSign( ) ]->
+   [
+   RootCtr( s(c) ), !Cert( s(c), ~nxt, sign(<s(c), kpk(~nxt)>, r) ),
+   !MCKey( ~nxt )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Root:
+   [ !RootSk( r ) ] --[ RevealRoot( ) ]-> [ Out( r ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_MC_Key:
+   [ !MCKey( sk ) ] --[ RevealKey( kpk(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Psk:
+   [ !Psk( p ) ] --[ RevealPsk( ) ]-> [ Out( p ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Sat:
+   [ !SatLtk( sk ) ] --[ RevealSat( ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_1:
+   [
+   MCState( ~cur, c ), !Cert( s(c), ~nxt, sig ), !SatPub( pkS ), !Psk( p ),
+   Fr( ~k1 )
+   ]
+  -->
+   [
+   MC_W( ~cur, c, ~nxt, ~k1,
+         <encaps(~k1, pkS), senc(<s(c), kpk(~nxt), sig>, kdf(<p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), senc(<s(c), kpk(~nxt), sig>, kdf(<p, ~k1>))> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_2:
+   [
+   MC_W( ~cur, c, ~nxt, ~k1, m1 ),
+   In( senc(encaps(k3, kpk(~nxt)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ MCSwitch( kpk(~nxt) ) ]->
+   [
+   MCState( ~nxt, s(c) ), !MCCur( ~nxt ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpk(~nxt))>), 'mc') )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Timeout:
+   [ MC_W( ~cur, c, ~nxt, ~k1, m1 ) ]
+  --[ MCTimeout( ) ]->
+   [ MCState( ~cur, c ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_1:
+   [
+   MCState( ~cur, c ), !Cert( c, ~cur, sig ), !SatPub( pkS ), !Psk( p ),
+   Fr( ~k1 )
+   ]
+  --[ Resend( ) ]->
+   [
+   MC_RW( ~cur, c, ~k1,
+          <encaps(~k1, pkS), senc(<c, kpk(~cur), sig>, kdf(<p, ~k1>))>
+   ),
+   Out( <encaps(~k1, pkS), senc(<c, kpk(~cur), sig>, kdf(<p, ~k1>))> )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_2:
+   [
+   MC_RW( ~cur, c, ~k1, m1 ),
+   In( senc(encaps(k3, kpk(~cur)), kdf(<'p2', p, ~k1>)) ), !Psk( p )
+   ]
+  --[ Recovered( kpk(~cur) ) ]->
+   [
+   MCState( ~cur, c ),
+   Out( mac(kdf(<'confirm', p, ~k1, k3, m1, encaps(k3, kpk(~cur))>), 'mc') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) MC_Resend_Timeout:
+   [ MC_RW( ~cur, c, ~k1, m1 ) ] --[ MCTimeout( ) ]-> [ MCState( ~cur, c ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_1:
+   [
+   SatState( pkM, cnt ),
+   In( <encaps(k1, kpk(skS)), senc(<s(cnt), pkN, sig>, kdf(<p, k1>))> ),
+   !RootPk( rootpk ), !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+   ]
+  --[ SatAccept( pkN ), Eq( verify(sig, <s(cnt), pkN>, rootpk), true ) ]->
+   [
+   SAT_W( pkM, cnt, pkN,
+          kdf(<'confirm', p, k1, ~k3, 
+               <encaps(k1, kpk(skS)), senc(<s(cnt), pkN, sig>, kdf(<p, k1>))>, 
+               encaps(~k3, pkN)>)
+   ),
+   Out( senc(encaps(~k3, pkN), kdf(<'p2', p, k1>)) )
+   ]
+
+  /*
+  rule (modulo AC) SAT_1:
+     [
+     SatState( pkM, cnt ),
+     In( <encaps(k1, kpk(skS)), senc(<s(cnt), pkN, sig>, kdf(<p, k1>))> ),
+     !RootPk( rootpk ), !SatLtk( skS ), !Psk( p ), Fr( ~k3 )
+     ]
+    --[ SatAccept( pkN ), Eq( z, true ) ]->
+     [
+     SAT_W( pkM, cnt, pkN,
+            kdf(<'confirm', p, k1, ~k3, 
+                 <encaps(k1, kpk(skS)), senc(<s(cnt), pkN, sig>, kdf(<p, k1>))>, 
+                 encaps(~k3, pkN)>)
+     ),
+     Out( senc(encaps(~k3, pkN), kdf(<'p2', p, k1>)) )
+     ]
+    variants (modulo AC)
+    1. cnt   = cnt.20
+       pkN   = pkN.24
+       rootpk
+             = rootpk.25
+       sig   = sig.26
+       z     = verify(sig.26, <s(cnt.20), pkN.24>, rootpk.25)
+    
+    2. cnt   = cnt.30
+       pkN   = pkN.34
+       rootpk
+             = pk(x.57)
+       sig   = sign(<s(cnt.30), pkN.34>, x.57)
+       z     = true
+  */
+
+rule (modulo E) SAT_2:
+   [ SAT_W( pkM, cnt, pkN, kc ), In( mac(kc, 'mc') ) ]
+  --[ SatInstall( pkM, pkN ) ]->
+   [ SatState( pkN, s(cnt) ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) SAT_Timeout:
+   [ SAT_W( pkM, cnt, pkN, kc ) ]
+  --[ SatTimeout( ) ]->
+   [ SatState( pkM, cnt ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+lemma accept_signed [reuse]:
+  all-traces
+  "∀ key #i.
+    (SatAccept( key ) @ #i) ⇒
+    ((∃ #j. MCGen( key ) @ #j) ∨ (∃ #r. (RevealRoot( ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ key #i.
+  (SatAccept( key ) @ #i)
+ ∧
+  (∀ #j. (MCGen( key ) @ #j) ⇒ ⊥) ∧
+  (∀ #r. (RevealRoot( ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( SatState( pkM, cnt ) ▶₀ #i )
+  case Launch
+  solve( !RootPk( pk(x) ) ▶₂ #i )
+    case Launch
+    solve( !SatLtk( skS ) ▶₃ #i )
+      case Launch
+      solve( !Psk( p ) ▶₄ #i )
+        case Launch
+        solve( !KU( encaps(k1, kpk(~skS)) ) @ #vk.1 )
+          case MC_1_case_1
+          solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.4 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.10 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.11 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.12 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.12 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.14 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_2
+          solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.5 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.11 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.12 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.13 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.13 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.15 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_3
+          solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.4 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.10 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.11 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.12 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.12 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.14 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_4
+          solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.5 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.11 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.12 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.13 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.13 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.15 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_5
+          solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.4 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.10 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.11 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.12 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.12 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.14 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_Resend_1
+          solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_Resend_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.4 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.10 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.11 )
+                  case MC_Resend_1
+                  solve( !KU( ~skS ) @ #vk.12 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.12 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.14 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case SAT_1_case_1
+          by contradiction /* cyclic */
+        next
+          case SAT_1_case_2
+          solve( !KU( ~psk ) @ #vk.11 )
+            case Reveal_Psk
+            solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                             kdf(<~psk, ~k3>))
+                   ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k3>) ) @ #vk.14 )
+                case c_kdf
+                solve( !KU( ~k3 ) @ #vk.20 )
+                  case SAT_1
+                  solve( !KU( ~skS ) @ #vk.21 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.21 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.23 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case SAT_1_case_3
+          solve( !KU( ~psk ) @ #vk.10 )
+            case Reveal_Psk
+            solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                             kdf(<~psk, ~k3>))
+                   ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k3>) ) @ #vk.13 )
+                case c_kdf
+                solve( !KU( ~k3 ) @ #vk.19 )
+                  case SAT_1
+                  solve( !KU( ~skS ) @ #vk.20 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.20 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.22 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_encaps
+          solve( !KU( senc(<s('zero'), key, sign(<s('zero'), key>, ~r)>,
+                           kdf(<~psk, k1>))
+                 ) @ #vk.2 )
+            case MC_1_case_1
+            by contradiction /* from formulas */
+          next
+            case MC_1_case_2
+            by contradiction /* from formulas */
+          next
+            case MC_Resend_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, k1>) ) @ #vk.6 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.12 )
+                case Reveal_Psk
+                solve( !KU( sign(<s('zero'), key>, ~r) ) @ #vk.12 )
+                  case MC_1_case_1
+                  by contradiction /* from formulas */
+                next
+                  case MC_1_case_2
+                  by contradiction /* from formulas */
+                next
+                  case MC_Resend_1
+                  by contradiction /* from formulas */
+                next
+                  case c_sign
+                  solve( !KU( ~r ) @ #vk.14 )
+                    case Reveal_Root
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case SAT_2
+  solve( !RootPk( pk(x) ) ▶₂ #i )
+    case Launch
+    solve( !SatLtk( skS ) ▶₃ #i )
+      case Launch
+      solve( !Psk( p ) ▶₄ #i )
+        case Launch
+        solve( !KU( encaps(k1, kpk(~skS)) ) @ #vk.1 )
+          case MC_1_case_1
+          solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.5 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.11 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.12 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.13 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.13 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.15 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_2
+          solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.6 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.12 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.13 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.14 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.14 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.16 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_3
+          solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.5 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.11 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.12 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.13 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.13 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.15 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_4
+          solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.6 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.12 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.13 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.14 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.14 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.16 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_5
+          solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.5 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.11 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.12 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.13 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.13 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.15 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_Resend_1
+          solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_Resend_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.5 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.11 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.12 )
+                  case MC_Resend_1
+                  solve( !KU( ~skS ) @ #vk.13 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.13 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.15 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case SAT_1_case_1
+          solve( !KU( ~psk ) @ #vk.11 )
+            case Reveal_Psk
+            solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                             kdf(<~psk, ~k3>))
+                   ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k3>) ) @ #vk.14 )
+                case c_kdf
+                solve( !KU( ~k3 ) @ #vk.20 )
+                  case SAT_1
+                  solve( !KU( ~skS ) @ #vk.21 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.21 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.23 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case SAT_1_case_2
+          solve( !KU( ~psk ) @ #vk.12 )
+            case Reveal_Psk
+            solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                             kdf(<~psk, ~k3>))
+                   ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k3>) ) @ #vk.15 )
+                case c_kdf
+                solve( !KU( ~k3 ) @ #vk.21 )
+                  case SAT_1
+                  solve( !KU( ~skS ) @ #vk.22 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.22 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.24 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case SAT_1_case_3
+          solve( !KU( ~psk ) @ #vk.11 )
+            case Reveal_Psk
+            solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                             kdf(<~psk, ~k3>))
+                   ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k3>) ) @ #vk.14 )
+                case c_kdf
+                solve( !KU( ~k3 ) @ #vk.20 )
+                  case SAT_1
+                  solve( !KU( ~skS ) @ #vk.21 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.21 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.23 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_encaps
+          solve( !KU( senc(<s(s(cnt)), key, sign(<s(s(cnt)), key>, ~r)>,
+                           kdf(<~psk, k1>))
+                 ) @ #vk.2 )
+            case MC_1_case_1
+            by contradiction /* from formulas */
+          next
+            case MC_1_case_2
+            by contradiction /* from formulas */
+          next
+            case MC_1_case_3
+            by contradiction /* from formulas */
+          next
+            case MC_1_case_4
+            by contradiction /* from formulas */
+          next
+            case MC_Resend_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, k1>) ) @ #vk.7 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.13 )
+                case Reveal_Psk
+                solve( !KU( sign(<s(s(cnt)), key>, ~r) ) @ #vk.13 )
+                  case MC_1_case_1
+                  by contradiction /* from formulas */
+                next
+                  case MC_1_case_2
+                  by contradiction /* from formulas */
+                next
+                  case MC_1_case_3
+                  by contradiction /* from formulas */
+                next
+                  case MC_1_case_4
+                  by contradiction /* from formulas */
+                next
+                  case MC_Resend_1
+                  by contradiction /* from formulas */
+                next
+                  case c_sign
+                  solve( !KU( ~r ) @ #vk.15 )
+                    case Reveal_Root
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+next
+  case SAT_Timeout
+  solve( !RootPk( pk(x) ) ▶₂ #i )
+    case Launch
+    solve( !SatLtk( skS ) ▶₃ #i )
+      case Launch
+      solve( !Psk( p ) ▶₄ #i )
+        case Launch
+        solve( !KU( encaps(k1, kpk(~skS)) ) @ #vk.1 )
+          case MC_1_case_1
+          solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.4 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.10 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.11 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.12 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.12 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.14 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_2
+          solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.5 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.11 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.12 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.13 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.13 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.15 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_3
+          solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.4 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.10 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.11 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.12 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.12 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.14 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_4
+          solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.5 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.11 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.12 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.13 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.13 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.15 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_1_case_5
+          solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.4 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.10 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.11 )
+                  case MC_1
+                  solve( !KU( ~skS ) @ #vk.12 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.12 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.14 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case MC_Resend_1
+          solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.2 )
+            case MC_Resend_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, ~k1>) ) @ #vk.4 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.10 )
+                case Reveal_Psk
+                solve( !KU( ~k1 ) @ #vk.11 )
+                  case MC_Resend_1
+                  solve( !KU( ~skS ) @ #vk.12 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.12 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.14 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case SAT_1_case_1
+          solve( !KU( ~psk ) @ #vk.10 )
+            case Reveal_Psk
+            solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                             kdf(<~psk, ~k3>))
+                   ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k3>) ) @ #vk.13 )
+                case c_kdf
+                solve( !KU( ~k3 ) @ #vk.19 )
+                  case SAT_1
+                  solve( !KU( ~skS ) @ #vk.20 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.20 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.22 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case SAT_1_case_2
+          solve( !KU( ~psk ) @ #vk.11 )
+            case Reveal_Psk
+            solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                             kdf(<~psk, ~k3>))
+                   ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k3>) ) @ #vk.14 )
+                case c_kdf
+                solve( !KU( ~k3 ) @ #vk.20 )
+                  case SAT_1
+                  solve( !KU( ~skS ) @ #vk.21 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.21 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.23 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case SAT_1_case_3
+          solve( !KU( ~psk ) @ #vk.10 )
+            case Reveal_Psk
+            solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>,
+                             kdf(<~psk, ~k3>))
+                   ) @ #vk.4 )
+              case c_senc
+              solve( !KU( kdf(<~psk, ~k3>) ) @ #vk.13 )
+                case c_kdf
+                solve( !KU( ~k3 ) @ #vk.19 )
+                  case SAT_1
+                  solve( !KU( ~skS ) @ #vk.20 )
+                    case Reveal_Sat
+                    solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.20 )
+                      case MC_1_case_1
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_2
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_3
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_4
+                      by contradiction /* from formulas */
+                    next
+                      case MC_1_case_5
+                      by contradiction /* from formulas */
+                    next
+                      case MC_Resend_1
+                      by contradiction /* from formulas */
+                    next
+                      case c_sign
+                      solve( !KU( ~r ) @ #vk.22 )
+                        case Reveal_Root
+                        by contradiction /* from formulas */
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        next
+          case c_encaps
+          solve( !KU( senc(<s(cnt), key, sign(<s(cnt), key>, ~r)>, kdf(<~psk, k1>))
+                 ) @ #vk.2 )
+            case MC_1_case_1
+            by contradiction /* from formulas */
+          next
+            case MC_1_case_2
+            by contradiction /* from formulas */
+          next
+            case MC_1_case_3
+            by contradiction /* from formulas */
+          next
+            case MC_1_case_4
+            by contradiction /* from formulas */
+          next
+            case MC_1_case_5
+            by contradiction /* from formulas */
+          next
+            case MC_Resend_1
+            by contradiction /* from formulas */
+          next
+            case c_senc
+            solve( !KU( kdf(<~psk, k1>) ) @ #vk.6 )
+              case c_kdf
+              solve( !KU( ~psk ) @ #vk.12 )
+                case Reveal_Psk
+                solve( !KU( sign(<s(cnt), key>, ~r) ) @ #vk.12 )
+                  case MC_1_case_1
+                  by contradiction /* from formulas */
+                next
+                  case MC_1_case_2
+                  by contradiction /* from formulas */
+                next
+                  case MC_1_case_3
+                  by contradiction /* from formulas */
+                next
+                  case MC_1_case_4
+                  by contradiction /* from formulas */
+                next
+                  case MC_1_case_5
+                  by contradiction /* from formulas */
+                next
+                  case MC_Resend_1
+                  by contradiction /* from formulas */
+                next
+                  case c_sign
+                  solve( !KU( ~r ) @ #vk.14 )
+                    case Reveal_Root
+                    by contradiction /* from formulas */
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma no_hijack_signed:
+  all-traces
+  "∀ o n #i.
+    (SatInstall( o, n ) @ #i) ⇒
+    ((∃ #j. MCGen( n ) @ #j) ∨ (∃ #r. (RevealRoot( ) @ #r) ∧ (#r < #i)))"
+/*
+guarded formula characterizing all counter-examples:
+"∃ o n #i.
+  (SatInstall( o, n ) @ #i)
+ ∧
+  (∀ #j. (MCGen( n ) @ #j) ⇒ ⊥) ∧
+  (∀ #r. (RevealRoot( ) @ #r) ⇒ ¬(#r < #i))"
+*/
+simplify
+solve( SAT_W( o, cnt, n, kc ) ▶₀ #i )
+  case SAT_1_case_1
+  solve( (∃ #j. (MCGen( n ) @ #j))  ∥
+         (∃ #r. (RevealRoot( ) @ #r) ∧ #r < #vr) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+next
+  case SAT_1_case_2
+  solve( (∃ #j. (MCGen( n ) @ #j))  ∥
+         (∃ #r. (RevealRoot( ) @ #r) ∧ #r < #vr) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+next
+  case SAT_1_case_3
+  solve( (∃ #j. (MCGen( n ) @ #j))  ∥
+         (∃ #r. (RevealRoot( ) @ #r) ∧ #r < #vr) )
+    case case_1
+    by contradiction /* from formulas */
+  next
+    case case_2
+    by contradiction /* from formulas */
+  qed
+qed
+
+lemma root_theft_hijacks [hide_lemma=accept_signed,
+                          heuristic=o "oracle_signed.py"]:
+  exists-trace
+  "∃ o n #i.
+    ((((((SatInstall( o, n ) @ #i) ∧ (¬(∃ #j. MCGen( n ) @ #j))) ∧
+        (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ (#i2 = #i))) ∧
+       (¬(∃ #t. SatTimeout( ) @ #t))) ∧
+      (¬(∃ #g. RootSign( ) @ #g))) ∧
+     (¬(∃ x #q. RevealKey( x ) @ #q))) ∧
+    (¬(∃ #q. RevealSat( ) @ #q))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ o n #i.
+  (SatInstall( o, n ) @ #i)
+ ∧
+  (∀ #j. (MCGen( n ) @ #j) ⇒ ⊥) ∧
+  (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ #i2 = #i) ∧
+  (∀ #t. (SatTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #g. (RootSign( ) @ #g) ⇒ ⊥) ∧
+  (∀ x #q. (RevealKey( x ) @ #q) ⇒ ⊥) ∧
+  (∀ #q. (RevealSat( ) @ #q) ⇒ ⊥)"
+*/
+simplify
+solve( SAT_W( o, cnt, n, kc ) ▶₀ #i )
+  case SAT_1_case_1
+  solve( !KU( mac(kdf(<'confirm', ~psk, k1, ~k3, 
+                       <encaps(k1, kpk(~skS)), 
+                        senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>, kdf(<~psk, k1>))>, 
+                       encaps(~k3, n)>),
+                  'mc')
+         ) @ #vk )
+    case c_mac
+    solve( !KU( encaps(k1, kpk(~skS)) ) @ #vk.2 )
+      case c_encaps
+      solve( !KU( senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>,
+                       kdf(<~psk, k1>))
+             ) @ #vk.3 )
+        case c_senc
+        solve( !KU( kdf(<'confirm', ~psk, k1, ~k3, 
+                         <encaps(k1, kpk(~skS)), 
+                          senc(<s('zero'), n, sign(<s('zero'), n>, ~r)>, kdf(<~psk, k1>))>, 
+                         encaps(~k3, n)>)
+               ) @ #vk.4 )
+          case c_kdf
+          solve( !KU( kpk(~skS) ) @ #vk.9 )
+            case Launch
+            solve( !KU( kdf(<~psk, k1>) ) @ #vk.13 )
+              case c_kdf
+              solve( !KU( s('zero') ) @ #vk.16 )
+                case c_s
+                solve( !KU( sign(<s('zero'), n>, ~r) ) @ #vk.19 )
+                  case c_sign
+                  solve( !KU( encaps(~k3, n) ) @ #vk.24 )
+                    case SAT_1
+                    solve( !KU( ~psk ) @ #vk.25 )
+                      case Reveal_Psk
+                      solve( !KU( ~k3 ) @ #vk.26 )
+                        case SAT_1
+                        solve( !KU( kpk(sk) ) @ #vk.25 )
+                          case c_kpk
+                          solve( !KU( ~r ) @ #vk.28 )
+                            case Reveal_Root
+                            SOLVED // trace found
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma executable_one_update [hide_lemma=accept_signed,
+                             heuristic=o "oracle_signed.py"]:
+  exists-trace
+  "∃ a b #i.
+    (((((((((SatInstall( a, b ) @ #i) ∧
+            (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ (#i2 = #i))) ∧
+           (¬(∃ #t. SatTimeout( ) @ #t))) ∧
+          (¬(∃ #t. MCTimeout( ) @ #t))) ∧
+         (¬(∃ #q. Resend( ) @ #q))) ∧
+        (¬(∃ #q. RevealRoot( ) @ #q))) ∧
+       (¬(∃ x #q. RevealKey( x ) @ #q))) ∧
+      (¬(∃ #q. RevealPsk( ) @ #q))) ∧
+     (¬(∃ #q. RevealSat( ) @ #q))) ∧
+    (∀ #g1 #g2. ((RootSign( ) @ #g1) ∧ (RootSign( ) @ #g2)) ⇒ (#g1 = #g2))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ a b #i.
+  (SatInstall( a, b ) @ #i)
+ ∧
+  (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ #i2 = #i) ∧
+  (∀ #t. (SatTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #t. (MCTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #q. (Resend( ) @ #q) ⇒ ⊥) ∧
+  (∀ #q. (RevealRoot( ) @ #q) ⇒ ⊥) ∧
+  (∀ x #q. (RevealKey( x ) @ #q) ⇒ ⊥) ∧
+  (∀ #q. (RevealPsk( ) @ #q) ⇒ ⊥) ∧
+  (∀ #q. (RevealSat( ) @ #q) ⇒ ⊥) ∧
+  (∀ #g1 #g2. (RootSign( ) @ #g1) ∧ (RootSign( ) @ #g2) ⇒ #g1 = #g2)"
+*/
+simplify
+solve( SAT_W( a, cnt, b, kc ) ▶₀ #i )
+  case SAT_1_case_1
+  solve( !KU( mac(kdf(<'confirm', ~psk, k1, ~k3, 
+                       <encaps(k1, kpk(~skS)), 
+                        senc(<s('zero'), b, sign(<s('zero'), b>, ~r)>, kdf(<~psk, k1>))>, 
+                       encaps(~k3, b)>),
+                  'mc')
+         ) @ #vk )
+    case MC_2
+    solve( MC_W( ~cur, c, ~nxt, ~k1,
+                 <encaps(~k1, kpk(~skS)), 
+                  senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,
+                       kdf(<~psk, ~k1>))
+                 >
+           ) ▶₀ #vr.2 )
+      case MC_1_case_1
+      solve( RootCtr( 'zero' ) ▶₀ #vr.4 )
+        case Launch
+        solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.2 )
+          case MC_1
+          solve( !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)
+                           >,
+                           kdf(<~psk, ~k1>))
+                 ) @ #vk.3 )
+            case MC_1
+            solve( !KU( senc(encaps(~k3, kpk(~nxt)), kdf(<'p2', ~psk, ~k1>))
+                   ) @ #vk.4 )
+              case SAT_1
+              SOLVED // trace found
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+lemma desync_recovery_possible [hide_lemma=accept_signed,
+                                heuristic=o "oracle_signed.py"]:
+  exists-trace
+  "∃ pk o #s #t #r #i.
+    (((((((((((((MCSwitch( pk ) @ #s) ∧ (SatTimeout( ) @ #t)) ∧
+               (Recovered( pk ) @ #r)) ∧
+              (SatInstall( o, pk ) @ #i)) ∧
+             (#s < #t)) ∧
+            (#t < #i)) ∧
+           (∀ #t2. (SatTimeout( ) @ #t2) ⇒ (#t2 = #t))) ∧
+          (∀ #r1 #r2. ((Resend( ) @ #r1) ∧ (Resend( ) @ #r2)) ⇒ (#r1 = #r2))) ∧
+         (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ (#i2 = #i))) ∧
+        (¬(∃ #q. RevealRoot( ) @ #q))) ∧
+       (¬(∃ x #q. RevealKey( x ) @ #q))) ∧
+      (¬(∃ #q. RevealPsk( ) @ #q))) ∧
+     (¬(∃ #q. RevealSat( ) @ #q))) ∧
+    (∀ #g1 #g2. ((RootSign( ) @ #g1) ∧ (RootSign( ) @ #g2)) ⇒ (#g1 = #g2))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ pk o #s #t #r #i.
+  (MCSwitch( pk ) @ #s) ∧
+  (SatTimeout( ) @ #t) ∧
+  (Recovered( pk ) @ #r) ∧
+  (SatInstall( o, pk ) @ #i)
+ ∧
+  (#s < #t) ∧
+  (#t < #i) ∧
+  (∀ #t2. (SatTimeout( ) @ #t2) ⇒ #t2 = #t) ∧
+  (∀ #r1 #r2. (Resend( ) @ #r1) ∧ (Resend( ) @ #r2) ⇒ #r1 = #r2) ∧
+  (∀ x y #i2. (SatInstall( x, y ) @ #i2) ⇒ #i2 = #i) ∧
+  (∀ #q. (RevealRoot( ) @ #q) ⇒ ⊥) ∧
+  (∀ x #q. (RevealKey( x ) @ #q) ⇒ ⊥) ∧
+  (∀ #q. (RevealPsk( ) @ #q) ⇒ ⊥) ∧
+  (∀ #q. (RevealSat( ) @ #q) ⇒ ⊥) ∧
+  (∀ #g1 #g2. (RootSign( ) @ #g1) ∧ (RootSign( ) @ #g2) ⇒ #g1 = #g2)"
+*/
+simplify
+solve( MC_W( ~cur, c, ~nxt, ~k1, m1 ) ▶₀ #s )
+  case MC_1_case_1
+  solve( SAT_W( pkM, cnt.1, pkN, kc.1 ) ▶₀ #t )
+    case SAT_1_case_1
+    solve( MC_RW( ~nxt, c, ~k1, m1 ) ▶₀ #r )
+      case MC_Resend_1
+      solve( SAT_W( o, cnt, kpk(~nxt), kc ) ▶₀ #i )
+        case SAT_1
+        solve( RootCtr( 'zero' ) ▶₀ #vr.2 )
+          case Launch
+          solve( MCState( ~nxt, s('zero') ) ▶₀ #vr.4 )
+            case MC_2
+            solve( MC_W( ~cur.1, 'zero', ~nxt, ~k1.4, m1 ) ▶₀ #vr.6 )
+              case MC_1_case_1
+              solve( !KU( senc(encaps(k3.1, kpk(~nxt)), kdf(<'p2', ~psk, ~k1.1>))
+                     ) @ #vk )
+                case SAT_1_case_1
+                solve( !KU( senc(encaps(k3.2, kpk(~nxt)), kdf(<'p2', p, ~k1.2>))
+                       ) @ #vk.1 )
+                  case SAT_1_case_2
+                  solve( !KU( mac(kdf(<'confirm', ~psk, ~k1, ~k3, 
+                                       <encaps(~k1, kpk(~skS)), 
+                                        senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)>,
+                                             kdf(<~psk, ~k1>))
+                                       >, 
+                                       encaps(~k3, kpk(~nxt))>),
+                                  'mc')
+                         ) @ #vk.2 )
+                    case MC_Resend_2
+                    solve( !KU( encaps(~k1.1, kpk(~skS)) ) @ #vk.4 )
+                      case MC_1
+                      solve( !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)
+                                       >,
+                                       kdf(<~psk, ~k1.1>))
+                             ) @ #vk.5 )
+                        case MC_1
+                        solve( !KU( encaps(~k1, kpk(~skS)) ) @ #vk.7 )
+                          case MC_Resend_1
+                          solve( !KU( senc(<s('zero'), kpk(~nxt), sign(<s('zero'), kpk(~nxt)>, ~r)
+                                           >,
+                                           kdf(<~psk, ~k1>))
+                                 ) @ #vk.8 )
+                            case MC_Resend_1
+                            SOLVED // trace found
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: signed_root.spthy
+
+  processing time: 11.47s
+  
+  accept_signed (all-traces): verified (406 steps)
+  no_hijack_signed (all-traces): verified (11 steps)
+  root_theft_hijacks (exists-trace): verified (16 steps)
+  executable_one_update (exists-trace): verified (9 steps)
+  desync_recovery_possible (exists-trace): verified (16 steps)
+
+==============================================================================

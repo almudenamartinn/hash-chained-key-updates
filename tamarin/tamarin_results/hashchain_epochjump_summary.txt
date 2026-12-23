@@ -1,0 +1,15 @@
+summary of summaries:
+
+analyzed: hashchain_epochjump.spthy
+
+  processing time: 28.05s
+  
+  commit_open (all-traces): verified (18 steps)
+  sat_state_honest (all-traces): verified (52 steps)
+  accept_honest (all-traces): verified (36 steps)
+  jump_checks_honest (all-traces): verified (26 steps)
+  commitments_honest (all-traces): verified (4 steps)
+  no_hijack_epochjump (all-traces): verified (15 steps)
+  executable_jump (exists-trace): verified (16 steps)
+
+==============================================================================

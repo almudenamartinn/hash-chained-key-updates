@@ -1,0 +1,28 @@
+Satellite processing per case. Cortex-M4 at 168 MHz: ML-KEM/X25519 from pq_satlink (wolfSSL), HQC-192 from pqm4 (lower bound). A3200: Dhrystone scaling x2.38 / x4.42 / x17.68.
+case                                                    operations on the satellite                             M4 ms  64MHz s  32MHz s   8MHz s
+Triple-KEM handshake, no update                         3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+routine update (hash chain)                             3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+update skipping 1 key                                   3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+update skipping 4 keys                                  3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+update skipping 16 keys                                 3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+update, HQC alternative committed                       3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+update that switches the ground key to HQC              3x dh, 2x dh_keygen, 1x hqc_encaps, 1x kem_decaps, 1x kem_encaps     1985     4.72     8.77    35.09
+handshake, ground key on HQC                            3x dh, 2x dh_keygen, 1x hqc_encaps, 1x kem_decaps, 1x kem_encaps     1985     4.72     8.77    35.09
+handshake, all three keys on HQC                        3x dh, 2x dh_keygen, 1x hqc_decaps, 2x hqc_encaps        6787    16.15    30.00   119.99
+update, all three keys on HQC                           3x dh, 2x dh_keygen, 1x hqc_decaps, 2x hqc_encaps        6787    16.15    30.00   119.99
+re-provisioning, root LMS, 32 signatures                3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+re-provisioning, root LMS, 1,024 signatures             3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+re-provisioning, root ML-DSA-65                         3x dh, 2x dh_keygen, 1x dsa_verify, 1x kem_decaps, 2x kem_encaps      105     0.25     0.46     1.85
+routine update, chain with epoch pointers               3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+update skipping 4 keys, chain with epoch pointers       3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+jump to the next epoch (seed of this epoch stolen)      3x dh, 2x dh_keygen, 1x kem_decaps, 2x kem_encaps          68     0.16     0.30     1.20
+
+One signature verification on the satellite (signing-root variants), pqm4 cycles:
+  ml-dsa-65                                   2,415,944 cycles      14.4 ms on the M4      63.6 ms on the A3200 at 32 MHz
+  fn-dsa-512 (Falcon-512, level 1)              396,949 cycles       2.4 ms on the M4      10.4 ms on the A3200 at 32 MHz
+  fn-dsa-1024 (Falcon-1024, level 5)            793,856 cycles       4.7 ms on the M4      20.9 ms on the A3200 at 32 MHz
+  mayo-2                                      6,028,386 cycles      35.9 ms on the M4     158.6 ms on the A3200 at 32 MHz
+  mayo-3                                     28,446,810 cycles     169.3 ms on the M4     748.4 ms on the A3200 at 32 MHz
+  slh-dsa-sha2-192s                          13,494,855 cycles      80.3 ms on the M4     355.0 ms on the A3200 at 32 MHz
+
+Check: ML-KEM-768 encaps/decaps, wolfSSL 6.6/8.3 ms vs pqm4 m4fspeed 3.9/4.2 ms at 168 MHz.

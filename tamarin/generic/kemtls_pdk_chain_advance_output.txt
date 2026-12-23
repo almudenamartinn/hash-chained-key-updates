@@ -1,0 +1,288 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory KEMTLS_PDK_Chain_Advance] Theory loaded
+[Theory KEMTLS_PDK_Chain_Advance] Theory translated
+[Theory KEMTLS_PDK_Chain_Advance] Derivation checks started
+[Theory KEMTLS_PDK_Chain_Advance] Derivation checks ended
+[Theory KEMTLS_PDK_Chain_Advance] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+theory KEMTLS_PDK_Chain_Advance
+
+begin
+
+// Function signature and definition of the equational theory E
+
+functions: decaps/2, encaps/2, fst/1, h/1, kdf/1, kpk/1, mac/2, pair/2,
+           sdec/2, senc/2, snd/1
+equations:
+    decaps(sk, encaps(k, kpk(sk))) = k,
+    fst(<x.1, x.2>) = x.1,
+    sdec(senc(m, k), k) = m,
+    snd(<x.1, x.2>) = x.2
+
+/* looping facts with injective instances: Chain/2 */
+
+restriction DeployOnce:
+  "∀ #i #j. ((Deploy( ) @ #i) ∧ (Deploy( ) @ #j)) ⇒ (#i = #j)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ #i #j. ((Deploy( ) @ #i) ∧ (Deploy( ) @ #j)) ⇒ (#i = #j)"
+  */
+
+rule (modulo E) Gen_End:
+   [ Fr( ~sk ) ]
+  --[ KeyGen( kpk(~sk) ), CommitGen( h('end') ), GenEnd( ) ]->
+   [ Chain( ~sk, 'end' ), !Key( ~sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Gen_Step:
+   [ Chain( sk, Pa ), Fr( ~s ) ]
+  --[ KeyGen( kpk(~s) ), CommitGen( h(<kpk(sk), h(Pa)>) ), GenStep( ) ]->
+   [ Chain( ~s, <kpk(sk), h(Pa)> ), !Succ( ~s, sk, Pa ), !Key( ~s ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Deploy:
+   [ Chain( ~sk0, P1 ) ]
+  --[ Deploy( ), StoreSt( kpk(~sk0), h(P1) ) ]->
+   [ StoreState( kpk(~sk0), h(P1) ), SrvState( ~sk0, P1 ), Out( kpk(~sk0) )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Key:
+   [ !Key( sk ) ] --[ Reveal( kpk(sk) ) ]-> [ Out( sk ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_1:
+   [ StoreState( pkS, C ), Fr( ~ke ), Fr( ~k1 ) ]
+  --[ CliStart( ) ]->
+   [ STORE_W1( pkS, C, ~ke, ~k1 ), Out( <encaps(~k1, pkS), kpk(~ke)> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_1:
+   [
+   SrvState( ~cur, Pcur ), !Succ( ~cur, ~nxt, Pn ),
+   In( <encaps(k1, kpk(~cur)), pke> ), Fr( ~k2 )
+   ]
+  --[ SrvStart( ) ]->
+   [
+   SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2 ),
+   Out( <encaps(~k2, pke), senc(<kpk(~nxt), h(Pn)>, kdf(<'hs', k1, ~k2>))> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_2:
+   [
+   STORE_W1( pkS, h(<pkN, Cn>), ~ke, ~k1 ),
+   In( <encaps(k2, kpk(~ke)), senc(<pkN, Cn>, kdf(<'hs', ~k1, k2>))> ),
+   Fr( ~k3 )
+   ]
+  --[ StoreAccept( pkN, Cn ) ]->
+   [
+   STORE_W2( pkS, h(<pkN, Cn>), pkN, Cn,
+             kdf(<'confirm', ~k1, k2, ~k3, pkN, Cn>)
+   ),
+   Out( encaps(~k3, pkN) )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_2:
+   [ SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2 ), In( encaps(k3, kpk(~nxt)) ) ]
+  --[ SrvSwitch( kpk(~nxt) ) ]->
+   [
+   SrvState( ~nxt, Pn ), !Prev( ~nxt, ~cur ),
+   Out( mac(kdf(<'confirm', k1, ~k2, k3, kpk(~nxt), h(Pn)>), 'srv') )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_3:
+   [ STORE_W2( pkS, C, pkN, Cn, kc ), In( mac(kc, 'srv') ) ]
+  --[ StoreInstall( pkS, pkN ), StoreCommit( Cn ), StoreSt( pkN, Cn ) ]->
+   [ StoreState( pkN, Cn ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Timeout_1:
+   [ STORE_W1( pkS, C, ~ke, ~k1 ) ]
+  --[ StoreTimeout( ), StoreSt( pkS, C ) ]->
+   [ StoreState( pkS, C ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) C_Timeout_2:
+   [ STORE_W2( pkS, C, pkN, Cn, kc ) ]
+  --[ StoreTimeout( ), StoreSt( pkS, C ) ]->
+   [ StoreState( pkS, C ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_Timeout:
+   [ SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2 ) ]
+  --[ SrvTimeout( ) ]->
+   [ SrvState( ~cur, Pcur ) ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_R1:
+   [
+   SrvState( ~cur, Pcur ), !Prev( ~cur, ~old ),
+   In( <encaps(k1, kpk(~old)), pke> ), Fr( ~k2 )
+   ]
+  --[ Resend( ) ]->
+   [
+   SRV_RW( ~cur, Pcur, k1, ~k2 ),
+   Out( <encaps(~k2, pke), senc(<kpk(~cur), h(Pcur)>, kdf(<'hs', k1, ~k2>))>
+   )
+   ]
+
+  // loop breaker: [0]
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_R2:
+   [ SRV_RW( ~cur, Pcur, k1, ~k2 ), In( encaps(k3, kpk(~cur)) ) ]
+  --[ Recovered( kpk(~cur) ) ]->
+   [
+   SrvState( ~cur, Pcur ),
+   Out( mac(kdf(<'confirm', k1, ~k2, k3, kpk(~cur), h(Pcur)>), 'srv') )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) S_R_Timeout:
+   [ SRV_RW( ~cur, Pcur, k1, ~k2 ) ]
+  --[ SrvTimeout( ) ]->
+   [ SrvState( ~cur, Pcur ) ]
+
+  /* has exactly the trivial AC variant */
+
+lemma server_pushed_by_outsider [heuristic=I]:
+  exists-trace
+  "∃ p1 p2 #a #b.
+    (((((((((SrvSwitch( p1 ) @ #a) ∧ (SrvSwitch( p2 ) @ #b)) ∧ (#a < #b)) ∧
+          (¬(∃ #c. CliStart( ) @ #c))) ∧
+         (¬(∃ x #q. Reveal( x ) @ #q))) ∧
+        (¬(∃ #t. SrvTimeout( ) @ #t))) ∧
+       (¬(∃ #r. Resend( ) @ #r))) ∧
+      (∀ #s1 #s2 #s3.
+        (((SrvStart( ) @ #s1) ∧ (SrvStart( ) @ #s2)) ∧ (SrvStart( ) @ #s3)) ⇒
+        (((#s1 = #s2) ∨ (#s1 = #s3)) ∨ (#s2 = #s3)))) ∧
+     (∀ #e1 #e2. ((GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2)) ⇒ (#e1 = #e2))) ∧
+    (∀ #g0 #g1 #g2.
+      (((GenStep( ) @ #g0) ∧ (GenStep( ) @ #g1)) ∧ (GenStep( ) @ #g2)) ⇒
+      (((#g0 = #g1) ∨ (#g0 = #g2)) ∨ (#g1 = #g2)))"
+/*
+guarded formula characterizing all satisfying traces:
+"∃ p1 p2 #a #b.
+  (SrvSwitch( p1 ) @ #a) ∧ (SrvSwitch( p2 ) @ #b)
+ ∧
+  (#a < #b) ∧
+  (∀ #c. (CliStart( ) @ #c) ⇒ ⊥) ∧
+  (∀ x #q. (Reveal( x ) @ #q) ⇒ ⊥) ∧
+  (∀ #t. (SrvTimeout( ) @ #t) ⇒ ⊥) ∧
+  (∀ #r. (Resend( ) @ #r) ⇒ ⊥) ∧
+  (∀ #s1 #s2 #s3.
+    (SrvStart( ) @ #s1) ∧ (SrvStart( ) @ #s2) ∧ (SrvStart( ) @ #s3)
+   ⇒
+    ((#s1 = #s2) ∨ (#s1 = #s3) ∨ (#s2 = #s3))) ∧
+  (∀ #e1 #e2. (GenEnd( ) @ #e1) ∧ (GenEnd( ) @ #e2) ⇒ #e1 = #e2) ∧
+  (∀ #g0 #g1 #g2.
+    (GenStep( ) @ #g0) ∧ (GenStep( ) @ #g1) ∧ (GenStep( ) @ #g2)
+   ⇒
+    ((#g0 = #g1) ∨ (#g0 = #g2) ∨ (#g1 = #g2)))"
+*/
+simplify
+solve( SRV_W( ~cur, Pcur, ~nxt, Pn, k1, ~k2 ) ▶₀ #a )
+  case S_1_case_1
+  solve( SRV_W( ~cur.1, Pcur, ~nxt.1, Pn.1, k1.1, ~k2.1 ) ▶₀ #b )
+    case S_1_case_2
+    solve( Chain( ~nxt, Pn ) ▶₀ #vr.2 )
+      case Gen_Step
+      solve( (#vr.2 = #vr.5)  ∥ (#vr.5 = #vr.6) )
+        case case_2
+        solve( SRV_W( ~cur.1, Pcur.1, ~nxt, Pcur, k1.2, ~k2.2 ) ▶₀ #vr.4 )
+          case S_1
+          solve( Chain( ~nxt.1, Pa ) ▶₀ #vr.4 )
+            case Gen_End
+            solve( !KU( encaps(k3, kpk(~nxt)) ) @ #vk )
+              case c_encaps
+              solve( !KU( encaps(k3.1, kpk(~nxt.1)) ) @ #vk.1 )
+                case c_encaps
+                solve( !KU( encaps(k1, kpk(~cur)) ) @ #vk.3 )
+                  case c_encaps
+                  solve( !KU( encaps(k1.1, kpk(~nxt)) ) @ #vk.6 )
+                    case c_encaps
+                    solve( !KU( kpk(~nxt) ) @ #vk.9 )
+                      case S_1
+                      solve( !KU( ~k2 ) @ #vk.19 )
+                        case S_1
+                        solve( !KU( kpk(~nxt.1) ) @ #vk.13 )
+                          case S_1_case_1
+                          solve( !KU( ~k2.2 ) @ #vk.29 )
+                            case S_1
+                            solve( (#vr = #vr.11)  ∥ (#vr.3 = #vr.11) )
+                              case case_2
+                              solve( !KU( kpk(sk) ) @ #vk.15 )
+                                case c_kpk
+                                solve( !KU( kpk(sk.1) ) @ #vk.17 )
+                                  case c_kpk
+                                  solve( !KU( kpk(~cur) ) @ #vk.21 )
+                                    case Deploy
+                                    SOLVED // trace found
+                                  qed
+                                qed
+                              qed
+                            qed
+                          qed
+                        qed
+                      qed
+                    qed
+                  qed
+                qed
+              qed
+            qed
+          qed
+        qed
+      qed
+    qed
+  qed
+qed
+
+/* All wellformedness checks were successful. */
+
+/*
+Generated from:
+Tamarin version 1.12.0
+Maude version 3.5.1
+Git revision: UNKNOWN, branch: UNKNOWN
+Compiled at: 2026-03-08 09:49:47.765662 UTC
+*/
+
+end
+
+==============================================================================
+summary of summaries:
+
+analyzed: kemtls_pdk_chain_advance.spthy
+
+  processing time: 8.05s
+  
+  server_pushed_by_outsider (exists-trace): verified (20 steps)
+
+==============================================================================

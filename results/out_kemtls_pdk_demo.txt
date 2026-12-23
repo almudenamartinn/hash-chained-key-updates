@@ -1,0 +1,37 @@
+=== KEMTLS-PDK-style handshake. Functional and attack tests over TCP (hybrid ML-KEM-768 + X25519) ===
+  [ok] 1 plain session under the installation key
+  [ok] 2 BEFORE rotation the thief of key 0 is accepted (the theft; expected)   (same as Tamarin trace thief_of_current_key_opens_session)
+  [ok] 3 thief of the current key offers its own key: refused   (update refused: the update does not open the stored commitment)
+  [ok] 4 without an operator decision a session never moves the server
+  [ok] 5 operator rotates: update installed, RTU on key 1
+  [ok] 6 AFTER rotation the thief of key 0 is evicted   (server could not decapsulate under the stored key)
+  [ok] 7 confirmation lost: RTU times out and keeps key 1; server already on 2   (no confirmation: update kept pending, old key kept)
+  [ok] 8 next session: resend brings the RTU to key 2
+  [ok] 9 an outsider spends two operator decisions: server moves exactly two links, no more
+  [ok] 9b ... one more decision, one more link (decisions bound the advance)
+  [ok] 10 RTU three links behind: one opening with skip brings it to the current key (tested, not in Tamarin)   (installed [1, 2, 5])
+  [ok] 11 revocation: operator skips leaked key 7, RTU installs 8
+  [ok] 12 thief of the revoked key 7 is refused
+  [ok] 13 an opening from another deployment's chain does not open the stored commitment
+  [ok] 14 a client more than 4 links behind is refused for good: it needs re-provisioning   (key id 3 not served (current 8))
+
+=== Same tests, classical and ML-KEM-only suites ===
+  classical X25519: 15/15 passed
+  ML-KEM-768: 15/15 passed
+
+=== Measurement: client (RTU) and server in separate processes, loopback TCP, 10 runs each (timing untraced; memory in a second, traced run) ===
+suite                        session flights (B)                   total B       ms  RTU heap kB  server heap kB
+----------------------------------------------------------------------------------------------------------------
+classical X25519             plain   [66, 97, 48]                      211      0.7          1.9             2.2
+classical X25519             update  [66, 129, 32, 48]                 275      1.0          2.0             2.4
+hybrid ML-KEM-768 + X25519   plain   [2338, 1185, 48]                3,571     31.2        248.7           245.6
+hybrid ML-KEM-768 + X25519   update  [2338, 2401, 1120, 48]          5,907     46.7        250.2           252.2
+ML-KEM-768                   plain   [2274, 1153, 48]                3,475     30.6        246.7           244.4
+ML-KEM-768                   update  [2274, 2337, 1088, 48]          5,747     45.8        248.5           251.0
+RTU persistent state, classical X25519: 82 B (key id 2 + server key + commitment 48)
+RTU persistent state, hybrid ML-KEM-768 + X25519: 1,266 B (key id 2 + server key + commitment 48)
+RTU persistent state, ML-KEM-768: 1,234 B (key id 2 + server key + commitment 48)
+
+Notes: times include pure-Python ML-KEM (kyber_py) on both ends of a loopback socket, so they
+rank the suites but are not device times. Heap peaks are Python allocations (tracemalloc) for one
+session, relative to the start of the session; they include Python object overhead.

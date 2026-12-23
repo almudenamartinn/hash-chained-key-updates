@@ -1,0 +1,32 @@
+chained update                                     7226 B  UHF AX.25                  1.2 kbit/s     63.2 s  fits  98.9% of passes
+chained update                                     7226 B  UHF AX.25                  2.4 kbit/s     31.1 s  fits 100.0% of passes
+chained update                                     7226 B  UHF AX.25                  4.8 kbit/s     16.6 s  fits 100.0% of passes
+chained update                                     7226 B  UHF AX.25                  9.6 kbit/s      8.4 s  fits 100.0% of passes
+chained update                                     7226 B  CCSDS TC/TM (uplink rate)  1 ksym/s       34.4 s  fits 100.0% of passes
+chained update                                     7226 B  CCSDS TC/TM (uplink rate)  2 ksym/s       17.3 s  fits 100.0% of passes
+chained update                                     7226 B  CCSDS TC/TM (uplink rate)  4 ksym/s        8.7 s  fits 100.0% of passes
+chained update                                     7226 B  CCSDS TC/TM (uplink rate)  8 ksym/s        4.4 s  fits 100.0% of passes
+chained, with skip                                 8442 B  UHF AX.25                  1.2 kbit/s     72.5 s  fits  98.9% of passes
+chained, with skip                                 8442 B  UHF AX.25                  2.4 kbit/s     37.3 s  fits 100.0% of passes
+chained, with skip                                 8442 B  UHF AX.25                  4.8 kbit/s     18.9 s  fits 100.0% of passes
+chained, with skip                                 8442 B  UHF AX.25                  9.6 kbit/s     10.0 s  fits 100.0% of passes
+chained, with skip                                 8442 B  CCSDS TC/TM (uplink rate)  1 ksym/s       45.7 s  fits  98.9% of passes
+chained, with skip                                 8442 B  CCSDS TC/TM (uplink rate)  2 ksym/s       22.9 s  fits 100.0% of passes
+chained, with skip                                 8442 B  CCSDS TC/TM (uplink rate)  4 ksym/s       11.5 s  fits 100.0% of passes
+chained, with skip                                 8442 B  CCSDS TC/TM (uplink rate)  8 ksym/s        5.8 s  fits 100.0% of passes
+signed by offline root (ML-DSA-65)                10487 B  UHF AX.25                  1.2 kbit/s     91.0 s  fits  98.3% of passes
+signed by offline root (ML-DSA-65)                10487 B  UHF AX.25                  2.4 kbit/s     46.6 s  fits  98.9% of passes
+signed by offline root (ML-DSA-65)                10487 B  UHF AX.25                  4.8 kbit/s     23.7 s  fits 100.0% of passes
+signed by offline root (ML-DSA-65)                10487 B  UHF AX.25                  9.6 kbit/s     12.4 s  fits 100.0% of passes
+signed by offline root (ML-DSA-65)                10487 B  CCSDS TC/TM (uplink rate)  1 ksym/s       65.3 s  fits  98.9% of passes
+signed by offline root (ML-DSA-65)                10487 B  CCSDS TC/TM (uplink rate)  2 ksym/s       33.0 s  fits 100.0% of passes
+signed by offline root (ML-DSA-65)                10487 B  CCSDS TC/TM (uplink rate)  4 ksym/s       16.8 s  fits 100.0% of passes
+signed by offline root (ML-DSA-65)                10487 B  CCSDS TC/TM (uplink rate)  8 ksym/s        8.7 s  fits 100.0% of passes
+signed by offline root (SLH-DSA-192s, size only)  23402 B  UHF AX.25                  1.2 kbit/s    207.5 s  fits  88.9% of passes
+signed by offline root (SLH-DSA-192s, size only)  23402 B  UHF AX.25                  2.4 kbit/s    104.6 s  fits  98.3% of passes
+signed by offline root (SLH-DSA-192s, size only)  23402 B  UHF AX.25                  4.8 kbit/s     53.7 s  fits  98.9% of passes
+signed by offline root (SLH-DSA-192s, size only)  23402 B  UHF AX.25                  9.6 kbit/s     27.7 s  fits 100.0% of passes
+signed by offline root (SLH-DSA-192s, size only)  23402 B  CCSDS TC/TM (uplink rate)  1 ksym/s      186.3 s  fits  91.1% of passes
+signed by offline root (SLH-DSA-192s, size only)  23402 B  CCSDS TC/TM (uplink rate)  2 ksym/s       94.0 s  fits  98.3% of passes
+signed by offline root (SLH-DSA-192s, size only)  23402 B  CCSDS TC/TM (uplink rate)  4 ksym/s       47.8 s  fits  98.9% of passes
+signed by offline root (SLH-DSA-192s, size only)  23402 B  CCSDS TC/TM (uplink rate)  8 ksym/s       24.7 s  fits 100.0% of passes

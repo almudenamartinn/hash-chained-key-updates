@@ -1,0 +1,109 @@
+/*
+ * Triple-KEM key update with PRE-ROTATION (our fix).
+ *
+ * Before launch the satellite stores mission control's current key pk_0 AND a hash h(pk_1) of the
+ * next one. sk_1 is kept offline on the ground. A key update:
+ *  packet 1 (MC -> SAT): c_sat = encaps(k1, pk_SAT) || Enc_{kdf(psk,k1)}( pk_1 || h(pk_2) )
+ *  the satellite checks h(pk_1) against the stored commitment
+ *  packet 2 (SAT -> MC): c_mc = encaps(k3, pk_1)      <- encapsulated to the NEW key, not the current one
+ *  packet 3 (MC -> SAT): key confirmation MAC
+ *  The satellite then stores pk_1 and the new commitment h(pk_2).
+ * So the authority to change the key belongs to the holder of the pre-committed next key, which has
+ * never been online. Same abstractions as triplekem_update.spthy.
+ */
+theory PreRotation_Update_Commit
+begin
+
+builtins: hashing
+functions: kpk/1, encaps/2, decaps/2, kdf/1, mac/2, senc/2, sdec/2
+equations: decaps(sk, encaps(k, kpk(sk))) = k, sdec(senc(m, k), k) = m
+
+restriction Eq:
+  "All x y #i. Eq(x, y) @ i ==> x = y"
+
+// One key update per run: enough to show (or exclude) a hijack, and keeps the search finite.
+restriction OneInstall:
+  "All a b c d #i #j. SatInstall(a, b) @ i & SatInstall(c, d) @ j ==> #i = #j"
+
+restriction OneMCUpdate:
+  "All a b #i #j. MCSwitch(a) @ i & MCSwitch(b) @ j ==> #i = #j"
+
+restriction SetupOnce:
+  "All #i #j. Setup() @ i & Setup() @ j ==> #i = #j"
+
+rule Setup:
+  [ Fr(~skS), Fr(~sk0), Fr(~sk1), Fr(~psk) ]
+  --[ Setup(), MCGen(kpk(~sk0)), MCGen(kpk(~sk1)), CommitGen(h(kpk(~sk1))), SatCommit(h(kpk(~sk1))) ]->
+  [ SatState(kpk(~sk0), h(kpk(~sk1))), !SatLtk(~skS), !SatPub(kpk(~skS)),
+    MCState(~sk0, ~sk1), !MCCur(~sk0), !MCNext(~sk1), !Psk(~psk), Out(kpk(~skS)), Out(kpk(~sk0)) ]
+    // pk_1 is not published: only its hash is on board
+
+// the current (online) key leaks
+rule Reveal_MC_Current:
+  [ !MCCur(sk) ] --[ RevealCur(kpk(sk)) ]-> [ Out(sk) ]
+
+// the offline next key leaks too (a stronger attacker)
+rule Reveal_MC_Next:
+  [ !MCNext(sk) ] --[ RevealNext(kpk(sk)) ]-> [ Out(sk) ]
+
+rule Reveal_Psk:
+  [ !Psk(p) ] --[ RevealPsk() ]-> [ Out(p) ]
+
+rule MC_1:
+  let m1 = <encaps(~k1, pkS), senc(<kpk(~nxt), h(kpk(~sk2))>, kdf(<p, ~k1>))> in
+  [ MCState(~cur, ~nxt), !SatPub(pkS), !Psk(p), Fr(~k1), Fr(~sk2) ]
+  --[ MCGen(kpk(~sk2)), CommitGen(h(kpk(~sk2))) ]->
+  [ MC_W(~cur, ~nxt, ~sk2, ~k1, m1), !MCNext(~sk2), Out(m1) ]
+
+rule MC_2:
+  let k3 = decaps(~nxt, c3)
+      kc = kdf(<'confirm', p, ~k1, k3, m1, c3>)
+  in
+  [ MC_W(~cur, ~nxt, ~sk2, ~k1, m1), In(c3), !Psk(p) ]
+  --[ MCSwitch(kpk(~nxt)) ]->
+  [ MCState(~nxt, ~sk2), !MCCur(~nxt), Out(mac(kc, 'mc')) ]
+
+rule SAT_1:
+  let k1  = decaps(skS, c1)
+      body = sdec(enc, kdf(<p, k1>))
+      pkN = fst(body)
+      hN2 = snd(body)
+      c3  = encaps(~k3, pkN)
+      kc  = kdf(<'confirm', p, k1, ~k3, <c1, enc>, c3>)
+  in
+  [ SatState(pkM, hN), In(<c1, enc>), !SatLtk(skS), !Psk(p), Fr(~k3) ]
+  --[ Eq(h(pkN), hN) ]->
+  [ SAT_W(pkM, hN, pkN, hN2, kc), Out(c3) ]
+
+rule SAT_2:
+  [ SAT_W(pkM, hN, pkN, hN2, kc), In(t) ]
+  --[ Eq(t, mac(kc, 'mc')), SatInstall(pkM, pkN), SatCommit(hN2) ]->
+  [ SatState(pkN, hN2) ]
+
+lemma executable:
+  exists-trace
+  "Ex o n #i. SatInstall(o, n) @ i & (Ex #j. MCGen(n) @ j)
+     & not (Ex k #r. RevealCur(k) @ r) & not (Ex k #r. RevealNext(k) @ r) & not (Ex #r. RevealPsk() @ r)"
+
+// Recovery check: the attacker holds the current key AND the psk, and still cannot install its own key.
+lemma executable_attack_attempt:
+  exists-trace
+  "Ex o n #i k #r #s. SatInstall(o, n) @ i & RevealCur(k) @ r & RevealPsk() @ s
+     & not (Ex k2 #q. RevealNext(k2) @ q)"
+
+// HIJACK: the satellite only ever trusts keys mission control generated, unless an OFFLINE next key leaked.
+// Leaking the current key and the psk is not enough.
+lemma no_hijack_unless_offline_key_leaks:
+  "All o n #i. SatInstall(o, n) @ i ==>
+     (Ex #j. MCGen(n) @ j) | (Ex k #r. RevealNext(k) @ r & #r < #i)"
+
+// Commitment honesty, one install: every commitment the satellite stores was made by mission control,
+// unless an offline next key leaked.
+lemma commitments_honest_one_install:
+  "All x #i. SatCommit(x) @ i ==> (Ex #j. CommitGen(x) @ j) | (Ex k #r. RevealNext(k) @ r)"
+
+// Commitment honesty with NO escape clause at all.
+lemma commitments_honest_no_escape:
+  "All x #i. SatCommit(x) @ i ==> (Ex #j. CommitGen(x) @ j)"
+
+end
