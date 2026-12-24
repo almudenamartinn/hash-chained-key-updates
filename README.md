@@ -40,4 +40,22 @@ Mission: NASA's STF-1 CubeSat over the Wallops ground station (TLE of 27 Feb 201
 Seventeen models, run by `sh tamarin/run_tamarin.sh`; `tamarin/tamarin_results/` has one summary per model.
 
 ## License
-MIT, see `LICENSE`.
+
+- **Code and Tamarin models** (`code/`, `tamarin/`): Apache License 2.0, see `LICENSE`.
+- **Figures, tables and result summaries** (`results/`): Creative Commons Attribution 4.0
+  International (CC BY 4.0), see `LICENSE-FIGURES`.
+- The pass times are computed from a public NASA STF-1 two-line element set.
+
+## Citing this work
+
+If you use this code or these models, please cite the repository. GitHub's *Cite this repository*
+button reads `CITATION.cff` and gives the entry in BibTeX or APA. In BibTeX:
+
+    @software{martingomez_hashchained,
+      author  = {Mart\'in G\'omez, Mar\'ia de la Almudena},
+      title   = {Hash-chained key updates for KEM-authenticated links},
+      year    = {2026},
+      url     = {https://github.com/almudenamartinn/hash-chained-key-updates}
+    }
+
+A preprint is in preparation; this section will point to it once it is available.

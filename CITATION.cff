@@ -8,5 +8,13 @@ abstract: >-
 authors:
   - family-names: "Martín Gómez"
     given-names: "María de la Almudena"
-license: MIT
+license: Apache-2.0
 type: software
+repository-code: "https://github.com/almudenamartinn/hash-chained-key-updates"
+date-released: "2026-12-23"
+keywords:
+  - post-quantum cryptography
+  - key-encapsulation mechanisms
+  - key update
+  - formal verification
+  - satellite communications
