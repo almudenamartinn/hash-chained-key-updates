@@ -51,7 +51,7 @@ Prop.MaxStep = 60;
 Create ContactLocator Passes;
 Passes.Target = Sat;
 Passes.Observers = {Station};
-Passes.Filename = '/Users/almudenamartin/Desktop/caltech/FINAL_VERSION/repo_hash_chained_key_updates/code/STF1_Wallops_contacts.txt';
+Passes.Filename = 'STF1_Wallops_contacts.txt';   % written next to this script; set an absolute path if GMAT needs one
 Passes.InputEpochFormat = UTCGregorian;
 Passes.UseLightTimeDelay = false;
 Passes.UseStellarAberration = false;
